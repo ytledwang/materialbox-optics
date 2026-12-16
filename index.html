@@ -733,38 +733,38 @@ html.js-anim .motion-el{
         <div class="shelf-grid">
           <div class="shelf-media" data-opt-showcase data-opt-code="OPT-01">
             <div class="media-frame opt-stage opt01-mask-stage" data-layer-mode="glass" data-blend="screen">
-              <img class="opt01-scene" src="assets/interactive/opt/opt01-scene.jpg" alt="Travertine gallery scene used as the backdrop beneath the Reeded Optics glass layer" loading="lazy">
+              <img class="opt01-scene" src="assets/interactive/opt/opt01-bg-obsidian-cyan.jpg" alt="Iridescent cyan-violet gradient backdrop beneath the Reeded Optics glass layer" loading="lazy">
               <video class="opt-video is-active" autoplay muted loop playsinline preload="auto" poster="assets/interactive/opt/opt01-obsidian-cyan-poster.jpg" aria-label="OPT-01 Reeded Optics interactive looping preview">
                 <source src="assets/interactive/opt/opt01-obsidian-cyan.mp4" type="video/mp4">
               </video>
               <video class="opt-video" muted loop playsinline preload="none" aria-hidden="true"></video>
               <span class="live-pill"><span class="live-dot" aria-hidden="true">●</span> LIVE 6s LOOP</span>
-              <div class="opt01-layer-toggle mono" role="group" aria-label="Compare scene with glass layer"><button type="button" class="is-active" data-opt01-mode="glass" aria-pressed="true">+ GLASS</button><button type="button" data-opt01-mode="scene" aria-pressed="false">SCENE</button></div>
-              <span class="opt01-blend-note mono" data-opt01-blend>GLASS LAYER · SCREEN OVER SCENE</span>
+              <div class="opt01-layer-toggle mono" role="group" aria-label="Compare scene with glass layer"><button type="button" class="is-active" data-opt01-mode="glass" aria-pressed="true">+ GLASS</button><button type="button" data-opt01-mode="scene" aria-pressed="false">BG</button></div>
+              <span class="opt01-blend-note mono" data-opt01-blend>GLASS LAYER · SCREEN ON GRADIENT</span>
             </div>
             <div class="opt-tabs cols-4" role="tablist" aria-label="OPT-01 style selector">
-              <button type="button" class="opt-tab is-active" role="tab" aria-selected="true" data-slug="opt01-obsidian-cyan" data-name="Obsidian Cyan" data-tag="DARK · 5K" data-blend="screen">
+              <button type="button" class="opt-tab is-active" role="tab" aria-selected="true" data-slug="opt01-obsidian-cyan" data-name="Obsidian Cyan" data-tag="DARK · 5K" data-bg="opt01-bg-obsidian-cyan.jpg" data-blend="screen">
                 <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt01-obsidian-cyan-thumb.jpg" alt="Obsidian Cyan fluted glass preview" loading="lazy"></span>
                 <span class="opt-tab-meta">
                   <span class="opt-tab-name">Obsidian Cyan</span>
                   <span class="opt-tab-sub">DARK · 5K</span>
                 </span>
               </button>
-              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt01-sunset-orangery" data-name="Sunset Orangery" data-tag="LIGHT · 5K" data-blend="overlay">
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt01-sunset-orangery" data-name="Sunset Orangery" data-tag="LIGHT · 5K" data-bg="opt01-bg-sunset-orangery.jpg" data-blend="overlay">
                 <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt01-sunset-orangery-thumb.jpg" alt="Sunset Orangery fluted glass preview" loading="lazy"></span>
                 <span class="opt-tab-meta">
                   <span class="opt-tab-name">Sunset Orangery</span>
                   <span class="opt-tab-sub">LIGHT · 5K</span>
                 </span>
               </button>
-              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt01-amethyst-gold" data-name="Amethyst Gold" data-tag="DARK · 5K" data-blend="screen">
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt01-amethyst-gold" data-name="Amethyst Gold" data-tag="DARK · 5K" data-bg="opt01-bg-amethyst-gold.jpg" data-blend="screen">
                 <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt01-amethyst-gold-thumb.jpg" alt="Amethyst Gold fluted glass preview" loading="lazy"></span>
                 <span class="opt-tab-meta">
                   <span class="opt-tab-name">Amethyst Gold</span>
                   <span class="opt-tab-sub">DARK · 5K</span>
                 </span>
               </button>
-              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt01-sage-daylight" data-name="Sage Daylight" data-tag="LIGHT · 5K" data-blend="overlay">
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt01-sage-daylight" data-name="Sage Daylight" data-tag="LIGHT · 5K" data-bg="opt01-bg-sage-daylight.jpg" data-blend="multiply">
                 <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt01-sage-daylight-thumb.jpg" alt="Sage Daylight fluted glass preview" loading="lazy"></span>
                 <span class="opt-tab-meta">
                   <span class="opt-tab-name">Sage Daylight</span>
@@ -772,14 +772,14 @@ html.js-anim .motion-el{
                 </span>
               </button>
             </div>
-            <p class="media-cap mono" data-opt-cap>OPT-01 · OBSIDIAN CYAN / DARK · 5K · SCREEN OVER SCENE · 5120×2880</p>
+            <p class="media-cap mono" data-opt-cap>OPT-01 · OBSIDIAN CYAN / DARK · 5K · SCREEN ON GRADIENT · 5120×2880</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
               <span class="mono shelf-kicker">RELEASE 01 · OPTICAL STUDIO</span>
             </div>
             <h3 class="shelf-title">OPT-01 — Reeded Optics / Architectural Glass</h3>
-            <p class="shelf-desc">30× 5K fluted glass effect layers &amp; 10× 4K seamless loops — blend over your own scene (Screen / Overlay) or use standalone as full-bleed backgrounds.</p>
+            <p class="shelf-desc">30× 5K fluted glass effect layers &amp; 10× 4K seamless loops — blend over your own backdrop (Screen / Overlay / Multiply) or use standalone as full-bleed backgrounds.</p>
             <ul class="specs mono">
               <li>5120×2880 · 5K STILLS</li>
               <li>3840×2160 · 4K SEAMLESS LOOPS</li>
@@ -862,29 +862,32 @@ html.js-anim .motion-el{
       <article class="shelf">
         <div class="shelf-grid">
           <div class="shelf-media" data-opt-showcase data-opt-code="OPT-03">
-            <div class="media-frame opt-stage">
+            <div class="media-frame opt-stage opt01-mask-stage" data-layer-mode="glass" data-blend="screen">
+              <img class="opt01-scene" src="assets/interactive/opt/opt03-bg-water-caustics.jpg" alt="Turquoise water gradient backdrop beneath the Cinema Optics overlay layers" loading="lazy">
               <video class="opt-video is-active" autoplay muted loop playsinline preload="auto" poster="assets/interactive/opt/opt03-water-caustics-poster.jpg" aria-label="OPT-03 Cinema Optics Overlays interactive looping preview">
                 <source src="assets/interactive/opt/opt03-water-caustics.mp4" type="video/mp4">
               </video>
               <video class="opt-video" muted loop playsinline preload="none" aria-hidden="true"></video>
               <span class="live-pill"><span class="live-dot" aria-hidden="true">●</span> LIVE 6s LOOP</span>
+              <div class="opt01-layer-toggle mono" role="group" aria-label="Compare backdrop with overlay layers"><button type="button" class="is-active" data-opt01-mode="glass" aria-pressed="true">+ OVERLAY</button><button type="button" data-opt01-mode="scene" aria-pressed="false">BG</button></div>
+              <span class="opt01-blend-note mono" data-opt01-blend>SCREEN OVERLAY · ON GRADIENT</span>
             </div>
             <div class="opt-tabs cols-3" role="tablist" aria-label="OPT-03 style selector">
-              <button type="button" class="opt-tab is-active" role="tab" aria-selected="true" data-slug="opt03-water-caustics" data-name="Water Caustics" data-tag="SCREEN · #000000">
+              <button type="button" class="opt-tab is-active" role="tab" aria-selected="true" data-slug="opt03-water-caustics" data-name="Water Caustics" data-tag="SCREEN · #000000" data-bg="opt03-bg-water-caustics.jpg" data-blend="screen">
                 <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt03-water-caustics-thumb.jpg" alt="Water Caustics overlay preview" loading="lazy"></span>
                 <span class="opt-tab-meta">
                   <span class="opt-tab-name">Water Caustics</span>
                   <span class="opt-tab-sub">SCREEN · #000000</span>
                 </span>
               </button>
-              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt03-window-shadows" data-name="Window Shadows" data-tag="MULTIPLY · #FFFFFF">
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt03-window-shadows" data-name="Window Shadows" data-tag="MULTIPLY · #FFFFFF" data-bg="opt03-bg-window-shadows.jpg" data-blend="multiply">
                 <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt03-window-shadows-thumb.jpg" alt="Window Shadows overlay preview" loading="lazy"></span>
                 <span class="opt-tab-meta">
                   <span class="opt-tab-name">Window Shadows</span>
                   <span class="opt-tab-sub">MULTIPLY · #FFFFFF</span>
                 </span>
               </button>
-              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt03-prism-leaks" data-name="Prism Light Leaks" data-tag="SCREEN · #000000">
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt03-prism-leaks" data-name="Prism Light Leaks" data-tag="SCREEN · #000000" data-bg="opt03-bg-prism-leaks.jpg" data-blend="screen">
                 <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt03-prism-leaks-thumb.jpg" alt="Prism Light Leaks overlay preview" loading="lazy"></span>
                 <span class="opt-tab-meta">
                   <span class="opt-tab-name">Prism Light Leaks</span>
@@ -892,14 +895,14 @@ html.js-anim .motion-el{
                 </span>
               </button>
             </div>
-            <p class="media-cap mono" data-opt-cap>OPT-03 · WATER CAUSTICS / SCREEN · #000000 · 5120×2880</p>
+            <p class="media-cap mono" data-opt-cap>OPT-03 · WATER CAUSTICS / SCREEN · #000000 · SCREEN ON GRADIENT · 5120×2880</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
               <span class="mono shelf-kicker">RELEASE 03 · OPTICAL STUDIO</span>
             </div>
             <h3 class="shelf-title">OPT-03 — Cinema Optics Overlays</h3>
-            <p class="shelf-desc">30× 5K physical water caustics, window shadows &amp; anamorphic prism leaks + 10× 4K loops.</p>
+            <p class="shelf-desc">30× 5K physical water caustics, window shadows &amp; anamorphic prism leaks + 10× 4K loops — blend-ready overlays for gradients, UI and editorial layouts.</p>
             <ul class="specs mono">
               <li>5120×2880 · 5K STILLS</li>
               <li>3840×2160 · 4K SEAMLESS LOOPS</li>
@@ -1336,6 +1339,7 @@ html.js-anim .motion-el{
     const capEl = container.querySelector('[data-opt-cap]');
     const code = container.dataset.optCode || 'OPT';
     const isMaskStage = stage.classList.contains('opt01-mask-stage');
+    const sceneImg = isMaskStage ? stage.querySelector('.opt01-scene') : null;
     const blendNoteEl = isMaskStage ? stage.querySelector('[data-opt01-blend]') : null;
     const layerBtns = isMaskStage ? Array.from(stage.querySelectorAll('[data-opt01-mode]')) : [];
 
@@ -1359,15 +1363,30 @@ html.js-anim .motion-el{
 
     const getActiveTab = () => tabs.find(t => t.classList.contains('is-active')) || tabs[0];
 
+    const updateSceneBg = (tab) => {
+      if (!isMaskStage || !sceneImg || !tab || !tab.dataset.bg) return;
+      const nextSrc = OPT_BASE + tab.dataset.bg;
+      if (sceneImg.getAttribute('src') !== nextSrc) {
+        sceneImg.setAttribute('src', nextSrc);
+      }
+    };
+
     const updateBlendNote = () => {
       if (!isMaskStage || !blendNoteEl) return;
       const blend = (stage.dataset.blend || 'screen').toUpperCase();
-      blendNoteEl.textContent = stage.dataset.layerMode === 'glass'
-        ? 'GLASS LAYER · ' + blend + ' OVER SCENE'
-        : 'SCENE ONLY · GLASS HIDDEN';
+      if (code === 'OPT-03') {
+        blendNoteEl.textContent = stage.dataset.layerMode === 'glass'
+          ? blend + ' OVERLAY · ON GRADIENT'
+          : 'BACKDROP ONLY · OVERLAY HIDDEN';
+      } else {
+        blendNoteEl.textContent = stage.dataset.layerMode === 'glass'
+          ? 'GLASS LAYER · ' + blend + ' ON GRADIENT'
+          : 'BACKDROP ONLY · GLASS HIDDEN';
+      }
     };
 
     if (isMaskStage) {
+      updateSceneBg(tabs[0]);
       stage.dataset.blend = tabs[0].dataset.blend || 'screen';
       updateBlendNote();
     }
@@ -1379,8 +1398,8 @@ html.js-anim .motion-el{
       if (isMaskStage) {
         const blend = (stage.dataset.blend || tab.dataset.blend || 'screen').toUpperCase();
         const layerText = stage.dataset.layerMode === 'scene'
-          ? 'SCENE ONLY'
-          : blend + ' OVER SCENE';
+          ? 'BACKDROP ONLY'
+          : blend + ' ON GRADIENT';
         capEl.textContent = code + ' · ' + name + ' / ' + tag + ' · ' + layerText + ' · 5120×2880';
         return;
       }
@@ -1397,6 +1416,7 @@ html.js-anim .motion-el{
         t.setAttribute('aria-selected', String(active));
       });
       if (isMaskStage) {
+        updateSceneBg(tab);
         stage.dataset.blend = tab.dataset.blend || 'screen';
         updateBlendNote();
       }
