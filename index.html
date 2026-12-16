@@ -29,6 +29,8 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   --radius-md:12px;
   --radius-sm:8px;
   --max-w:1260px;
+  --x-in:90px;
+  --x-out:48px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
@@ -40,7 +42,7 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 section,[id]{scroll-margin-top:80px}
 
-.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
+.accent-text{color:var(--accent)}
 .mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;line-height:1.4}
 .wrap{max-width:var(--max-w);margin:0 auto;padding:0 32px}
 
@@ -87,8 +89,7 @@ section,[id]{scroll-margin-top:80px}
 .hero-inner{position:relative;z-index:1;width:100%}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent);margin-bottom:22px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(228,197,144,0.7)}
-.hero h1{font-size:clamp(42px,6.2vw,78px);font-weight:400;line-height:1.03;letter-spacing:-0.03em;max-width:860px;margin-bottom:22px}
-.hero h1 .serif{color:var(--accent);font-size:1.08em}
+.hero h1{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(42px,6vw,76px);font-weight:500;font-style:normal;line-height:1.04;letter-spacing:-0.03em;max-width:860px;margin-bottom:22px}
 .hero-sub{max-width:580px;font-size:clamp(15px,1.4vw,18px);font-weight:300;color:var(--ink-muted);line-height:1.65;margin-bottom:34px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:56px}
 .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:28px;border-top:1px solid var(--border)}
@@ -100,8 +101,7 @@ section,[id]{scroll-margin-top:80px}
 .sec-head-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sec-label{color:var(--accent)}
 .sec-hint{color:var(--ink-dim)}
-.sec-title{font-size:clamp(34px,4.5vw,56px);font-weight:400;line-height:1.06;letter-spacing:-0.025em;margin-top:18px}
-.sec-title .serif{color:var(--accent);font-size:1.06em}
+.sec-title{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(34px,4.5vw,56px);font-weight:500;font-style:normal;line-height:1.06;letter-spacing:-0.025em;margin-top:18px}
 .sec-sub{margin-top:14px;max-width:660px;font-size:15.5px;font-weight:300;color:var(--ink-muted)}
 
 /* Filter Chips */
@@ -149,8 +149,7 @@ section,[id]{scroll-margin-top:80px}
 /* Lead Magnet Band */
 .lead-band{background:#111111;border-bottom:1px solid var(--border);padding:88px 0}
 .lead-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.lead-band h2{font-size:clamp(32px,4vw,50px);font-weight:400;line-height:1.08;letter-spacing:-0.025em;color:#ffffff;margin-bottom:12px}
-.lead-band h2 .serif{color:var(--accent);font-size:1.08em}
+.lead-band h2{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(32px,4vw,50px);font-weight:500;font-style:normal;line-height:1.08;letter-spacing:-0.025em;color:#ffffff;margin-bottom:12px}
 .lead-sub{font-size:15.5px;font-weight:300;color:var(--ink-muted);max-width:440px}
 .lead-form{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .lead-input{flex:1 1 240px;height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--border-strong);background:var(--bg);color:var(--ink);font-size:14px;outline:none;transition:border-color .2s}
@@ -169,67 +168,80 @@ section,[id]{scroll-margin-top:80px}
 .footer-links a{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);transition:color .2s}
 .footer-links a:hover{color:var(--accent)}
 
-/* Scroll Motion (Progressive Enhancement: only active when .js-anim is set) */
-html.js-anim .hero .eyebrow,
-html.js-anim .hero h1,
-html.js-anim .hero-sub,
-html.js-anim .hero-actions{
-  opacity:0;
-  transform:translateY(22px);
-  transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1);
+/* Scroll-Linked Continuous Motion (Progressive Enhancement: only active when .js-anim is set) */
+html.js-anim .hero{
+  --hero-p:0;
 }
-html.js-anim .hero.hero-ready .eyebrow{opacity:1;transform:none;transition-delay:40ms}
-html.js-anim .hero.hero-ready h1{opacity:1;transform:none;transition-delay:120ms}
-html.js-anim .hero.hero-ready .hero-sub{opacity:1;transform:none;transition-delay:210ms}
-html.js-anim .hero.hero-ready .hero-actions{opacity:1;transform:none;transition-delay:300ms}
+html.js-anim .hero-content{
+  opacity:calc(1 - var(--hero-p, 0) * 0.75);
+  transform:translate3d(0, calc(var(--hero-p, 0) * -46px), 0);
+  will-change:transform,opacity;
+}
+html.js-anim .hero-stats{
+  opacity:calc(1 - var(--hero-p, 0) * 0.45);
+  transform:translate3d(0, calc(var(--hero-p, 0) * 18px), 0);
+  will-change:transform,opacity;
+}
 
 html.js-anim .shelf{
-  opacity:0;
-  transform:translateX(-72px);
-  transition:opacity .9s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);
-  will-change:opacity,transform;
+  --dir:-1;
+  --in:1;
+  --out:1;
+  opacity:calc(var(--in) * (0.22 + 0.78 * var(--out)));
+  transform:
+    translate3d(
+      calc(var(--dir) * ((1 - var(--in)) * var(--x-in) + (1 - var(--out)) * var(--x-out))),
+      calc((1 - var(--in)) * 34px - (1 - var(--out)) * 28px),
+      0
+    )
+    scale(calc(0.975 + 0.025 * var(--in) - 0.015 * (1 - var(--out))));
+  will-change:transform,opacity;
 }
 html.js-anim .shelf.rev{
-  transform:translateX(72px);
-}
-html.js-anim .shelf.in-view{
-  opacity:1;
-  transform:translateX(0) scale(1);
+  --dir:1;
 }
 
 html.js-anim .shelf .media-frame img{
-  transform:scale(1.04);
-  opacity:0.86;
-  transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity .9s cubic-bezier(.16,1,.3,1);
-  will-change:transform,opacity;
-}
-html.js-anim .shelf.in-view .media-frame img{
-  transform:scale(1);
-  opacity:1;
+  transform:
+    translate3d(0, calc((1 - var(--in)) * -22px + (1 - var(--out)) * 22px), 0)
+    scale(calc(1 + (1 - var(--in)) * 0.06 - (1 - var(--out)) * 0.035));
+  will-change:transform;
 }
 
 html.js-anim .shelf .shelf-info > *{
-  opacity:0;
-  transform:translateY(22px);
-  transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);
+  --stagger:12px;
+  --op-shift:0;
+  opacity:calc(
+    clamp(0, (var(--in) - var(--op-shift)) / (1 - var(--op-shift)), 1) *
+    (0.32 + 0.68 * var(--out))
+  );
+  transform:translate3d(
+    0,
+    calc((1 - var(--in)) * var(--stagger) - (1 - var(--out)) * var(--stagger) * 0.65),
+    0
+  );
 }
-html.js-anim .shelf.in-view .shelf-info > *{
-  opacity:1;
-  transform:translateY(0);
+html.js-anim .shelf .shelf-info > :nth-child(1){--stagger:6px;--op-shift:0}
+html.js-anim .shelf .shelf-info > :nth-child(2){--stagger:9px;--op-shift:0.05}
+html.js-anim .shelf .shelf-info > :nth-child(3){--stagger:12px;--op-shift:0.1}
+html.js-anim .shelf .shelf-info > :nth-child(4){--stagger:15px;--op-shift:0.15}
+html.js-anim .shelf .shelf-info > :nth-child(5){--stagger:18px;--op-shift:0.2}
+html.js-anim .shelf .shelf-info > :nth-child(6){--stagger:21px;--op-shift:0.25}
+html.js-anim .shelf .shelf-info > :nth-child(7){--stagger:24px;--op-shift:0.3}
+
+html.js-anim .motion-el{
+  --in:1;
+  --out:1;
+  opacity:calc(var(--in) * (0.28 + 0.72 * var(--out)));
+  transform:translate3d(0, calc((1 - var(--in)) * 28px - (1 - var(--out)) * 22px), 0);
+  will-change:transform,opacity;
 }
-html.js-anim .shelf.in-view .shelf-info > :nth-child(1){transition-delay:60ms}
-html.js-anim .shelf.in-view .shelf-info > :nth-child(2){transition-delay:130ms}
-html.js-anim .shelf.in-view .shelf-info > :nth-child(3){transition-delay:200ms}
-html.js-anim .shelf.in-view .shelf-info > :nth-child(4){transition-delay:270ms}
-html.js-anim .shelf.in-view .shelf-info > :nth-child(5){transition-delay:340ms}
-html.js-anim .shelf.in-view .shelf-info > :nth-child(6){transition-delay:410ms}
-html.js-anim .shelf.in-view .shelf-info > :nth-child(7){transition-delay:480ms}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .scroll-progress{display:none}
-  .hero .eyebrow,.hero h1,.hero-sub,.hero-actions,
-  .shelf,.shelf.rev,.shelf .media-frame,.shelf .media-frame img,.shelf .shelf-info > *{
+  .hero-content,.hero-stats,
+  .shelf,.shelf.rev,.shelf .media-frame,.shelf .media-frame img,.shelf .shelf-info > *,.motion-el{
     opacity:1 !important;
     transform:none !important;
     transition:none !important;
@@ -252,14 +264,13 @@ html.js-anim .shelf.in-view .shelf-info > :nth-child(7){transition-delay:480ms}
   .brand .sub,.brand-divider{display:none}
 }
 @media (max-width:680px){
+  :root{--x-in:42px;--x-out:24px}
   .wrap,.nav-inner,.strip-inner{padding-left:20px;padding-right:20px}
   .hero{min-height:82vh;padding:112px 0 44px}
   .hero-stats{grid-template-columns:repeat(2,1fr);gap:20px}
   .sec-head{padding:56px 0 32px}
   .shelf{padding:56px 0}
   .lead-band{padding:64px 0}
-  html.js-anim .shelf{transform:translateX(-36px)}
-  html.js-anim .shelf.rev{transform:translateX(36px)}
 }
 </style>
 </head>
@@ -304,12 +315,14 @@ html.js-anim .shelf.in-view .shelf-info > :nth-child(7){transition-delay:480ms}
     <video autoplay muted loop playsinline preload="metadata" src="assets/vid/opt01-loop.mp4"></video>
   </div>
   <div class="wrap hero-inner">
-    <div class="eyebrow mono"><span class="dot" aria-hidden="true"></span>MATERIALBOX — INDEPENDENT STORE</div>
-    <h1>Materials, <em class="serif">Optics &amp; Motion</em> for Modern Design.</h1>
-    <p class="hero-sub">Production-ready 5K optical surfaces, 4K seamless loops and physically ray-traced CMF materials — instant download.</p>
-    <div class="hero-actions">
-      <a class="btn btn-solid" href="#store">Browse the Store</a>
-      <a class="btn btn-outline" href="#free">Download Free Sample</a>
+    <div class="hero-content">
+      <div class="eyebrow mono"><span class="dot" aria-hidden="true"></span>MATERIALBOX — INDEPENDENT STORE</div>
+      <h1>Materials, <span class="accent-text">Optics &amp; Motion</span> for Modern Design.</h1>
+      <p class="hero-sub">Production-ready 5K optical surfaces, 4K seamless loops and physically ray-traced CMF materials — instant download.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#store">Browse the Store</a>
+        <a class="btn btn-outline" href="#free">Download Free Sample</a>
+      </div>
     </div>
     <div class="hero-stats" role="list" aria-label="Store statistics">
       <div role="listitem">
@@ -443,7 +456,7 @@ html.js-anim .shelf.in-view .shelf-info > :nth-child(7){transition-delay:480ms}
         <div class="sec-head-top">
           <span class="mono sec-label">02 — CMF MATERIAL LIBRARY · SERIES 01</span>
         </div>
-        <h2 class="sec-title" id="cmf-heading">84 Materials. <em class="serif">Physically Ray-Traced.</em></h2>
+        <h2 class="sec-title" id="cmf-heading">84 Materials. <span class="accent-text">Physically Ray-Traced.</span></h2>
         <p class="sec-sub">Cycles-grade material libraries with Blender assets, truth sphere renders and instant delivery on Gumroad.</p>
         <div class="chips" role="tablist" aria-label="Filter CMF products">
           <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">ALL 06</button>
@@ -597,7 +610,7 @@ html.js-anim .shelf.in-view .shelf-info > :nth-child(7){transition-delay:480ms}
   </section>
 
   <!-- Slim Strip -->
-  <div class="strip" aria-label="Additional studio links">
+  <div class="strip motion-el" data-motion aria-label="Additional studio links">
     <div class="strip-inner">
       <a class="strip-link mono" href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">MOTION LIBRARY — 28 × 4K SEAMLESS LOOPS · SHOP ON POND5 ↗</a>
       <a class="strip-link mono" href="studio.html#lab">INTERACTIVE LAB — TEST LEGIBILITY &amp; BLEND LIVE →</a>
@@ -605,11 +618,11 @@ html.js-anim .shelf.in-view .shelf-info > :nth-child(7){transition-delay:480ms}
   </div>
 
   <!-- Free Sample Lead Magnet Band -->
-  <section class="lead-band" id="free" aria-labelledby="free-heading">
+  <section class="lead-band motion-el" data-motion id="free" aria-labelledby="free-heading">
     <div class="wrap">
       <div class="lead-grid">
         <div>
-          <h2 id="free-heading">Get the <em class="serif">free sample pack.</em></h2>
+          <h2 id="free-heading">Get the <span class="accent-text">free sample pack.</span></h2>
           <p class="lead-sub">Instant access to 5K stills, materials and motion loops.</p>
         </div>
         <div>
@@ -663,6 +676,102 @@ html.js-anim .shelf.in-view .shelf-info > :nth-child(7){transition-delay:480ms}
     }));
   }
 
+  // Free sample form -> Gumroad
+  const form = document.getElementById('freeForm');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      window.open('https://materialbox.gumroad.com/l/cmf-free-2-materials', '_blank', 'noopener');
+    });
+  }
+
+  // Scroll-linked motion engine
+  const clamp01 = v => (v <= 0 ? 0 : v >= 1 ? 1 : v);
+  const smooth = t => t * t * (3 - 2 * t);
+
+  const hero = document.querySelector('.hero');
+  const progressBar = document.getElementById('scrollProgressBar');
+  const motionNodes = Array.from(document.querySelectorAll('.shelf, [data-motion]'));
+
+  let vh = window.innerHeight || 800;
+  let docScrollable = 1;
+  let cachedItems = [];
+  let rafId = 0;
+
+  const measure = () => {
+    vh = window.innerHeight || 800;
+    docScrollable = Math.max(1, document.documentElement.scrollHeight - vh);
+    const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    cachedItems = motionNodes.map(el => {
+      const hidden = el.classList.contains('is-hidden');
+      if (hidden) {
+        return { el, hidden: true, top: 0, height: 0, lastIn: -1, lastOut: -1 };
+      }
+      const rect = el.getBoundingClientRect();
+      return {
+        el,
+        hidden: false,
+        top: rect.top + scrollY,
+        height: rect.height,
+        lastIn: -1,
+        lastOut: -1
+      };
+    });
+  };
+
+  const render = (forceAll) => {
+    rafId = 0;
+    const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+
+    // Top gold progress bar
+    if (progressBar) {
+      const ratio = clamp01(scrollY / docScrollable);
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    }
+
+    // Hero scroll fade & parallax (0 -> 0.8 * vh)
+    if (hero) {
+      const heroP = smooth(clamp01(scrollY / (vh * 0.8)));
+      hero.style.setProperty('--hero-p', heroP.toFixed(4));
+    }
+
+    // Shelves & motion elements
+    const inDenom = vh * 0.58;
+    const outDenom = vh * 0.62;
+    const margin = vh * 0.35;
+
+    for (let i = 0; i < cachedItems.length; i++) {
+      const item = cachedItems[i];
+      if (item.hidden) continue;
+
+      const top = item.top - scrollY;
+      const bottom = top + item.height;
+      const near = bottom > -margin && top < vh + margin;
+
+      const rawIn = clamp01((vh - top) / inDenom);
+      const rawOut = clamp01(bottom / outDenom);
+      const inVal = smooth(rawIn);
+      const outVal = smooth(rawOut);
+
+      if (forceAll || near || item.lastIn !== inVal || item.lastOut !== outVal) {
+        if (forceAll || Math.abs(item.lastIn - inVal) > 0.0005) {
+          item.el.style.setProperty('--in', inVal.toFixed(4));
+          item.lastIn = inVal;
+        }
+        if (forceAll || Math.abs(item.lastOut - outVal) > 0.0005) {
+          item.el.style.setProperty('--out', outVal.toFixed(4));
+          item.lastOut = outVal;
+        }
+      }
+    }
+  };
+
+  const schedule = () => {
+    if (!rafId) {
+      rafId = requestAnimationFrame(() => render(false));
+    }
+  };
+
   // CMF filter chips
   const chips = document.querySelectorAll('.chip[data-filter]');
   const cmfShelves = document.querySelectorAll('[data-cmf-cat]');
@@ -677,75 +786,37 @@ html.js-anim .shelf.in-view .shelf-info > :nth-child(7){transition-delay:480ms}
       cmfShelves.forEach(s => {
         const match = f === 'all' || s.dataset.cmfCat === f;
         s.classList.toggle('is-hidden', !match);
-        if (match && !reducedMotion) {
-          const rect = s.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
-            s.classList.add('in-view');
-          }
-        }
       });
+      if (!reducedMotion) {
+        measure();
+        render(true);
+      }
     });
   });
 
-  // Free sample form -> Gumroad
-  const form = document.getElementById('freeForm');
-  if (form) {
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      window.open('https://materialbox.gumroad.com/l/cmf-free-2-materials', '_blank', 'noopener');
-    });
-  }
+  if (!reducedMotion) {
+    measure();
+    render(true);
 
-  // Hero entrance
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    if (reducedMotion) {
-      hero.classList.add('hero-ready');
-    } else {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          hero.classList.add('hero-ready');
-        });
-      });
-    }
-  }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', () => {
+      measure();
+      schedule();
+    }, { passive: true });
+    window.addEventListener('load', () => {
+      measure();
+      render(true);
+    }, { passive: true });
 
-  // Shelf scroll reveal
-  const shelves = document.querySelectorAll('.shelf');
-  if (!reducedMotion && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          en.target.classList.add('in-view');
-          io.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
-    shelves.forEach(s => io.observe(s));
-  } else {
-    shelves.forEach(s => s.classList.add('in-view'));
-  }
-
-  // Top gold scroll progress bar
-  const progressBar = document.getElementById('scrollProgressBar');
-  if (progressBar && !reducedMotion) {
-    let ticking = false;
-    const updateProgress = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
-      ticking = false;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateProgress);
+    // Re-measure when lazy images finish loading and change shelf heights
+    document.querySelectorAll('.media-frame img').forEach(img => {
+      if (!img.complete) {
+        img.addEventListener('load', () => {
+          measure();
+          schedule();
+        }, { once: true, passive: true });
       }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    updateProgress();
+    });
   }
 })();
 </script>
