@@ -121,9 +121,336 @@ section,[id]{scroll-margin-top:80px}
 .media-frame{position:relative;border-radius:var(--radius-lg);overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:transform .55s cubic-bezier(.16,1,.3,1),border-color .4s ease,box-shadow .55s cubic-bezier(.16,1,.3,1)}
 .media-frame img{width:100%;height:auto;display:block;object-fit:contain}
 .shelf:hover .media-frame{transform:translateY(-4px);border-color:rgba(228,197,144,0.34);box-shadow:0 22px 48px rgba(0,0,0,0.45)}
-.live-pill{position:absolute;top:16px;left:16px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(7,7,9,0.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border-strong);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase}
+.live-pill{position:absolute;top:16px;left:16px;z-index:4;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(7,7,9,0.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border-strong);color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;pointer-events:none}
 .live-pill .live-dot{color:var(--accent)}
 .media-cap{margin-top:14px;color:var(--ink-dim)}
+
+/* Interactive Optical Video Stage & Style Switcher */
+.opt-stage{aspect-ratio:16/9;width:100%;background:var(--surface)}
+.opt-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--surface);opacity:0;transition:opacity .35s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:1}
+.opt-video.is-active{opacity:1;z-index:2}
+
+.opt-tabs{display:grid;gap:10px;margin-top:12px}
+.opt-tabs.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opt-tabs.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt-tab{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:transform .24s cubic-bezier(.16,1,.3,1),border-color .24s ease,box-shadow .28s ease,background .24s ease}
+.opt-tab:hover{transform:translateY(-2px);border-color:rgba(228,197,144,0.42);background:var(--surface-2)}
+.opt-tab.is-active{border-color:var(--accent);background:var(--surface-2);box-shadow:0 0 0 1px rgba(228,197,144,0.28),0 10px 24px rgba(0,0,0,0.42)}
+.opt-tab-thumb{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#0a0a0d}
+.opt-tab-thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.84) saturate(0.95);transition:transform .38s cubic-bezier(.16,1,.3,1),filter .26s ease}
+.opt-tab:hover .opt-tab-thumb img{filter:brightness(1.02) saturate(1.04);transform:scale(1.03)}
+.opt-tab.is-active .opt-tab-thumb img{filter:brightness(1.04) saturate(1.05)}
+.opt-tab-meta{padding:8px 10px 9px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.opt-tab-name{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s ease}
+.opt-tab-sub{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s ease}
+.opt-tab:hover .opt-tab-name{color:var(--ink)}
+.opt-tab.is-active .opt-tab-name{color:var(--accent)}
+.opt-tab.is-active .opt-tab-sub{color:var(--ink-muted)}
+
+/* CMF Material Sphere 3D Constellation Stage */
+.cmf-stage{
+  --mx:0;
+  --my:0;
+  --stage-glow:rgba(228,197,144,0.16);
+  --stage-rim:rgba(228,197,144,0.52);
+  position:relative;
+  aspect-ratio:4/3;
+  width:100%;
+  background:
+    radial-gradient(64% 58% at 50% 42%,rgba(46,45,56,0.52) 0%,rgba(17,17,22,0.84) 56%,rgba(8,8,11,0.98) 100%),
+    linear-gradient(180deg,#121218 0%,#08080b 100%);
+  isolation:isolate;
+  user-select:none;
+}
+.cmf-stage[data-cmf-stage="series-a"]{--stage-glow:rgba(218,210,196,0.15);--stage-rim:rgba(226,218,204,0.5)}
+.cmf-stage[data-cmf-stage="series-b"]{--stage-glow:rgba(212,168,118,0.17);--stage-rim:rgba(232,188,136,0.52)}
+.cmf-stage[data-cmf-stage="series-c"]{--stage-glow:rgba(156,192,228,0.16);--stage-rim:rgba(176,208,240,0.52)}
+.cmf-stage[data-cmf-stage="starter"]{--stage-glow:rgba(228,197,144,0.16);--stage-rim:rgba(228,197,144,0.5)}
+.cmf-stage[data-cmf-stage="free"]{--stage-glow:rgba(206,214,224,0.16);--stage-rim:rgba(228,197,144,0.55)}
+
+.cmf-stage::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    radial-gradient(52% 40% at calc(50% + var(--mx) * 6%) calc(44% + var(--my) * 6%),var(--stage-glow),transparent 72%),
+    radial-gradient(100% 90% at 50% 50%,transparent 58%,rgba(3,3,5,0.72) 100%);
+  transition:background .25s ease;
+}
+.cmf-stage::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  opacity:0.055;
+  background-image:radial-gradient(rgba(255,255,255,0.85) 0.55px,transparent 0.55px);
+  background-size:3px 3px;
+  mix-blend-mode:overlay;
+}
+.cmf-floor{
+  position:absolute;
+  left:10%;
+  right:10%;
+  bottom:7%;
+  height:18%;
+  z-index:1;
+  pointer-events:none;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.28) 52%,transparent 76%);
+  filter:blur(10px);
+}
+.cmf-badge{
+  position:absolute;
+  top:14px;
+  left:14px;
+  z-index:30;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 11px;
+  border-radius:999px;
+  background:rgba(7,7,10,0.68);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.11);
+  color:var(--ink-muted);
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  pointer-events:none;
+}
+.cmf-badge-dot{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 8px rgba(228,197,144,0.8);
+}
+
+.cmf-constellation{
+  position:absolute;
+  inset:0;
+  z-index:4;
+}
+
+.cmf-sphere{
+  --x:50%;
+  --y:50%;
+  --s:28%;
+  --z:5;
+  --px:6px;
+  --dur:6.4s;
+  --del:0s;
+  --dy:6px;
+  --rot:2.2deg;
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  width:var(--s);
+  aspect-ratio:1/1;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  z-index:var(--z);
+  transform:translate3d(calc(-50% + var(--mx) * var(--px)),calc(-50% + var(--my) * var(--px)),0) scale(0.95);
+  opacity:0.66;
+  filter:brightness(0.84) saturate(0.88);
+  transition:
+    transform .46s cubic-bezier(.22,1.15,.36,1),
+    opacity .36s ease,
+    filter .38s ease;
+  will-change:transform,opacity,filter;
+  -webkit-tap-highlight-color:transparent;
+}
+.cmf-sphere:focus-visible{
+  outline:none;
+}
+.cmf-sphere:focus-visible .cmf-sphere-body{
+  box-shadow:0 0 0 2px var(--accent),0 0 26px rgba(228,197,144,0.45);
+}
+
+.cmf-sphere-float{
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  animation:cmf-float var(--dur) ease-in-out var(--del) infinite;
+  animation-play-state:paused;
+}
+.cmf-stage.is-inview .cmf-sphere-float{
+  animation-play-state:running;
+}
+
+.cmf-sphere-shadow{
+  position:absolute;
+  left:14%;
+  right:14%;
+  bottom:-5%;
+  height:18%;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,0.68) 0%,rgba(0,0,0,0.22) 55%,transparent 78%);
+  filter:blur(6px);
+  pointer-events:none;
+  transform:scale(0.92);
+  opacity:0.65;
+  transition:transform .42s cubic-bezier(.22,1.15,.36,1),opacity .36s ease;
+}
+
+.cmf-sphere-body{
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  overflow:hidden;
+  transition:box-shadow .42s ease,transform .42s cubic-bezier(.22,1.15,.36,1);
+}
+.cmf-sphere-body::before{
+  content:'';
+  position:absolute;
+  inset:2%;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:2;
+  box-shadow:inset 0 1px 1.5px rgba(255,255,255,0.22),inset 0 -8px 16px rgba(0,0,0,0.34);
+  opacity:0.75;
+  transition:opacity .35s ease;
+}
+.cmf-sphere-body::after{
+  content:'';
+  position:absolute;
+  inset:-35%;
+  z-index:3;
+  pointer-events:none;
+  background:linear-gradient(118deg,transparent 36%,rgba(255,255,255,0.22) 48%,rgba(255,255,255,0.06) 54%,transparent 64%);
+  transform:translate3d(-65%,-10%,0) rotate(12deg);
+  opacity:0;
+  animation:cmf-sweep calc(var(--dur) * 1.15) ease-in-out var(--del) infinite;
+  animation-play-state:paused;
+}
+.cmf-stage.is-inview .cmf-sphere-body::after{
+  animation-play-state:running;
+}
+
+.cmf-sphere img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  filter:drop-shadow(0 14px 22px rgba(0,0,0,0.62));
+  transition:filter .38s ease,transform .46s cubic-bezier(.22,1.15,.36,1);
+  pointer-events:none;
+}
+
+/* Spotlight Active State */
+.cmf-sphere.is-spot{
+  z-index:22;
+  opacity:1;
+  filter:brightness(1.04) saturate(1.06);
+  transform:translate3d(calc(-50% + var(--mx) * var(--px)),calc(-50% + var(--my) * var(--px)),0) scale(1.15);
+}
+.cmf-sphere.is-spot .cmf-sphere-body{
+  box-shadow:0 0 0 1px var(--stage-rim),0 0 34px rgba(228,197,144,0.24),0 18px 36px rgba(0,0,0,0.62);
+}
+.cmf-sphere.is-spot .cmf-sphere-body::after{
+  opacity:0.95;
+}
+.cmf-sphere.is-spot .cmf-sphere-shadow{
+  transform:scale(1.14);
+  opacity:0.92;
+}
+.cmf-sphere.is-spot img{
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,0.72));
+}
+.cmf-sphere:hover .cmf-sphere-body{
+  transform:rotate(2.5deg) scale(1.03);
+}
+
+/* Stage Bottom Spotlight Pill */
+.cmf-hud{
+  position:absolute;
+  left:14px;
+  right:14px;
+  bottom:14px;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  pointer-events:none;
+}
+.cmf-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  max-width:100%;
+  padding:7px 13px;
+  border-radius:999px;
+  background:rgba(9,9,13,0.78);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.14);
+  box-shadow:0 8px 22px rgba(0,0,0,0.45);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--ink);
+  min-width:0;
+}
+.cmf-pill-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 10px rgba(228,197,144,0.85);
+  flex-shrink:0;
+}
+.cmf-pill-name{
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cmf-pill-sep{
+  color:var(--ink-dim);
+  flex-shrink:0;
+}
+.cmf-pill-fam{
+  color:var(--accent);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.cmf-pill-idx{
+  margin-left:auto;
+  padding:7px 11px;
+  border-radius:999px;
+  background:rgba(9,9,13,0.72);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.11);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.12em;
+  color:var(--ink-muted);
+  flex-shrink:0;
+}
+
+@keyframes cmf-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  50%{transform:translate3d(0,calc(var(--dy) * -1),0) rotate(var(--rot)) scale(1.015)}
+}
+@keyframes cmf-sweep{
+  0%,100%{transform:translate3d(-72%,-12%,0) rotate(12deg);opacity:0}
+  28%{opacity:0.55}
+  52%{transform:translate3d(72%,10%,0) rotate(12deg);opacity:0}
+}
 
 .shelf-kicker-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
 .shelf-kicker{color:var(--accent)}
@@ -201,7 +528,7 @@ html.js-anim .shelf.rev{
   --dir:1;
 }
 
-html.js-anim .shelf .media-frame img{
+html.js-anim .shelf .media-frame:not(.opt-stage):not(.cmf-stage) img{
   transform:
     translate3d(0, calc((1 - var(--in)) * -22px + (1 - var(--out)) * 22px), 0)
     scale(calc(1 + (1 - var(--in)) * 0.06 - (1 - var(--out)) * 0.035));
@@ -241,11 +568,26 @@ html.js-anim .motion-el{
   html{scroll-behavior:auto}
   .scroll-progress{display:none}
   .hero-content,.hero-stats,
-  .shelf,.shelf.rev,.shelf .media-frame,.shelf .media-frame img,.shelf .shelf-info > *,.motion-el{
+  .shelf,.shelf.rev,.shelf .media-frame,.shelf .media-frame img,.shelf .shelf-info > *,.motion-el,
+  .opt-video,.opt-tab,.opt-tab-thumb img{
     opacity:1 !important;
     transform:none !important;
     transition:none !important;
     will-change:auto !important;
+  }
+  .opt-video:not(.is-active){opacity:0 !important}
+  .cmf-sphere-float,.cmf-sphere-body::after{
+    animation:none !important;
+  }
+  .cmf-sphere{
+    transition:none !important;
+    transform:translate3d(-50%,-50%,0) scale(1) !important;
+    opacity:0.88 !important;
+    filter:none !important;
+  }
+  .cmf-sphere.is-spot{
+    opacity:1 !important;
+    transform:translate3d(-50%,-50%,0) scale(1.08) !important;
   }
 }
 
@@ -271,6 +613,35 @@ html.js-anim .motion-el{
   .sec-head{padding:56px 0 32px}
   .shelf{padding:56px 0}
   .lead-band{padding:64px 0}
+  .opt-tabs{gap:7px}
+  .opt-tab{border-radius:var(--radius-sm)}
+  .opt-tab-meta{padding:6px 6px 7px}
+  .opt-tab-name{font-size:9px;letter-spacing:0.03em}
+  .opt-tab-sub{font-size:8px;letter-spacing:0.04em}
+  .cmf-badge{top:10px;left:10px;font-size:8.5px;padding:4px 9px}
+  .cmf-hud{left:10px;right:10px;bottom:10px;gap:8px}
+  .cmf-pill{padding:6px 10px;font-size:9px;gap:6px}
+  .cmf-pill-idx{padding:6px 9px;font-size:9px}
+}
+
+/* OPT-01 Fluted Glass Mask Overlay Stage */
+.opt01-mask-stage{background:#08080b;isolation:isolate}
+.opt01-mask-stage .opt01-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.opt01-mask-stage .opt-video{object-fit:cover;background:transparent;z-index:1;mix-blend-mode:screen}
+.opt01-mask-stage .opt-video.is-active{z-index:2}
+.opt01-mask-stage[data-blend="overlay"] .opt-video{mix-blend-mode:overlay}
+.opt01-mask-stage[data-blend="multiply"] .opt-video{mix-blend-mode:multiply}
+.opt01-mask-stage[data-blend="lighten"] .opt-video{mix-blend-mode:lighten}
+.opt01-mask-stage[data-layer-mode="scene"] .opt-video{opacity:0 !important}
+.opt01-layer-toggle{position:absolute;top:16px;right:16px;z-index:5;display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(7,7,9,0.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border-strong)}
+.opt01-layer-toggle button{border:0;background:transparent;color:var(--ink-muted);padding:4px 10px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background .2s ease,color .2s ease}
+.opt01-layer-toggle button:hover{color:var(--ink)}
+.opt01-layer-toggle button.is-active{background:var(--accent);color:#09090b;font-weight:500}
+.opt01-blend-note{position:absolute;right:16px;bottom:14px;z-index:5;display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;background:rgba(7,7,9,0.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border-strong);color:var(--ink-muted);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.11em;text-transform:uppercase;pointer-events:none}
+@media (max-width:680px){
+  .opt01-layer-toggle{top:10px;right:10px;padding:2px}
+  .opt01-layer-toggle button{padding:3px 8px;font-size:8.5px}
+  .opt01-blend-note{right:10px;bottom:10px;padding:4px 9px;font-size:8.5px}
 }
 </style>
 </head>
@@ -360,19 +731,55 @@ html.js-anim .motion-el{
       <!-- Shelf OPT-01 -->
       <article class="shelf">
         <div class="shelf-grid">
-          <div class="shelf-media">
-            <div class="media-frame">
-              <img src="assets/img/opt01-cover.webp" alt="OPT-01 Reeded Optics fluted architectural glass surface" loading="lazy">
+          <div class="shelf-media" data-opt-showcase data-opt-code="OPT-01">
+            <div class="media-frame opt-stage opt01-mask-stage" data-layer-mode="glass" data-blend="screen">
+              <img class="opt01-scene" src="assets/interactive/opt/opt01-scene.jpg" alt="Travertine gallery scene used as the backdrop beneath the Reeded Optics glass layer" loading="lazy">
+              <video class="opt-video is-active" autoplay muted loop playsinline preload="auto" poster="assets/interactive/opt/opt01-obsidian-cyan-poster.jpg" aria-label="OPT-01 Reeded Optics interactive looping preview">
+                <source src="assets/interactive/opt/opt01-obsidian-cyan.mp4" type="video/mp4">
+              </video>
+              <video class="opt-video" muted loop playsinline preload="none" aria-hidden="true"></video>
               <span class="live-pill"><span class="live-dot" aria-hidden="true">●</span> LIVE 6s LOOP</span>
+              <div class="opt01-layer-toggle mono" role="group" aria-label="Compare scene with glass layer"><button type="button" class="is-active" data-opt01-mode="glass" aria-pressed="true">+ GLASS</button><button type="button" data-opt01-mode="scene" aria-pressed="false">SCENE</button></div>
+              <span class="opt01-blend-note mono" data-opt01-blend>GLASS LAYER · SCREEN OVER SCENE</span>
             </div>
-            <p class="media-cap mono">OPT-01 · DARKROOM FLUTED GLASS · 5120×2880</p>
+            <div class="opt-tabs cols-4" role="tablist" aria-label="OPT-01 style selector">
+              <button type="button" class="opt-tab is-active" role="tab" aria-selected="true" data-slug="opt01-obsidian-cyan" data-name="Obsidian Cyan" data-tag="DARK · 5K" data-blend="screen">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt01-obsidian-cyan-thumb.jpg" alt="Obsidian Cyan fluted glass preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Obsidian Cyan</span>
+                  <span class="opt-tab-sub">DARK · 5K</span>
+                </span>
+              </button>
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt01-sunset-orangery" data-name="Sunset Orangery" data-tag="LIGHT · 5K" data-blend="overlay">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt01-sunset-orangery-thumb.jpg" alt="Sunset Orangery fluted glass preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Sunset Orangery</span>
+                  <span class="opt-tab-sub">LIGHT · 5K</span>
+                </span>
+              </button>
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt01-amethyst-gold" data-name="Amethyst Gold" data-tag="DARK · 5K" data-blend="screen">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt01-amethyst-gold-thumb.jpg" alt="Amethyst Gold fluted glass preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Amethyst Gold</span>
+                  <span class="opt-tab-sub">DARK · 5K</span>
+                </span>
+              </button>
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt01-sage-daylight" data-name="Sage Daylight" data-tag="LIGHT · 5K" data-blend="overlay">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt01-sage-daylight-thumb.jpg" alt="Sage Daylight fluted glass preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Sage Daylight</span>
+                  <span class="opt-tab-sub">LIGHT · 5K</span>
+                </span>
+              </button>
+            </div>
+            <p class="media-cap mono" data-opt-cap>OPT-01 · OBSIDIAN CYAN / DARK · 5K · SCREEN OVER SCENE · 5120×2880</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
               <span class="mono shelf-kicker">RELEASE 01 · OPTICAL STUDIO</span>
             </div>
             <h3 class="shelf-title">OPT-01 — Reeded Optics / Architectural Glass</h3>
-            <p class="shelf-desc">30× 5K fluted glass backgrounds &amp; 10× 4K seamless motion loops with true 3-channel RGB optical dispersion.</p>
+            <p class="shelf-desc">30× 5K fluted glass effect layers &amp; 10× 4K seamless loops — blend over your own scene (Screen / Overlay) or use standalone as full-bleed backgrounds.</p>
             <ul class="specs mono">
               <li>5120×2880 · 5K STILLS</li>
               <li>3840×2160 · 4K SEAMLESS LOOPS</li>
@@ -391,11 +798,45 @@ html.js-anim .motion-el{
       <!-- Shelf OPT-02 -->
       <article class="shelf rev">
         <div class="shelf-grid">
-          <div class="shelf-media">
-            <div class="media-frame">
-              <img src="assets/img/opt02-cover.webp" alt="OPT-02 Quiet Luxury Drapery obsidian silk texture" loading="lazy">
+          <div class="shelf-media" data-opt-showcase data-opt-code="OPT-02">
+            <div class="media-frame opt-stage">
+              <video class="opt-video is-active" autoplay muted loop playsinline preload="auto" poster="assets/interactive/opt/opt02-obsidian-sapphire-poster.jpg" aria-label="OPT-02 Quiet Luxury Drapery interactive looping preview">
+                <source src="assets/interactive/opt/opt02-obsidian-sapphire.mp4" type="video/mp4">
+              </video>
+              <video class="opt-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="live-pill"><span class="live-dot" aria-hidden="true">●</span> LIVE 6s LOOP</span>
             </div>
-            <p class="media-cap mono">OPT-02 · QUIET LUXURY DRAPERY · 5120×2880</p>
+            <div class="opt-tabs cols-4" role="tablist" aria-label="OPT-02 style selector">
+              <button type="button" class="opt-tab is-active" role="tab" aria-selected="true" data-slug="opt02-obsidian-sapphire" data-name="Obsidian Sapphire" data-tag="LIQUID SATIN">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt02-obsidian-sapphire-thumb.jpg" alt="Obsidian Sapphire liquid satin preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Obsidian Sapphire</span>
+                  <span class="opt-tab-sub">LIQUID SATIN</span>
+                </span>
+              </button>
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt02-midnight-slate" data-name="Midnight Slate" data-tag="MATTE VELVET">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt02-midnight-slate-thumb.jpg" alt="Midnight Slate matte velvet preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Midnight Slate</span>
+                  <span class="opt-tab-sub">MATTE VELVET</span>
+                </span>
+              </button>
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt02-pearl-champagne" data-name="Pearl Champagne" data-tag="LIGHT SILK">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt02-pearl-champagne-thumb.jpg" alt="Pearl Champagne light silk preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Pearl Champagne</span>
+                  <span class="opt-tab-sub">LIGHT SILK</span>
+                </span>
+              </button>
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt02-blush-rose-pearl" data-name="Blush Rose Pearl" data-tag="LIGHT SILK">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt02-blush-rose-pearl-thumb.jpg" alt="Blush Rose Pearl light silk preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Blush Rose Pearl</span>
+                  <span class="opt-tab-sub">LIGHT SILK</span>
+                </span>
+              </button>
+            </div>
+            <p class="media-cap mono" data-opt-cap>OPT-02 · OBSIDIAN SAPPHIRE / LIQUID SATIN · 5120×2880</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
@@ -420,12 +861,38 @@ html.js-anim .motion-el{
       <!-- Shelf OPT-03 -->
       <article class="shelf">
         <div class="shelf-grid">
-          <div class="shelf-media">
-            <div class="media-frame">
-              <img src="assets/img/opt03-cover.webp" alt="OPT-03 Cinema Optics Overlays water caustics and prism leaks" loading="lazy">
+          <div class="shelf-media" data-opt-showcase data-opt-code="OPT-03">
+            <div class="media-frame opt-stage">
+              <video class="opt-video is-active" autoplay muted loop playsinline preload="auto" poster="assets/interactive/opt/opt03-water-caustics-poster.jpg" aria-label="OPT-03 Cinema Optics Overlays interactive looping preview">
+                <source src="assets/interactive/opt/opt03-water-caustics.mp4" type="video/mp4">
+              </video>
+              <video class="opt-video" muted loop playsinline preload="none" aria-hidden="true"></video>
               <span class="live-pill"><span class="live-dot" aria-hidden="true">●</span> LIVE 6s LOOP</span>
             </div>
-            <p class="media-cap mono">OPT-03 · CINEMA OPTICS · 5120×2880</p>
+            <div class="opt-tabs cols-3" role="tablist" aria-label="OPT-03 style selector">
+              <button type="button" class="opt-tab is-active" role="tab" aria-selected="true" data-slug="opt03-water-caustics" data-name="Water Caustics" data-tag="SCREEN · #000000">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt03-water-caustics-thumb.jpg" alt="Water Caustics overlay preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Water Caustics</span>
+                  <span class="opt-tab-sub">SCREEN · #000000</span>
+                </span>
+              </button>
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt03-window-shadows" data-name="Window Shadows" data-tag="MULTIPLY · #FFFFFF">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt03-window-shadows-thumb.jpg" alt="Window Shadows overlay preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Window Shadows</span>
+                  <span class="opt-tab-sub">MULTIPLY · #FFFFFF</span>
+                </span>
+              </button>
+              <button type="button" class="opt-tab" role="tab" aria-selected="false" data-slug="opt03-prism-leaks" data-name="Prism Light Leaks" data-tag="SCREEN · #000000">
+                <span class="opt-tab-thumb"><img src="assets/interactive/opt/opt03-prism-leaks-thumb.jpg" alt="Prism Light Leaks overlay preview" loading="lazy"></span>
+                <span class="opt-tab-meta">
+                  <span class="opt-tab-name">Prism Light Leaks</span>
+                  <span class="opt-tab-sub">SCREEN · #000000</span>
+                </span>
+              </button>
+            </div>
+            <p class="media-cap mono" data-opt-cap>OPT-03 · WATER CAUSTICS / SCREEN · #000000 · 5120×2880</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
@@ -472,9 +939,53 @@ html.js-anim .motion-el{
       <article class="shelf" data-cmf-cat="bundle">
         <div class="shelf-grid">
           <div class="shelf-media">
-            <div class="media-frame">
-              <img src="assets/img/cmf-bundle.jpg" alt="CMF Series 01 Complete Bundle 84 material truth spheres" loading="lazy">
+            <div class="media-frame cmf-stage" data-cmf-stage="bundle" data-cmf-interval="2100" aria-label="CMF Series 01 Complete Bundle interactive material spheres">
+              <div class="cmf-floor" aria-hidden="true"></div>
+              <span class="cmf-badge"><span class="cmf-badge-dot" aria-hidden="true"></span>MATERIAL SPHERES · CYCLES RAY-TRACED</span>
+              <div class="cmf-constellation">
+                <button type="button" class="cmf-sphere is-spot" data-name="Tan Terrazzo" data-family="TERRAZZO" style="--x:28%;--y:48%;--s:34%;--z:10;--px:10px;--dur:6.2s;--del:-0.4s;--dy:7px;--rot:2.2deg" aria-label="Tan Terrazzo — TERRAZZO">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/terrazzo006.webp" alt="Tan Terrazzo — TERRAZZO" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Roman Travertine" data-family="TRAVERTINE" style="--x:68%;--y:54%;--s:32%;--z:9;--px:9px;--dur:6.8s;--del:-1.8s;--dy:8px;--rot:-2.4deg" aria-label="Roman Travertine — TRAVERTINE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/travertine004.webp" alt="Roman Travertine — TRAVERTINE" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Dark Grey Marble" data-family="MARBLE" style="--x:50%;--y:34%;--s:26%;--z:8;--px:8px;--dur:5.9s;--del:-2.6s;--dy:6px;--rot:2.6deg" aria-label="Dark Grey Marble — MARBLE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/marble002.webp" alt="Dark Grey Marble — MARBLE" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Fair-Faced Concrete" data-family="CONCRETE" style="--x:16%;--y:28%;--s:20%;--z:5;--px:5px;--dur:7.1s;--del:-3.2s;--dy:5px;--rot:-2deg" aria-label="Fair-Faced Concrete — CONCRETE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/concrete008.webp" alt="Fair-Faced Concrete — CONCRETE" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Walnut" data-family="WALNUT" style="--x:47%;--y:67%;--s:24%;--z:7;--px:7px;--dur:6.5s;--del:-1.1s;--dy:7px;--rot:2.1deg" aria-label="Walnut — WALNUT">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/wood013.webp" alt="Walnut — WALNUT" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Rosewood Veneer" data-family="WOOD" style="--x:84%;--y:32%;--s:21%;--z:6;--px:6px;--dur:7.4s;--del:-4.1s;--dy:6px;--rot:-2.8deg" aria-label="Rosewood Veneer — WOOD">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/rosewood_veneer1.webp" alt="Rosewood Veneer — WOOD" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Green Woven Textile" data-family="WOVEN TEXTILE" style="--x:21%;--y:74%;--s:19%;--z:5;--px:5px;--dur:6.1s;--del:-2.2s;--dy:5px;--rot:3deg" aria-label="Green Woven Textile — WOVEN TEXTILE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/fabric052.webp" alt="Green Woven Textile — WOVEN TEXTILE" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Tan Matte Leather" data-family="LEATHER" style="--x:72%;--y:24%;--s:18%;--z:4;--px:4px;--dur:7.6s;--del:-0.9s;--dy:5px;--rot:-2.3deg" aria-label="Tan Matte Leather — LEATHER">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/leather035d.webp" alt="Tan Matte Leather — LEATHER" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Polished Aluminum" data-family="ALUMINUM" style="--x:36%;--y:21%;--s:17%;--z:4;--px:4px;--dur:5.8s;--del:-3.7s;--dy:4px;--rot:2.5deg" aria-label="Polished Aluminum — ALUMINUM">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/metal050c.webp" alt="Polished Aluminum — ALUMINUM" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Brushed Satin Metal" data-family="METAL" style="--x:86%;--y:64%;--s:18%;--z:5;--px:5px;--dur:6.9s;--del:-2.9s;--dy:6px;--rot:-2.1deg" aria-label="Brushed Satin Metal — METAL">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/metal055a.webp" alt="Brushed Satin Metal — METAL" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Corrugated Iron" data-family="INDUSTRIAL METAL" style="--x:61%;--y:77%;--s:15%;--z:3;--px:3px;--dur:7.8s;--del:-1.5s;--dy:4px;--rot:2.8deg" aria-label="Corrugated Iron — INDUSTRIAL METAL">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/corrugated_iron_02.webp" alt="Corrugated Iron — INDUSTRIAL METAL" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Blue Plastic" data-family="PLASTIC" style="--x:12%;--y:55%;--s:15%;--z:3;--px:3px;--dur:6.4s;--del:-4.5s;--dy:4px;--rot:-2.6deg" aria-label="Blue Plastic — PLASTIC">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/plastic015b.webp" alt="Blue Plastic — PLASTIC" loading="lazy"></span></span>
+                </button>
+              </div>
+              <div class="cmf-hud">
+                <div class="cmf-pill"><span class="cmf-pill-dot" aria-hidden="true"></span><span class="cmf-pill-name" data-cmf-name>Tan Terrazzo</span><span class="cmf-pill-sep">·</span><span class="cmf-pill-fam" data-cmf-fam>TERRAZZO</span></div>
+                <div class="cmf-pill-idx" data-cmf-idx>01 / 12</div>
+              </div>
             </div>
+            <p class="media-cap mono">CMF · 84 MATERIALS · TRUTH-SPHERE RENDERS</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
@@ -496,9 +1007,35 @@ html.js-anim .motion-el{
       <article class="shelf rev" data-cmf-cat="series-a">
         <div class="shelf-grid">
           <div class="shelf-media">
-            <div class="media-frame">
-              <img src="assets/img/cmf-series-a.jpg" alt="Series A Minimal Architecture stone and concrete material spheres" loading="lazy">
+            <div class="media-frame cmf-stage" data-cmf-stage="series-a" data-cmf-interval="2350" aria-label="Series A Minimal Architecture interactive material spheres">
+              <div class="cmf-floor" aria-hidden="true"></div>
+              <span class="cmf-badge"><span class="cmf-badge-dot" aria-hidden="true"></span>MATERIAL SPHERES · CYCLES RAY-TRACED</span>
+              <div class="cmf-constellation">
+                <button type="button" class="cmf-sphere is-spot" data-name="Tan Terrazzo" data-family="TERRAZZO" style="--x:34%;--y:52%;--s:38%;--z:10;--px:10px;--dur:6.4s;--del:-0.7s;--dy:7px;--rot:2.2deg" aria-label="Tan Terrazzo — TERRAZZO">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/terrazzo006.webp" alt="Tan Terrazzo — TERRAZZO" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Taupe Travertine" data-family="TRAVERTINE" style="--x:69%;--y:41%;--s:31%;--z:8;--px:8px;--dur:7.0s;--del:-2.1s;--dy:8px;--rot:-2.5deg" aria-label="Taupe Travertine — TRAVERTINE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/travertine005.webp" alt="Taupe Travertine — TRAVERTINE" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Dark Grey Marble" data-family="MARBLE" style="--x:59%;--y:70%;--s:26%;--z:7;--px:7px;--dur:6.0s;--del:-3.4s;--dy:6px;--rot:2.4deg" aria-label="Dark Grey Marble — MARBLE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/marble002.webp" alt="Dark Grey Marble — MARBLE" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Dark Green Marble" data-family="MARBLE" style="--x:21%;--y:26%;--s:22%;--z:5;--px:5px;--dur:7.3s;--del:-1.3s;--dy:5px;--rot:-2.1deg" aria-label="Dark Green Marble — MARBLE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/marble009.webp" alt="Dark Green Marble — MARBLE" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Grey Microcement" data-family="MICROCEMENT" style="--x:49%;--y:24%;--s:19%;--z:4;--px:4px;--dur:6.7s;--del:-4.2s;--dy:5px;--rot:2.8deg" aria-label="Grey Microcement — MICROCEMENT">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/concrete023.webp" alt="Grey Microcement — MICROCEMENT" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Fair-Faced Concrete" data-family="CONCRETE" style="--x:84%;--y:63%;--s:18%;--z:4;--px:4px;--dur:7.5s;--del:-2.8s;--dy:4px;--rot:-2.3deg" aria-label="Fair-Faced Concrete — CONCRETE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/concrete008.webp" alt="Fair-Faced Concrete — CONCRETE" loading="lazy"></span></span>
+                </button>
+              </div>
+              <div class="cmf-hud">
+                <div class="cmf-pill"><span class="cmf-pill-dot" aria-hidden="true"></span><span class="cmf-pill-name" data-cmf-name>Tan Terrazzo</span><span class="cmf-pill-sep">·</span><span class="cmf-pill-fam" data-cmf-fam>TERRAZZO</span></div>
+                <div class="cmf-pill-idx" data-cmf-idx>01 / 06</div>
+              </div>
             </div>
+            <p class="media-cap mono">CMF · SERIES A · ARCHITECTURAL STONE &amp; CONCRETE</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
@@ -519,9 +1056,35 @@ html.js-anim .motion-el{
       <article class="shelf" data-cmf-cat="series-b">
         <div class="shelf-grid">
           <div class="shelf-media">
-            <div class="media-frame">
-              <img src="assets/img/cmf-series-b.jpg" alt="Series B Home and Living wood, velvet and leather material spheres" loading="lazy">
+            <div class="media-frame cmf-stage" data-cmf-stage="series-b" data-cmf-interval="2250" aria-label="Series B Home and Living interactive material spheres">
+              <div class="cmf-floor" aria-hidden="true"></div>
+              <span class="cmf-badge"><span class="cmf-badge-dot" aria-hidden="true"></span>MATERIAL SPHERES · CYCLES RAY-TRACED</span>
+              <div class="cmf-constellation">
+                <button type="button" class="cmf-sphere is-spot" data-name="Walnut" data-family="WALNUT" style="--x:64%;--y:50%;--s:38%;--z:10;--px:10px;--dur:6.6s;--del:-0.5s;--dy:8px;--rot:-2.2deg" aria-label="Walnut — WALNUT">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/wood013.webp" alt="Walnut — WALNUT" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Honey Oak" data-family="OAK" style="--x:29%;--y:42%;--s:30%;--z:8;--px:8px;--dur:6.1s;--del:-2.3s;--dy:7px;--rot:2.5deg" aria-label="Honey Oak — OAK">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/wood063.webp" alt="Honey Oak — OAK" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Rosewood Veneer" data-family="WOOD" style="--x:43%;--y:70%;--s:25%;--z:7;--px:7px;--dur:7.2s;--del:-1.6s;--dy:6px;--rot:-2.6deg" aria-label="Rosewood Veneer — WOOD">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/rosewood_veneer1.webp" alt="Rosewood Veneer — WOOD" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Light Grey Velvet" data-family="VELVET" style="--x:51%;--y:24%;--s:22%;--z:5;--px:5px;--dur:6.9s;--del:-3.8s;--dy:5px;--rot:2.1deg" aria-label="Light Grey Velvet — VELVET">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/fabric034.webp" alt="Light Grey Velvet — VELVET" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Green Woven Textile" data-family="WOVEN TEXTILE" style="--x:82%;--y:28%;--s:19%;--z:4;--px:4px;--dur:7.4s;--del:-2.9s;--dy:5px;--rot:-2.4deg" aria-label="Green Woven Textile — WOVEN TEXTILE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/fabric052.webp" alt="Green Woven Textile — WOVEN TEXTILE" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Tan Matte Leather" data-family="LEATHER" style="--x:18%;--y:67%;--s:20%;--z:5;--px:5px;--dur:6.3s;--del:-4.1s;--dy:5px;--rot:2.7deg" aria-label="Tan Matte Leather — LEATHER">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/leather035d.webp" alt="Tan Matte Leather — LEATHER" loading="lazy"></span></span>
+                </button>
+              </div>
+              <div class="cmf-hud">
+                <div class="cmf-pill"><span class="cmf-pill-dot" aria-hidden="true"></span><span class="cmf-pill-name" data-cmf-name>Walnut</span><span class="cmf-pill-sep">·</span><span class="cmf-pill-fam" data-cmf-fam>WALNUT</span></div>
+                <div class="cmf-pill-idx" data-cmf-idx>01 / 06</div>
+              </div>
             </div>
+            <p class="media-cap mono">CMF · SERIES B · TACTILE WOOD, TEXTILE &amp; LEATHER</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
@@ -542,9 +1105,35 @@ html.js-anim .motion-el{
       <article class="shelf rev" data-cmf-cat="series-c">
         <div class="shelf-grid">
           <div class="shelf-media">
-            <div class="media-frame">
-              <img src="assets/img/cmf-series-c.jpg" alt="Series C Industrial Hardware brushed metal and polymer spheres" loading="lazy">
+            <div class="media-frame cmf-stage" data-cmf-stage="series-c" data-cmf-interval="2450" aria-label="Series C Industrial Hardware interactive material spheres">
+              <div class="cmf-floor" aria-hidden="true"></div>
+              <span class="cmf-badge"><span class="cmf-badge-dot" aria-hidden="true"></span>MATERIAL SPHERES · CYCLES RAY-TRACED</span>
+              <div class="cmf-constellation">
+                <button type="button" class="cmf-sphere is-spot" data-name="Black Satin Metal" data-family="BRUSHED METAL" style="--x:45%;--y:49%;--s:37%;--z:10;--px:10px;--dur:6.3s;--del:-0.6s;--dy:7px;--rot:2.1deg" aria-label="Black Satin Metal — BRUSHED METAL">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/metal031.webp" alt="Black Satin Metal — BRUSHED METAL" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Polished Aluminum" data-family="ALUMINUM" style="--x:75%;--y:36%;--s:29%;--z:8;--px:8px;--dur:6.9s;--del:-2.4s;--dy:8px;--rot:-2.6deg" aria-label="Polished Aluminum — ALUMINUM">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/metal050c.webp" alt="Polished Aluminum — ALUMINUM" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Diamond Plate Steel" data-family="INDUSTRIAL METAL" style="--x:21%;--y:64%;--s:25%;--z:7;--px:7px;--dur:6.0s;--del:-1.9s;--dy:6px;--rot:2.5deg" aria-label="Diamond Plate Steel — INDUSTRIAL METAL">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/diamondplate008c.webp" alt="Diamond Plate Steel — INDUSTRIAL METAL" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Corrugated Iron" data-family="INDUSTRIAL METAL" style="--x:24%;--y:29%;--s:21%;--z:5;--px:5px;--dur:7.3s;--del:-3.5s;--dy:5px;--rot:-2.2deg" aria-label="Corrugated Iron — INDUSTRIAL METAL">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/corrugated_iron_02.webp" alt="Corrugated Iron — INDUSTRIAL METAL" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Pebbled Rubber" data-family="RUBBER" style="--x:72%;--y:69%;--s:22%;--z:6;--px:6px;--dur:6.7s;--del:-1.1s;--dy:6px;--rot:2.7deg" aria-label="Pebbled Rubber — RUBBER">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/plastic003.webp" alt="Pebbled Rubber — RUBBER" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Blue Plastic" data-family="PLASTIC" style="--x:53%;--y:22%;--s:17%;--z:4;--px:4px;--dur:7.5s;--del:-4.3s;--dy:4px;--rot:-2.8deg" aria-label="Blue Plastic — PLASTIC">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/plastic015b.webp" alt="Blue Plastic — PLASTIC" loading="lazy"></span></span>
+                </button>
+              </div>
+              <div class="cmf-hud">
+                <div class="cmf-pill"><span class="cmf-pill-dot" aria-hidden="true"></span><span class="cmf-pill-name" data-cmf-name>Black Satin Metal</span><span class="cmf-pill-sep">·</span><span class="cmf-pill-fam" data-cmf-fam>BRUSHED METAL</span></div>
+                <div class="cmf-pill-idx" data-cmf-idx>01 / 06</div>
+              </div>
             </div>
+            <p class="media-cap mono">CMF · SERIES C · METALS, RUBBER &amp; TECHNICAL POLYMERS</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
@@ -565,9 +1154,35 @@ html.js-anim .motion-el{
       <article class="shelf" data-cmf-cat="starter">
         <div class="shelf-grid">
           <div class="shelf-media">
-            <div class="media-frame">
-              <img src="assets/img/cmf-starter.jpg" alt="Starter Taste Pack 6 foundational material spheres" loading="lazy">
+            <div class="media-frame cmf-stage" data-cmf-stage="starter" data-cmf-interval="2300" aria-label="Starter Taste Pack interactive material spheres">
+              <div class="cmf-floor" aria-hidden="true"></div>
+              <span class="cmf-badge"><span class="cmf-badge-dot" aria-hidden="true"></span>MATERIAL SPHERES · CYCLES RAY-TRACED</span>
+              <div class="cmf-constellation">
+                <button type="button" class="cmf-sphere is-spot" data-name="Tan Terrazzo" data-family="TERRAZZO" style="--x:32%;--y:46%;--s:36%;--z:10;--px:10px;--dur:6.5s;--del:-0.8s;--dy:7px;--rot:2.3deg" aria-label="Tan Terrazzo — TERRAZZO">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/terrazzo006.webp" alt="Tan Terrazzo — TERRAZZO" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Roman Travertine" data-family="TRAVERTINE" style="--x:67%;--y:56%;--s:32%;--z:9;--px:9px;--dur:7.1s;--del:-2.2s;--dy:8px;--rot:-2.4deg" aria-label="Roman Travertine — TRAVERTINE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/travertine004.webp" alt="Roman Travertine — TRAVERTINE" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Rosewood Veneer" data-family="WOOD" style="--x:59%;--y:27%;--s:24%;--z:7;--px:7px;--dur:6.2s;--del:-3.1s;--dy:6px;--rot:2.6deg" aria-label="Rosewood Veneer — WOOD">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/rosewood_veneer1.webp" alt="Rosewood Veneer — WOOD" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Light Grey Velvet" data-family="VELVET" style="--x:43%;--y:72%;--s:22%;--z:6;--px:6px;--dur:6.8s;--del:-1.4s;--dy:5px;--rot:-2.1deg" aria-label="Light Grey Velvet — VELVET">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/fabric034.webp" alt="Light Grey Velvet — VELVET" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Dark Matte Plastic" data-family="PLASTIC" style="--x:18%;--y:70%;--s:19%;--z:4;--px:4px;--dur:7.4s;--del:-4.0s;--dy:5px;--rot:2.5deg" aria-label="Dark Matte Plastic — PLASTIC">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/plastic002.webp" alt="Dark Matte Plastic — PLASTIC" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Corrugated Iron" data-family="INDUSTRIAL METAL" style="--x:84%;--y:33%;--s:18%;--z:4;--px:4px;--dur:6.0s;--del:-2.7s;--dy:4px;--rot:-2.7deg" aria-label="Corrugated Iron — INDUSTRIAL METAL">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/corrugated_iron_02.webp" alt="Corrugated Iron — INDUSTRIAL METAL" loading="lazy"></span></span>
+                </button>
+              </div>
+              <div class="cmf-hud">
+                <div class="cmf-pill"><span class="cmf-pill-dot" aria-hidden="true"></span><span class="cmf-pill-name" data-cmf-name>Tan Terrazzo</span><span class="cmf-pill-sep">·</span><span class="cmf-pill-fam" data-cmf-fam>TERRAZZO</span></div>
+                <div class="cmf-pill-idx" data-cmf-idx>01 / 06</div>
+              </div>
             </div>
+            <p class="media-cap mono">CMF · 06 MATERIALS · FOUNDATIONAL TASTE PACK</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
@@ -588,9 +1203,23 @@ html.js-anim .motion-el{
       <article class="shelf rev" data-cmf-cat="free">
         <div class="shelf-grid">
           <div class="shelf-media">
-            <div class="media-frame">
-              <img src="assets/img/cmf-free.jpg" alt="Free Sample brushed satin metal and Roman travertine spheres" loading="lazy">
+            <div class="media-frame cmf-stage" data-cmf-stage="free" data-cmf-interval="2550" aria-label="Free Sample interactive material spheres">
+              <div class="cmf-floor" aria-hidden="true"></div>
+              <span class="cmf-badge"><span class="cmf-badge-dot" aria-hidden="true"></span>MATERIAL SPHERES · CYCLES RAY-TRACED</span>
+              <div class="cmf-constellation">
+                <button type="button" class="cmf-sphere is-spot" data-name="Brushed Satin Metal" data-family="METAL" style="--x:37%;--y:47%;--s:42%;--z:10;--px:10px;--dur:6.4s;--del:-0.5s;--dy:8px;--rot:2.2deg" aria-label="Brushed Satin Metal — METAL">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/metal055a.webp" alt="Brushed Satin Metal — METAL" loading="lazy"></span></span>
+                </button>
+                <button type="button" class="cmf-sphere" data-name="Roman Travertine" data-family="TRAVERTINE" style="--x:66%;--y:54%;--s:36%;--z:8;--px:7px;--dur:7.1s;--del:-2.6s;--dy:7px;--rot:-2.4deg" aria-label="Roman Travertine — TRAVERTINE">
+                  <span class="cmf-sphere-float"><span class="cmf-sphere-shadow" aria-hidden="true"></span><span class="cmf-sphere-body"><img src="assets/interactive/cmf/spheres/travertine004.webp" alt="Roman Travertine — TRAVERTINE" loading="lazy"></span></span>
+                </button>
+              </div>
+              <div class="cmf-hud">
+                <div class="cmf-pill"><span class="cmf-pill-dot" aria-hidden="true"></span><span class="cmf-pill-name" data-cmf-name>Brushed Satin Metal</span><span class="cmf-pill-sep">·</span><span class="cmf-pill-fam" data-cmf-fam>METAL</span></div>
+                <div class="cmf-pill-idx" data-cmf-idx>01 / 02</div>
+              </div>
             </div>
+            <p class="media-cap mono">CMF · 02 MATERIALS · FREE TRUTH-SPHERE SAMPLE</p>
           </div>
           <div class="shelf-info">
             <div class="shelf-kicker-row">
@@ -661,6 +1290,7 @@ html.js-anim .motion-el{
 <script>
 (function(){
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
 
   // Mobile nav toggle
   const toggle = document.getElementById('navToggle');
@@ -684,6 +1314,391 @@ html.js-anim .motion-el{
       window.open('https://materialbox.gumroad.com/l/cmf-free-2-materials', '_blank', 'noopener');
     });
   }
+
+  // Interactive Optical Video Showcase (OPT-01 / OPT-02 / OPT-03)
+  const OPT_BASE = 'assets/interactive/opt/';
+  const showcases = Array.from(document.querySelectorAll('[data-opt-showcase]'));
+  const stageStates = new Map();
+
+  const safePlay = (vid) => {
+    if (!vid || reducedMotion) return;
+    vid.muted = true;
+    const p = vid.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {});
+    }
+  };
+
+  showcases.forEach(container => {
+    const stage = container.querySelector('.opt-stage');
+    const videos = Array.from(stage.querySelectorAll('.opt-video'));
+    const tabs = Array.from(container.querySelectorAll('.opt-tab'));
+    const capEl = container.querySelector('[data-opt-cap]');
+    const code = container.dataset.optCode || 'OPT';
+    const isMaskStage = stage.classList.contains('opt01-mask-stage');
+    const blendNoteEl = isMaskStage ? stage.querySelector('[data-opt01-blend]') : null;
+    const layerBtns = isMaskStage ? Array.from(stage.querySelectorAll('[data-opt01-mode]')) : [];
+
+    if (videos.length < 2 || !tabs.length) return;
+
+    const state = {
+      activeIndex: 0,
+      currentSlug: tabs[0].dataset.slug,
+      inView: true,
+      switchToken: 0,
+      pauseTimer: 0
+    };
+    stageStates.set(stage, state);
+
+    if (reducedMotion) {
+      videos.forEach(v => {
+        v.removeAttribute('autoplay');
+        v.pause();
+      });
+    }
+
+    const getActiveTab = () => tabs.find(t => t.classList.contains('is-active')) || tabs[0];
+
+    const updateBlendNote = () => {
+      if (!isMaskStage || !blendNoteEl) return;
+      const blend = (stage.dataset.blend || 'screen').toUpperCase();
+      blendNoteEl.textContent = stage.dataset.layerMode === 'glass'
+        ? 'GLASS LAYER · ' + blend + ' OVER SCENE'
+        : 'SCENE ONLY · GLASS HIDDEN';
+    };
+
+    if (isMaskStage) {
+      stage.dataset.blend = tabs[0].dataset.blend || 'screen';
+      updateBlendNote();
+    }
+
+    const updateCaption = (tab) => {
+      if (!capEl) return;
+      const name = (tab.dataset.name || '').toUpperCase();
+      const tag = (tab.dataset.tag || '').toUpperCase();
+      if (isMaskStage) {
+        const blend = (stage.dataset.blend || tab.dataset.blend || 'screen').toUpperCase();
+        const layerText = stage.dataset.layerMode === 'scene'
+          ? 'SCENE ONLY'
+          : blend + ' OVER SCENE';
+        capEl.textContent = code + ' · ' + name + ' / ' + tag + ' · ' + layerText + ' · 5120×2880';
+        return;
+      }
+      capEl.textContent = code + ' · ' + name + ' / ' + tag + ' · 5120×2880';
+    };
+
+    const switchToTab = (tab) => {
+      const slug = tab.dataset.slug;
+      if (!slug) return;
+
+      tabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      if (isMaskStage) {
+        stage.dataset.blend = tab.dataset.blend || 'screen';
+        updateBlendNote();
+      }
+      updateCaption(tab);
+
+      const isSceneOnly = isMaskStage && stage.dataset.layerMode === 'scene';
+
+      if (slug === state.currentSlug) {
+        if (!reducedMotion && state.inView && !isSceneOnly) {
+          safePlay(videos[state.activeIndex]);
+        }
+        return;
+      }
+
+      state.currentSlug = slug;
+      const token = ++state.switchToken;
+      const curIdx = state.activeIndex;
+      const nextIdx = curIdx === 0 ? 1 : 0;
+      const curVid = videos[curIdx];
+      const nextVid = videos[nextIdx];
+      const posterUrl = OPT_BASE + slug + '-poster.jpg';
+      const videoUrl = OPT_BASE + slug + '.mp4';
+
+      if (state.pauseTimer) {
+        clearTimeout(state.pauseTimer);
+        state.pauseTimer = 0;
+      }
+
+      if (reducedMotion) {
+        curVid.pause();
+        curVid.removeAttribute('src');
+        curVid.innerHTML = '';
+        curVid.poster = posterUrl;
+        curVid.load();
+        return;
+      }
+
+      let swapped = false;
+      const commitSwap = () => {
+        if (swapped || token !== state.switchToken) return;
+        swapped = true;
+        nextVid.classList.add('is-active');
+        nextVid.removeAttribute('aria-hidden');
+        curVid.classList.remove('is-active');
+        curVid.setAttribute('aria-hidden', 'true');
+        state.activeIndex = nextIdx;
+
+        state.pauseTimer = setTimeout(() => {
+          if (token === state.switchToken) {
+            curVid.pause();
+          }
+        }, 380);
+      };
+
+      nextVid.pause();
+      nextVid.innerHTML = '';
+      nextVid.poster = posterUrl;
+      nextVid.src = videoUrl;
+      nextVid.muted = true;
+      nextVid.loop = true;
+      nextVid.playsInline = true;
+      nextVid.load();
+
+      const onReady = () => {
+        nextVid.removeEventListener('playing', onReady);
+        nextVid.removeEventListener('canplay', onReady);
+        commitSwap();
+      };
+      nextVid.addEventListener('playing', onReady, { once: true });
+      nextVid.addEventListener('canplay', onReady, { once: true });
+
+      if (state.inView && !isSceneOnly) {
+        safePlay(nextVid);
+      }
+
+      setTimeout(commitSwap, 220);
+    };
+
+    if (isMaskStage && layerBtns.length) {
+      layerBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.opt01Mode === 'scene' ? 'scene' : 'glass';
+          stage.dataset.layerMode = mode;
+          layerBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          updateBlendNote();
+          updateCaption(getActiveTab());
+          if (mode === 'scene') {
+            videos.forEach(v => v.pause());
+          } else if (!reducedMotion && state.inView) {
+            safePlay(videos[state.activeIndex]);
+          }
+        });
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'touch') {
+          switchToTab(tab);
+        }
+      });
+      tab.addEventListener('focus', () => {
+        switchToTab(tab);
+      });
+      tab.addEventListener('click', () => {
+        switchToTab(tab);
+      });
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' ? 1 : -1;
+          const nextTab = tabs[(idx + dir + tabs.length) % tabs.length];
+          nextTab.focus();
+          switchToTab(nextTab);
+        }
+      });
+    });
+  });
+
+  // Pause offscreen optical loops, resume when back in viewport
+  if (!reducedMotion && 'IntersectionObserver' in window && showcases.length) {
+    const optObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const stage = entry.target;
+        const state = stageStates.get(stage);
+        if (!state) return;
+        const videos = stage.querySelectorAll('.opt-video');
+        const activeVid = videos[state.activeIndex];
+        state.inView = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          if (stage.dataset.layerMode !== 'scene') {
+            safePlay(activeVid);
+          }
+        } else {
+          videos.forEach(v => v.pause());
+        }
+      });
+    }, { rootMargin: '120px 0px', threshold: 0.05 });
+
+    showcases.forEach(c => {
+      const stage = c.querySelector('.opt-stage');
+      if (stage) optObserver.observe(stage);
+    });
+  }
+
+  // CMF Material Sphere 3D Constellation Stages
+  const cmfStages = Array.from(document.querySelectorAll('[data-cmf-stage]'));
+  const cmfControllers = [];
+
+  const pad2 = n => (n < 10 ? '0' + n : String(n));
+
+  cmfStages.forEach((stage, stageIdx) => {
+    const spheres = Array.from(stage.querySelectorAll('.cmf-sphere'));
+    const nameEl = stage.querySelector('[data-cmf-name]');
+    const famEl = stage.querySelector('[data-cmf-fam]');
+    const idxEl = stage.querySelector('[data-cmf-idx]');
+    const shelf = stage.closest('.shelf');
+    const intervalMs = parseInt(stage.dataset.cmfInterval, 10) || 2300;
+    const total = spheres.length;
+    if (!total) return;
+
+    const ctrl = {
+      stage,
+      shelf,
+      activeIdx: 0,
+      inView: false,
+      pausedByUser: false,
+      timer: 0,
+      resumeTimer: 0,
+      parallaxRaf: 0,
+      mx: 0,
+      my: 0
+    };
+
+    const setSpot = (index) => {
+      const idx = ((index % total) + total) % total;
+      ctrl.activeIdx = idx;
+      spheres.forEach((sp, i) => {
+        sp.classList.toggle('is-spot', i === idx);
+      });
+      const sp = spheres[idx];
+      if (nameEl) nameEl.textContent = sp.dataset.name || '';
+      if (famEl) famEl.textContent = sp.dataset.family || '';
+      if (idxEl) idxEl.textContent = pad2(idx + 1) + ' / ' + pad2(total);
+    };
+
+    const isShelfVisible = () => !shelf || !shelf.classList.contains('is-hidden');
+
+    const stopTimer = () => {
+      if (ctrl.timer) {
+        clearInterval(ctrl.timer);
+        ctrl.timer = 0;
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      if (reducedMotion || document.hidden || !ctrl.inView || ctrl.pausedByUser || !isShelfVisible() || total < 2) {
+        return;
+      }
+      ctrl.timer = setInterval(() => {
+        setSpot(ctrl.activeIdx + 1);
+      }, intervalMs);
+    };
+
+    const syncState = () => {
+      const active = !reducedMotion && !document.hidden && ctrl.inView && isShelfVisible();
+      stage.classList.toggle('is-inview', active);
+      if (active && !ctrl.pausedByUser) {
+        startTimer();
+      } else {
+        stopTimer();
+      }
+    };
+
+    ctrl.syncState = syncState;
+    ctrl.stopTimer = stopTimer;
+    cmfControllers.push(ctrl);
+
+    spheres.forEach((sp, idx) => {
+      sp.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        clearTimeout(ctrl.resumeTimer);
+        ctrl.pausedByUser = true;
+        stopTimer();
+        setSpot(idx);
+      });
+      sp.addEventListener('focus', () => {
+        clearTimeout(ctrl.resumeTimer);
+        ctrl.pausedByUser = true;
+        stopTimer();
+        setSpot(idx);
+      });
+      sp.addEventListener('click', () => {
+        clearTimeout(ctrl.resumeTimer);
+        ctrl.pausedByUser = true;
+        stopTimer();
+        setSpot(idx);
+        ctrl.resumeTimer = setTimeout(() => {
+          ctrl.pausedByUser = false;
+          syncState();
+        }, 2200);
+      });
+    });
+
+    stage.addEventListener('pointerleave', () => {
+      if (ctrl.parallaxRaf) {
+        cancelAnimationFrame(ctrl.parallaxRaf);
+        ctrl.parallaxRaf = 0;
+      }
+      stage.style.setProperty('--mx', '0');
+      stage.style.setProperty('--my', '0');
+      clearTimeout(ctrl.resumeTimer);
+      ctrl.resumeTimer = setTimeout(() => {
+        ctrl.pausedByUser = false;
+        syncState();
+      }, 1500);
+    });
+
+    if (!reducedMotion && finePointer) {
+      stage.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        ctrl.mx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        ctrl.my = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        if (!ctrl.parallaxRaf) {
+          ctrl.parallaxRaf = requestAnimationFrame(() => {
+            ctrl.parallaxRaf = 0;
+            stage.style.setProperty('--mx', ctrl.mx.toFixed(3));
+            stage.style.setProperty('--my', ctrl.my.toFixed(3));
+          });
+        }
+      }, { passive: true });
+    }
+
+    // Initialize first spotlight
+    setSpot(0);
+    // Slight phase offset when entering viewport later
+    stage.dataset.cmfPhase = String((stageIdx % 3) * 350);
+  });
+
+  if (!reducedMotion && 'IntersectionObserver' in window && cmfControllers.length) {
+    const cmfObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const ctrl = cmfControllers.find(c => c.stage === entry.target);
+        if (!ctrl) return;
+        ctrl.inView = entry.isIntersecting;
+        ctrl.syncState();
+      });
+    }, { rootMargin: '80px 0px', threshold: 0.12 });
+
+    cmfControllers.forEach(c => cmfObserver.observe(c.stage));
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    cmfControllers.forEach(c => c.syncState());
+  });
 
   // Scroll-linked motion engine
   const clamp01 = v => (v <= 0 ? 0 : v >= 1 ? 1 : v);
@@ -787,6 +1802,7 @@ html.js-anim .motion-el{
         const match = f === 'all' || s.dataset.cmfCat === f;
         s.classList.toggle('is-hidden', !match);
       });
+      cmfControllers.forEach(c => c.syncState());
       if (!reducedMotion) {
         measure();
         render(true);
@@ -798,24 +1814,20 @@ html.js-anim .motion-el{
     measure();
     render(true);
 
+    let resizeTimer = 0;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        measure();
+        render(true);
+      }, 120);
+    };
+
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', () => {
-      measure();
-      schedule();
-    }, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     window.addEventListener('load', () => {
       measure();
       render(true);
-    }, { passive: true });
-
-    // Re-measure when lazy images finish loading and change shelf heights
-    document.querySelectorAll('.media-frame img').forEach(img => {
-      if (!img.complete) {
-        img.addEventListener('load', () => {
-          measure();
-          schedule();
-        }, { once: true, passive: true });
-      }
     });
   }
 })();
