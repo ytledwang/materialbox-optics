@@ -22,11 +22,11 @@
   --steel-blue: #2B6CB0;
   --steel-blue-hover: #21558E;
 
-  --font-display: "Chakra Petch", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.85rem, 2.8vw, 2.45rem);
+  --text-heading: clamp(2rem, 3.2vw, 2.75rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
@@ -254,7 +254,7 @@ button {
 }
 
 .telemetry-name {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1.55rem;
   font-weight: 600;
   line-height: 1.15;
@@ -348,10 +348,10 @@ button {
 /* Right: Hero copy + metric ledger */
 .hero-copy h1 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.3rem, 4.1vw, 3.5rem);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 4.8vw, 4.2rem);
   line-height: 1.04;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: var(--ink-ice);
 }
 
@@ -371,8 +371,8 @@ button {
 
 .price {
   font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 600;
+  font-size: 2.25rem;
+  font-weight: 400;
   line-height: 1;
   color: var(--ink-ice);
 }
@@ -486,7 +486,7 @@ button {
 
 .section-head h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.1;
   letter-spacing: -0.015em;
@@ -606,8 +606,8 @@ button {
 
 .eng-card h3 {
   font-family: var(--font-display);
-  font-size: 1.28rem;
-  font-weight: 600;
+  font-size: 1.48rem;
+  font-weight: 400;
   line-height: 1.22;
   color: var(--ink-ice);
 }
@@ -620,7 +620,7 @@ button {
 
 .specs-header {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--text-heading);
   margin-bottom: 18px;
   color: var(--ink-ice);
@@ -673,7 +673,7 @@ button {
 
 .faq-layout h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.1;
   color: var(--ink-chassis);
@@ -744,7 +744,7 @@ button {
 
 .closing-cta h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.1;
   color: var(--ink-chassis);
@@ -764,7 +764,7 @@ button {
 
 .related-section h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--text-heading);
   margin-bottom: 26px;
   color: var(--ink-ice);
@@ -819,8 +819,8 @@ button {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.38rem;
+  font-weight: 400;
   line-height: 1.25;
   color: var(--ink-ice);
 }

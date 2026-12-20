@@ -22,11 +22,12 @@
   --amber-link-light: #8C460B;
   --cyan: #5AC8E8;
 
-  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.75rem, 2.7vw, 2.35rem);
+  --text-heading: clamp(2rem, 3.2vw, 2.75rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
@@ -43,7 +44,7 @@
 html {
   background: var(--bg-dark);
   color: var(--ink-light);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -177,7 +178,7 @@ button {
   gap: 8px;
   padding: 13px 26px;
   border-radius: 6px;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 600;
   line-height: 1.2;
@@ -242,7 +243,7 @@ button {
 
 h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -426,10 +427,10 @@ h2 {
 /* Right Calibration & Purchase Rail */
 .bench-rail h1 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.6rem, 4.6vw, 3.9rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  font-size: clamp(2.95rem, 5vw, 4.35rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   color: var(--ink-light);
   margin-bottom: 18px;
 }
@@ -449,8 +450,9 @@ h2 {
 }
 
 .hero-price-now {
-  font-size: 1.6rem;
-  font-weight: 700;
+    font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.9rem;
   color: var(--ink-light);
   line-height: 1.1;
 }
@@ -530,10 +532,10 @@ h2 {
 
 .comp-editorial-type .comp-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.9rem, 3.3vw, 3rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 3.8vw, 3.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   max-width: 14ch;
   margin-bottom: 10px;
 }
@@ -940,7 +942,7 @@ h2 {
 
 .closing-cta h3 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--text-heading);
   color: var(--ink-dark);
   margin-bottom: 6px;
@@ -1137,7 +1139,9 @@ h2 {
   .hero-actions .btn,
   .closing-actions .btn {
     width: 100%;
-  }
+  
+  font-family: var(--font-body);
+}
 
   .comp-editorial-type {
     padding: 24px;
@@ -1164,7 +1168,9 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
+  
+  font-family: var(--font-body);
+}
 
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

@@ -21,11 +21,11 @@
   --cobalt-hover: #1D4ED8;
   --signal-blue: #60A5FA;
 
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.85rem, 2.8vw, 2.45rem);
+  --text-heading: clamp(2rem, 3.2vw, 2.75rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
@@ -202,10 +202,10 @@ a {
 
 .hero-copy h1 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.85rem, 5vw, 4.4rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  font-size: clamp(3.15rem, 5.5vw, 4.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   color: var(--ink-light);
 }
 
@@ -279,7 +279,7 @@ a {
 
 .metric strong {
   display: block;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   color: var(--ink-light);
@@ -322,7 +322,7 @@ a {
 
 .section-head h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -385,8 +385,8 @@ a {
 .feature-title {
   margin-top: 8px;
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
-  font-weight: 600;
+  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+  font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink-dark);
@@ -421,8 +421,8 @@ a {
 
 .feature-price {
   font-family: var(--font-display);
-  font-size: 1.7rem;
-  font-weight: 600;
+  font-size: 1.95rem;
+  font-weight: 400;
   line-height: 1;
   color: var(--ink-dark);
 }
@@ -530,8 +530,8 @@ a {
 
 .pillar-card h3 {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.45rem;
+  font-weight: 400;
   line-height: 1.25;
   color: var(--ink-light);
 }
@@ -557,8 +557,8 @@ a {
 
 .sample-strip h3 {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 1.55rem;
+  font-weight: 400;
   color: var(--ink-light);
 }
 
@@ -592,8 +592,8 @@ a {
 
 .studio-card-title {
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.65rem;
+  font-weight: 400;
   color: var(--ink-dark);
 }
 

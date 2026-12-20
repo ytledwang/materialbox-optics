@@ -21,11 +21,12 @@
   --emerald-hover: #0F6246;
   --mint: #4CE0A8;
 
-  --font-display: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.75rem, 2.7vw, 2.3rem);
+  --text-heading: clamp(2rem, 3.2vw, 2.75rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
@@ -42,7 +43,7 @@
 html {
   background: var(--bg-dark);
   color: var(--ink-light);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -249,12 +250,14 @@ button {
 }
 
 .hero-copy h1 {
-  font-weight: 700;
-  font-size: clamp(2.6rem, 4.9vw, 4.1rem);
-  line-height: 1.02;
+  font-weight: 400;
+  font-size: clamp(3rem, 5.4vw, 4.65rem);
+  line-height: 1.04;
   letter-spacing: -0.03em;
   color: var(--ink-light);
   margin-bottom: 18px;
+
+  font-family: var(--font-display);
 }
 
 .hero-lead {
@@ -273,9 +276,11 @@ button {
 }
 
 .hero-price-now {
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: 1.9rem;
+  font-weight: 400;
   color: var(--ink-light);
+
+  font-family: var(--font-display);
 }
 
 .hero-price-note {
@@ -359,12 +364,14 @@ button {
 }
 
 h2 {
-  font-weight: 700;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.12;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   margin-bottom: 14px;
   max-width: 24ch;
+
+  font-family: var(--font-display);
 }
 
 .section-copy {
@@ -738,9 +745,11 @@ h2 {
 
 .closing-cta h3 {
   font-size: var(--text-heading);
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink-dark);
   margin-bottom: 6px;
+
+  font-family: var(--font-display);
 }
 
 .closing-cta p {
@@ -945,7 +954,9 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
+  
+  font-family: var(--font-body);
+}
 
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

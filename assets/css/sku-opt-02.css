@@ -22,8 +22,8 @@
   --sapphire: #243866;
   --sapphire-hover: #1A2B52;
 
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Strict 3-size body scale below hero */
   --text-heading: clamp(2rem, 3.3vw, 2.85rem);
@@ -291,10 +291,10 @@ button {
 
 .hero-center h1 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: clamp(3.6rem, 8.2vw, 6.8rem);
-  line-height: 0.94;
-  letter-spacing: -0.025em;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
   color: #FAF6F0;
   margin-bottom: 18px;
 }
@@ -323,8 +323,8 @@ button {
 
 .hero-price-now {
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 600;
+  font-size: 1.9rem;
+  font-weight: 400;
   color: #FAF6F0;
 }
 
@@ -440,7 +440,7 @@ button {
 
 h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -527,7 +527,7 @@ h2 {
 .type-sample-head {
   font-family: var(--font-display);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   font-size: clamp(1.8rem, 3vw, 2.75rem);
   line-height: 1.05;
   max-width: 14ch;
@@ -860,7 +860,7 @@ h2 {
   content: "+";
   font-family: var(--font-display);
   font-size: 1.4rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--sapphire);
   flex-shrink: 0;
 }
@@ -890,7 +890,7 @@ h2 {
 
 .closing-cta h3 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--text-heading);
   color: var(--ink-dark);
   margin-bottom: 6px;
@@ -959,8 +959,8 @@ h2 {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-size: 1.45rem;
+  font-weight: 400;
   color: var(--ink-light);
   line-height: 1.2;
 }

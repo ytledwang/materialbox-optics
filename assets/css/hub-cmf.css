@@ -22,11 +22,11 @@
   --brass: #E0B46A;
   --brass-hover: #ECC684;
 
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.9rem, 3vw, 2.55rem);
+  --text-heading: clamp(2rem, 3.2vw, 2.75rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
@@ -274,10 +274,10 @@ section, [id] {
 
 .hero h1 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  font-weight: 400;
+  font-size: clamp(3.1rem, 5.4vw, 4.8rem);
   line-height: 1.03;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--ink-light);
 }
 
@@ -334,7 +334,7 @@ section, [id] {
 
 .section-head h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -438,8 +438,8 @@ section, [id] {
 .pack-title {
   margin-top: 6px;
   font-family: var(--font-display);
-  font-size: 1.48rem;
-  font-weight: 500;
+  font-size: 1.62rem;
+  font-weight: 400;
   line-height: 1.18;
   color: var(--ink-dark);
 }
@@ -653,8 +653,8 @@ section, [id] {
 
 .specimen-readout strong {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-size: 1.5rem;
+  font-weight: 400;
   color: var(--ink-light);
 }
 
@@ -768,8 +768,8 @@ section, [id] {
 
 .studio-card-title {
   font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 500;
+  font-size: 1.7rem;
+  font-weight: 400;
   color: var(--ink-light);
 }
 

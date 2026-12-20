@@ -22,11 +22,11 @@
   --cobalt-bright: #5B96FF;
   --signal: #F05A28;
 
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.75rem, 2.8vw, 2.4rem);
+  --text-heading: clamp(2.05rem, 3.3vw, 2.85rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
@@ -288,10 +288,10 @@ button {
 
 .hero h1 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(3.75rem, 7.6vw, 6.5rem);
-  line-height: 0.93;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  font-size: clamp(3.9rem, 7.6vw, 6.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
   color: var(--ink-light);
   margin-bottom: 22px;
 }
@@ -314,8 +314,8 @@ button {
 
 .hero-price-now {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.5rem;
+  font-weight: 400;
+  font-size: 1.8rem;
   letter-spacing: -0.02em;
   color: var(--ink-light);
 }
@@ -355,10 +355,10 @@ button {
 
 h2 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin-bottom: 16px;
   max-width: 24ch;
 }
@@ -810,7 +810,7 @@ h2 {
 .faq-item summary::after {
   content: "+";
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--cobalt);
   flex-shrink: 0;
 }
@@ -840,9 +840,9 @@ h2 {
 
 .closing-cta-copy h3 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: var(--text-heading);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--ink-dark);
   margin-bottom: 6px;
 }
@@ -1053,8 +1053,12 @@ h2 {
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 15vw, 4rem);
-  }
+    font-size: clamp(3.9rem, 7.6vw, 6.75rem);
+  
+  line-height: 0.96;
+
+  letter-spacing: -0.025em;
+}
 
   .hero-action-group .btn,
   .closing-actions .btn {

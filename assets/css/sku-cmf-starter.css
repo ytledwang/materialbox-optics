@@ -22,11 +22,11 @@
   --ochre: #9A5512;
   --ochre-hover: #7D430C;
 
-  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.75rem, 2.7vw, 2.35rem);
+  --text-heading: clamp(2rem, 3.2vw, 2.75rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
@@ -233,10 +233,10 @@ button {
 
 .hero-top h1 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.75rem, 5vw, 4.3rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-weight: 400;
+  font-size: clamp(3.15rem, 5.5vw, 4.85rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
   color: var(--ink-light);
   margin-bottom: 14px;
 }
@@ -259,8 +259,8 @@ button {
 
 .hero-price {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.7rem;
+  font-weight: 400;
+  font-size: 1.95rem;
   color: var(--ink-light);
   line-height: 1.1;
 }
@@ -375,7 +375,7 @@ button {
 
 h2 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.12;
   letter-spacing: -0.025em;
@@ -430,8 +430,8 @@ h2 {
 
 .focus-info h3 {
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-size: 1.65rem;
+  font-weight: 400;
   color: var(--ink-dark);
   margin-bottom: 6px;
 }
@@ -682,7 +682,7 @@ h2 {
 .faq-item summary::after {
   content: "+";
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ochre);
 }
 
@@ -711,7 +711,7 @@ h2 {
 .closing-cta h3 {
   font-family: var(--font-display);
   font-size: var(--text-heading);
-  font-weight: 700;
+  font-weight: 400;
   color: var(--ink-dark);
   margin-bottom: 6px;
 }
@@ -778,7 +778,7 @@ h2 {
 }
 
 .card-title {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 600;
   color: var(--ink-light);

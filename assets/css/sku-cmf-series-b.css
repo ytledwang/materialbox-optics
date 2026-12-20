@@ -22,11 +22,11 @@
   --terracotta-hover: #753113;
   --cognac: #D68854;
 
-  --font-display: "Newsreader", Georgia, serif;
-  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(1.85rem, 2.9vw, 2.5rem);
+  --text-heading: clamp(2rem, 3.2vw, 2.75rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
@@ -215,8 +215,8 @@ button {
 
 .hero-copy h1 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(2.85rem, 5.2vw, 4.5rem);
+  font-weight: 400;
+  font-size: clamp(3.15rem, 5.4vw, 4.85rem);
   line-height: 1.02;
   letter-spacing: -0.025em;
   color: var(--ink-walnut);
@@ -245,8 +245,8 @@ button {
 
 .price {
   font-family: var(--font-display);
-  font-size: 2.05rem;
-  font-weight: 500;
+  font-size: 2.2rem;
+  font-weight: 400;
   line-height: 1;
   color: var(--ink-walnut);
 }
@@ -382,7 +382,7 @@ button {
 .readout-name {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-walnut);
 }
 
@@ -415,7 +415,7 @@ button {
 
 .section-head h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -547,7 +547,7 @@ button {
 .pair-summary h3 {
   font-family: var(--font-display);
   font-size: 1.4rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-cream);
 }
 
@@ -668,7 +668,7 @@ button {
 .note-col h3 {
   font-family: var(--font-display);
   font-size: 1.3rem;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--ink-walnut);
   line-height: 1.25;
 }
@@ -693,7 +693,7 @@ button {
 
 .split-info h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.1;
   margin-bottom: 20px;
@@ -795,7 +795,7 @@ button {
 
 .closing-cta h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--text-heading);
   line-height: 1.1;
   color: var(--ink-walnut);
@@ -815,7 +815,7 @@ button {
 
 .related-section h2 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--text-heading);
   margin-bottom: 28px;
   color: var(--ink-cream);
@@ -870,8 +870,8 @@ button {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 500;
+  font-size: 1.38rem;
+  font-weight: 400;
   line-height: 1.25;
   color: var(--ink-cream);
 }
@@ -1035,7 +1035,7 @@ button {
   }
 
   .hero-copy h1 {
-    font-size: clamp(2.3rem, 10vw, 3.1rem);
+    font-size: clamp(3.15rem, 5.4vw, 4.85rem);
   }
 
   .section {
