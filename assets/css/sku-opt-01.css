@@ -435,12 +435,36 @@ h2 {
 
 .lab-stage {
   position: relative;
+  isolation: isolate;
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 10px;
   overflow: hidden;
   background: #05070A;
   border: 1px solid var(--border-dark-strong);
+}
+
+.lab-backdrop-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #05070A;
+  transition: opacity 220ms var(--ease);
+}
+
+.lab-stage.bg-gradient .lab-backdrop-layer {
+  background:
+    radial-gradient(75% 85% at 22% 28%, #1F4A68 0%, rgba(31, 74, 104, 0) 62%),
+    radial-gradient(65% 75% at 78% 72%, #3D255C 0%, rgba(61, 37, 92, 0) 65%),
+    linear-gradient(135deg, #070B12 0%, #101A29 52%, #0A0D16 100%);
+}
+
+.lab-stage.bg-stone .lab-backdrop-layer {
+  background: radial-gradient(70% 80% at 30% 25%, #EFE9DF 0%, #DFD6C7 55%, #C8BDAE 100%);
+}
+
+.lab-stage.is-normal .lab-backdrop-layer {
+  background: #05070A;
 }
 
 .lab-scene-img {
@@ -452,25 +476,7 @@ h2 {
   transition: opacity 220ms var(--ease);
 }
 
-.lab-stage.is-normal .lab-scene-img {
-  opacity: 0;
-}
-
-.lab-stage.bg-gradient {
-  background:
-    radial-gradient(75% 85% at 22% 28%, #1F4A68 0%, rgba(31, 74, 104, 0) 62%),
-    radial-gradient(65% 75% at 78% 72%, #3D255C 0%, rgba(61, 37, 92, 0) 65%),
-    linear-gradient(135deg, #070B12 0%, #101A29 52%, #0A0D16 100%);
-}
-
-.lab-stage.bg-stone {
-  background: radial-gradient(70% 80% at 30% 25%, #EFE9DF 0%, #DFD6C7 55%, #C8BDAE 100%);
-}
-
-.lab-stage.is-normal {
-  background: #05070A;
-}
-
+.lab-stage.is-normal .lab-scene-img,
 .lab-stage.bg-gradient .lab-scene-img,
 .lab-stage.bg-stone .lab-scene-img {
   opacity: 0;

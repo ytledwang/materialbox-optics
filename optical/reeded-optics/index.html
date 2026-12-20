@@ -193,6 +193,7 @@
     <div class="lab-grid">
       <div>
         <div class="lab-stage is-loop" id="labStage" style="--glass-opacity: 0.85;">
+          <div class="lab-backdrop-layer" aria-hidden="true"></div>
           <img class="lab-scene-img" src="/assets/interactive/opt/opt01-scene.jpg" alt="Moody sculptural studio still-life base scene with dark plaster and warm directional lighting" width="1600" height="900" loading="lazy" decoding="async">
           <img class="lab-glass-layer" id="labGlassStill" src="/assets/interactive/opt/opt01-bg-obsidian-cyan.jpg" alt="Reeded glass dispersion layer composited over studio backdrop" width="1600" height="900" loading="lazy" decoding="async">
           <video class="lab-glass-layer" id="labGlassVideo" muted loop playsinline preload="auto" poster="/assets/interactive/opt/opt01-obsidian-cyan-poster.jpg" aria-hidden="true">
@@ -560,6 +561,7 @@
 
     var shouldPlay = labState.playback === 'loop' && !reducedMotion && labInView;
     if (reloadMedia) {
+      labStill.classList.remove('is-hidden-for-video');
       labStill.src = item.still;
       labStill.alt = item.name + ' reeded glass layer';
       swapVideoSource(labVideo, item, shouldPlay);
@@ -630,10 +632,22 @@
     });
   }
 
+  var preloadedLabStills = false;
+  function preloadOtherStills() {
+    if (preloadedLabStills) return;
+    preloadedLabStills = true;
+    Object.keys(assets).forEach(function (k) {
+      if (k === 'obsidian-cyan') return;
+      var img = new Image();
+      img.src = assets[k].still;
+    });
+  }
+
   if (labStage && 'IntersectionObserver' in window) {
     var labObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         labInView = entry.isIntersecting;
+        if (labInView) preloadOtherStills();
         if (labInView && labState.playback === 'loop' && !reducedMotion) {
           var vp = labVideo.play();
           if (vp && typeof vp.catch === 'function') vp.catch(function () {});
@@ -643,6 +657,8 @@
       });
     }, { threshold: 0.15 });
     labObserver.observe(labStage);
+  } else {
+    preloadOtherStills();
   }
 
   syncLab(false);
