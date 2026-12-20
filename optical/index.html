@@ -104,27 +104,47 @@
 </nav>
 
 <main>
-<section class="band-darkroom hero">
-  <div class="wrap">
+<section class="band-darkroom hero" aria-label="Optical Studio">
+  <div class="hero-bg" aria-hidden="true">
+    <video id="opticalHeroVideo" autoplay muted loop playsinline preload="auto" poster="/assets/interactive/opt/opt01-amethyst-gold-poster.jpg" src="/assets/interactive/opt/opt01-amethyst-gold.mp4"></video>
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="wrap hero-inner">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <span aria-current="page">Optical Studio</span></nav>
-    <div class="hero-grid">
-      <div>
-        <h1>Optical Studio</h1>
-        <p class="hero-lead">Three flagship raytraced optical libraries built for editorial layouts, motion graphics and product visuals. Every collection pairs 5K stills with seamless 4K motion loops ready to layer or use full-frame.</p>
-        <div class="actions">
-          <a class="btn btn-champagne" href="#collections">Browse Collections</a>
-          <a class="btn btn-outline-dark" href="/studio.html">Open Interactive Lab</a>
-          <a class="btn btn-outline-dark" href="/free-sample/">Free Sample</a>
-        </div>
-        <div class="hero-metrics tnum">
-          <div class="metric"><strong>3 Collections</strong><span>Glass, silk and overlays</span></div>
-          <div class="metric"><strong>123 Files</strong><span>5K stills, 4K loops &amp; docs</span></div>
-          <div class="metric"><strong>5120 x 2880</strong><span>Plus seamless 4K video</span></div>
-        </div>
-      </div>
-      <figure class="hero-media">
-        <img src="/assets/img/scenes/hub-optical-hero.webp" alt="Solar eclipse gold raytraced fluted glass studio surface" width="1200" height="900" fetchpriority="high" decoding="async">
-      </figure>
+    <h1>Optical Studio</h1>
+    <p class="hero-lead">Three flagship raytraced optical libraries built for editorial layouts, motion graphics and product visuals. Every collection pairs 5K stills with seamless 4K motion loops ready to layer or use full-frame.</p>
+    <div class="actions">
+      <a class="btn btn-champagne" href="#collections">Browse Collections</a>
+      <a class="btn btn-outline-dark" href="/studio.html">Open Interactive Lab</a>
+      <a class="btn btn-outline-dark" href="/free-sample/">Free Sample</a>
+    </div>
+
+    <div class="hero-modes" role="group" aria-label="Preview optical hero atmosphere">
+      <button type="button" class="hero-mode-btn" aria-pressed="true"
+        data-src="/assets/interactive/opt/opt01-amethyst-gold.mp4"
+        data-poster="/assets/interactive/opt/opt01-amethyst-gold-poster.jpg">
+        <img src="/assets/interactive/opt/opt01-amethyst-gold-thumb.jpg" width="22" height="22" alt="">
+        <span>OPT-01 · Reeded Glass</span>
+      </button>
+      <button type="button" class="hero-mode-btn" aria-pressed="false"
+        data-src="/assets/interactive/opt/opt02-obsidian-sapphire.mp4"
+        data-poster="/assets/interactive/opt/opt02-obsidian-sapphire-poster.jpg">
+        <img src="/assets/interactive/opt/opt02-obsidian-sapphire-thumb.jpg" width="22" height="22" alt="">
+        <span>OPT-02 · Obsidian Silk</span>
+      </button>
+      <button type="button" class="hero-mode-btn" aria-pressed="false"
+        data-src="/assets/interactive/opt/opt03-water-caustics.mp4"
+        data-poster="/assets/interactive/opt/opt03-water-caustics-poster.jpg">
+        <img src="/assets/interactive/opt/opt03-water-caustics-thumb.jpg" width="22" height="22" alt="">
+        <span>OPT-03 · Water Caustics</span>
+      </button>
+    </div>
+
+    <div class="hero-metrics tnum">
+      <div class="metric"><strong>3 Collections</strong><span>Glass, silk and overlays</span></div>
+      <div class="metric"><strong>123 Files</strong><span>5K stills, 4K loops &amp; docs</span></div>
+      <div class="metric"><strong>5120 x 2880</strong><span>Plus seamless 4K video</span></div>
     </div>
   </div>
 </section>
@@ -133,19 +153,53 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Three Collections for Glass, Silk and Light</h2>
-      <p>Every pack is rendered physically inside Blender Cycles OptiX and licensed via Pond5 for instant download.</p>
+      <p>Hover any style swatch to cycle live 4K-derived motion previews right inside each card. Every pack renders in Blender Cycles OptiX on Pond5.</p>
     </div>
 
     <div class="collections-list">
       <article class="col-card">
-        <a class="card col-media" href="/optical/reeded-optics/">
-          <img src="/assets/img/scenes/hub-opt01.webp" alt="Cobalt electric ice reeded glass optical surface" width="1200" height="900" loading="lazy" decoding="async">
+        <a class="card col-media col-stage" href="/optical/reeded-optics/" aria-label="Open OPT-01 Reeded Optics details">
+          <video class="col-video" autoplay muted loop playsinline preload="metadata" poster="/assets/interactive/opt/opt01-obsidian-cyan-poster.jpg" src="/assets/interactive/opt/opt01-obsidian-cyan.mp4"></video>
+          <span class="stage-pill"><span class="live-dot" aria-hidden="true"></span><span class="stage-pill-text">4K LOOP · Obsidian Cyan</span></span>
         </a>
         <div class="col-body">
           <span class="col-code">Optical Studio · OPT-01</span>
           <h3 class="col-title">Reeded Optics / Architectural Glass</h3>
           <p class="col-counts tnum">30 x 5K stills · 10 x 4K seamless loops</p>
           <p class="col-desc">Physically raytraced fluted glass overlays with true 3-channel RGB dispersion, four curated colorways and Screen, Overlay or Multiply blend readiness.</p>
+          <div class="style-switcher">
+            <span class="style-label">Hover a style to switch live preview</span>
+            <div class="style-rail" role="group" aria-label="OPT-01 style previews">
+              <button type="button" class="style-chip" aria-pressed="true"
+                data-src="/assets/interactive/opt/opt01-obsidian-cyan.mp4"
+                data-poster="/assets/interactive/opt/opt01-obsidian-cyan-poster.jpg"
+                data-badge="4K LOOP · Obsidian Cyan">
+                <img src="/assets/interactive/opt/opt01-obsidian-cyan-thumb.jpg" width="20" height="20" alt="">
+                <span>Obsidian Cyan</span>
+              </button>
+              <button type="button" class="style-chip" aria-pressed="false"
+                data-src="/assets/interactive/opt/opt01-amethyst-gold.mp4"
+                data-poster="/assets/interactive/opt/opt01-amethyst-gold-poster.jpg"
+                data-badge="4K LOOP · Amethyst Gold">
+                <img src="/assets/interactive/opt/opt01-amethyst-gold-thumb.jpg" width="20" height="20" alt="">
+                <span>Amethyst Gold</span>
+              </button>
+              <button type="button" class="style-chip" aria-pressed="false"
+                data-src="/assets/interactive/opt/opt01-sunset-orangery.mp4"
+                data-poster="/assets/interactive/opt/opt01-sunset-orangery-poster.jpg"
+                data-badge="4K LOOP · Sunset Orangery">
+                <img src="/assets/interactive/opt/opt01-sunset-orangery-thumb.jpg" width="20" height="20" alt="">
+                <span>Sunset Orangery</span>
+              </button>
+              <button type="button" class="style-chip" aria-pressed="false"
+                data-src="/assets/interactive/opt/opt01-sage-daylight.mp4"
+                data-poster="/assets/interactive/opt/opt01-sage-daylight-poster.jpg"
+                data-badge="4K LOOP · Sage Daylight">
+                <img src="/assets/interactive/opt/opt01-sage-daylight-thumb.jpg" width="20" height="20" alt="">
+                <span>Sage Daylight</span>
+              </button>
+            </div>
+          </div>
           <div class="col-foot">
             <span class="col-price tnum">$24 to $29 USD</span>
             <div class="col-actions">
@@ -157,14 +211,48 @@
       </article>
 
       <article class="col-card">
-        <a class="card col-media" href="/optical/obsidian-silk/">
-          <img src="/assets/img/scenes/hub-opt02.webp" alt="Obsidian champagne satin silk optical drapery" width="1200" height="900" loading="lazy" decoding="async">
+        <a class="card col-media col-stage" href="/optical/obsidian-silk/" aria-label="Open OPT-02 Obsidian Silk details">
+          <video class="col-video" autoplay muted loop playsinline preload="metadata" poster="/assets/interactive/opt/opt02-obsidian-sapphire-poster.jpg" src="/assets/interactive/opt/opt02-obsidian-sapphire.mp4"></video>
+          <span class="stage-pill"><span class="live-dot" aria-hidden="true"></span><span class="stage-pill-text">4K LOOP · Obsidian Sapphire</span></span>
         </a>
         <div class="col-body">
           <span class="col-code">Optical Studio · OPT-02</span>
           <h3 class="col-title">Obsidian Silk / Quiet Luxury Drapery</h3>
           <p class="col-counts tnum">32 x 5K stills · 8 x 4K seamless loops</p>
           <p class="col-desc">Liquid satin, matte velvet and pearl silk drapery backgrounds finished with subtle 35mm monochrome film grain across four tonal palettes.</p>
+          <div class="style-switcher">
+            <span class="style-label">Hover a style to switch live preview</span>
+            <div class="style-rail" role="group" aria-label="OPT-02 style previews">
+              <button type="button" class="style-chip" aria-pressed="true"
+                data-src="/assets/interactive/opt/opt02-obsidian-sapphire.mp4"
+                data-poster="/assets/interactive/opt/opt02-obsidian-sapphire-poster.jpg"
+                data-badge="4K LOOP · Obsidian Sapphire">
+                <img src="/assets/interactive/opt/opt02-obsidian-sapphire-thumb.jpg" width="20" height="20" alt="">
+                <span>Obsidian Sapphire</span>
+              </button>
+              <button type="button" class="style-chip" aria-pressed="false"
+                data-src="/assets/interactive/opt/opt02-midnight-slate.mp4"
+                data-poster="/assets/interactive/opt/opt02-midnight-slate-poster.jpg"
+                data-badge="4K LOOP · Midnight Slate">
+                <img src="/assets/interactive/opt/opt02-midnight-slate-thumb.jpg" width="20" height="20" alt="">
+                <span>Midnight Slate</span>
+              </button>
+              <button type="button" class="style-chip" aria-pressed="false"
+                data-src="/assets/interactive/opt/opt02-pearl-champagne.mp4"
+                data-poster="/assets/interactive/opt/opt02-pearl-champagne-poster.jpg"
+                data-badge="4K LOOP · Pearl Champagne">
+                <img src="/assets/interactive/opt/opt02-pearl-champagne-thumb.jpg" width="20" height="20" alt="">
+                <span>Pearl Champagne</span>
+              </button>
+              <button type="button" class="style-chip" aria-pressed="false"
+                data-src="/assets/interactive/opt/opt02-blush-rose-pearl.mp4"
+                data-poster="/assets/interactive/opt/opt02-blush-rose-pearl-poster.jpg"
+                data-badge="4K LOOP · Blush Rose Pearl">
+                <img src="/assets/interactive/opt/opt02-blush-rose-pearl-thumb.jpg" width="20" height="20" alt="">
+                <span>Blush Rose Pearl</span>
+              </button>
+            </div>
+          </div>
           <div class="col-foot">
             <span class="col-price tnum">$24 to $29 USD</span>
             <div class="col-actions">
@@ -176,14 +264,41 @@
       </article>
 
       <article class="col-card">
-        <a class="card col-media" href="/optical/cinema-optics-overlays/">
-          <img src="/assets/img/scenes/hub-opt03.webp" alt="Mediterranean pool sun water caustics optical overlay" width="1200" height="900" loading="lazy" decoding="async">
+        <a class="card col-media col-stage" href="/optical/cinema-optics-overlays/" aria-label="Open OPT-03 Cinema Optics Overlays details">
+          <video class="col-video" autoplay muted loop playsinline preload="metadata" poster="/assets/interactive/opt/opt03-water-caustics-poster.jpg" src="/assets/interactive/opt/opt03-water-caustics.mp4"></video>
+          <span class="stage-pill"><span class="live-dot" aria-hidden="true"></span><span class="stage-pill-text">SCREEN · Water Caustics</span></span>
         </a>
         <div class="col-body">
           <span class="col-code">Optical Studio · OPT-03</span>
           <h3 class="col-title">Cinema Optics Overlays</h3>
           <p class="col-counts tnum">30 x 5K stills · 10 x 4K seamless loops</p>
           <p class="col-desc">Water caustics, window shadows and anamorphic prism light leaks pre-keyed on pure #000000 for SCREEN and pure #FFFFFF for MULTIPLY compositing.</p>
+          <div class="style-switcher">
+            <span class="style-label">Hover a blend mode to switch live preview</span>
+            <div class="style-rail" role="group" aria-label="OPT-03 mode previews">
+              <button type="button" class="style-chip" aria-pressed="true"
+                data-src="/assets/interactive/opt/opt03-water-caustics.mp4"
+                data-poster="/assets/interactive/opt/opt03-water-caustics-poster.jpg"
+                data-badge="SCREEN · Water Caustics">
+                <img src="/assets/interactive/opt/opt03-water-caustics-thumb.jpg" width="20" height="20" alt="">
+                <span>Water Caustics · SCREEN</span>
+              </button>
+              <button type="button" class="style-chip" aria-pressed="false"
+                data-src="/assets/interactive/opt/opt03-window-shadows.mp4"
+                data-poster="/assets/interactive/opt/opt03-window-shadows-poster.jpg"
+                data-badge="MULTIPLY · Window Shadows">
+                <img src="/assets/interactive/opt/opt03-window-shadows-thumb.jpg" width="20" height="20" alt="">
+                <span>Window Shadows · MULTIPLY</span>
+              </button>
+              <button type="button" class="style-chip" aria-pressed="false"
+                data-src="/assets/interactive/opt/opt03-prism-leaks.mp4"
+                data-poster="/assets/interactive/opt/opt03-prism-leaks-poster.jpg"
+                data-badge="SCREEN · Prism Leaks">
+                <img src="/assets/interactive/opt/opt03-prism-leaks-thumb.jpg" width="20" height="20" alt="">
+                <span>Prism Leaks · SCREEN</span>
+              </button>
+            </div>
+          </div>
           <div class="col-foot">
             <span class="col-price tnum">$19 to $24 USD</span>
             <div class="col-actions">
@@ -197,11 +312,11 @@
   </div>
 </section>
 
-<section class="section band-darkroom" aria-label="4K seamless loop previews">
+<section class="section band-darkroom" id="reel" aria-label="4K seamless loop previews">
   <div class="wrap">
     <div class="section-head">
       <h2>Preview 4K Seamless Motion Loops</h2>
-      <p>Switch between live web previews of each optical library. Full 4K master files ship without compression artifacts on Pond5.</p>
+      <p>Hover or click any reel below to switch live web previews of each optical library. Full 4K master files ship without compression artifacts on Pond5.</p>
     </div>
 
     <div class="reel-layout">
@@ -233,6 +348,13 @@
           data-cap="OPT-03 Window Shadows · Pre-keyed on #FFFFFF for MULTIPLY blending">
           <strong>Window Shadows (Multiply)</strong>
           <span>OPT-03 · Pure white backdrop</span>
+        </button>
+        <button type="button" class="reel-btn" aria-pressed="false"
+          data-src="/assets/interactive/opt/opt03-prism-leaks.mp4"
+          data-poster="/assets/interactive/opt/opt03-prism-leaks-poster.jpg"
+          data-cap="OPT-03 Prism Leaks · Pre-keyed on #000000 for SCREEN blending">
+          <strong>Prism Leaks (Screen)</strong>
+          <span>OPT-03 · Anamorphic light leaks</span>
         </button>
       </div>
 
@@ -330,36 +452,92 @@
 
 <script>
 (function () {
-  var vid = document.getElementById('reelVideo');
-  var cap = document.getElementById('reelCap');
-  var btns = Array.prototype.slice.call(document.querySelectorAll('.reel-btn'));
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (vid && reduce) {
-    vid.removeAttribute('autoplay');
-    vid.pause();
+  function swapVideo(videoEl, nextSrc, nextPoster, playNow) {
+    if (!videoEl || !nextSrc) return;
+    if (nextPoster) videoEl.poster = nextPoster;
+    var currentSrc = videoEl.getAttribute('src') || '';
+    if (currentSrc !== nextSrc) {
+      videoEl.setAttribute('src', nextSrc);
+      videoEl.load();
+    }
+    if (playNow && !reduce) {
+      var p = videoEl.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
   }
 
-  btns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      var nextSrc = btn.getAttribute('data-src');
-      var nextPoster = btn.getAttribute('data-poster');
-      var nextCap = btn.getAttribute('data-cap');
-      if (vid) {
-        vid.poster = nextPoster;
-        if (vid.getAttribute('src') !== nextSrc) {
-          vid.src = nextSrc;
-          vid.load();
-        }
-        if (!reduce) {
-          var p = vid.play();
-          if (p && typeof p.catch === 'function') p.catch(function () {});
-        }
+  function bindHoverGroup(buttons, onSelect) {
+    buttons.forEach(function (btn) {
+      function activate() {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        onSelect(btn);
       }
-      if (cap) cap.textContent = nextCap;
+      btn.addEventListener('mouseenter', activate);
+      btn.addEventListener('focus', activate);
+      btn.addEventListener('click', activate);
+    });
+  }
+
+  // Respect prefers-reduced-motion across all looping videos
+  var allVideos = Array.prototype.slice.call(document.querySelectorAll('video'));
+  if (reduce) {
+    allVideos.forEach(function (v) {
+      v.removeAttribute('autoplay');
+      v.pause();
+    });
+  }
+
+  // 1. Full-bleed hero atmosphere switcher
+  var heroVid = document.getElementById('opticalHeroVideo');
+  var heroBtns = Array.prototype.slice.call(document.querySelectorAll('.hero-mode-btn'));
+  bindHoverGroup(heroBtns, function (btn) {
+    swapVideo(heroVid, btn.getAttribute('data-src'), btn.getAttribute('data-poster'), true);
+  });
+
+  // 2. Collection cards hover-to-switch live previews
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.col-card'));
+  cards.forEach(function (card) {
+    var colVid = card.querySelector('.col-video');
+    var pillText = card.querySelector('.stage-pill-text');
+    var chips = Array.prototype.slice.call(card.querySelectorAll('.style-chip'));
+    bindHoverGroup(chips, function (chip) {
+      swapVideo(colVid, chip.getAttribute('data-src'), chip.getAttribute('data-poster'), true);
+      if (pillText && chip.getAttribute('data-badge')) {
+        pillText.textContent = chip.getAttribute('data-badge');
+      }
     });
   });
+
+  // 3. Darkroom 4K motion reel tabs (hover + focus + click)
+  var reelVid = document.getElementById('reelVideo');
+  var reelCap = document.getElementById('reelCap');
+  var reelBtns = Array.prototype.slice.call(document.querySelectorAll('.reel-btn'));
+  bindHoverGroup(reelBtns, function (btn) {
+    swapVideo(reelVid, btn.getAttribute('data-src'), btn.getAttribute('data-poster'), true);
+    if (reelCap && btn.getAttribute('data-cap')) {
+      reelCap.textContent = btn.getAttribute('data-cap');
+    }
+  });
+
+  // 4. Pause offscreen videos, resume when visible
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) {
+          var p = v.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.col-video, #reelVideo').forEach(function (v) {
+      io.observe(v);
+    });
+  }
 })();
 </script>
 </body>
