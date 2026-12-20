@@ -187,19 +187,19 @@
 
 <section class="band-dark" id="blend-lab">
   <div class="wrap">
-    <h2>Test Screen, Overlay and Multiply over architectural stone</h2>
-    <p class="section-copy">Drop any still or 6-second loop over gradients, photography, UI mockups or travertine scenes. Switch between standalone full-frame view and real CSS blend modes below to inspect how the vertical ribs and dispersion edges respond.</p>
+    <h2>Test Screen, Overlay and Multiply in real time</h2>
+    <p class="section-copy">Preview any still or 6-second loop over sculptural photography, deep gradients or warm limestone. Hover or click any palette, backdrop and CSS blend mode below to inspect how the vertical ribs and RGB dispersion edges respond.</p>
 
     <div class="lab-grid">
       <div>
-        <div class="lab-stage" id="labStage" style="--glass-opacity: 0.85;">
-          <img class="lab-scene-img" src="/assets/interactive/opt/opt01-scene.jpg" alt="Travertine and dark concrete architectural room base scene" width="1600" height="900" loading="lazy" decoding="async">
-          <img class="lab-glass-layer" id="labGlassStill" src="/assets/interactive/opt/opt01-bg-obsidian-cyan.jpg" alt="Reeded glass dispersion layer composited over architectural scene" width="1600" height="900" loading="lazy" decoding="async">
-          <video class="lab-glass-layer" id="labGlassVideo" muted loop playsinline preload="metadata" poster="/assets/interactive/opt/opt01-obsidian-cyan-poster.jpg" aria-hidden="true">
+        <div class="lab-stage is-loop" id="labStage" style="--glass-opacity: 0.85;">
+          <img class="lab-scene-img" src="/assets/interactive/opt/opt01-scene.jpg" alt="Moody sculptural studio still-life base scene with dark plaster and warm directional lighting" width="1600" height="900" loading="lazy" decoding="async">
+          <img class="lab-glass-layer" id="labGlassStill" src="/assets/interactive/opt/opt01-bg-obsidian-cyan.jpg" alt="Reeded glass dispersion layer composited over studio backdrop" width="1600" height="900" loading="lazy" decoding="async">
+          <video class="lab-glass-layer" id="labGlassVideo" muted loop playsinline preload="auto" poster="/assets/interactive/opt/opt01-obsidian-cyan-poster.jpg" aria-hidden="true">
             <source src="/assets/interactive/opt/opt01-obsidian-cyan.mp4" type="video/mp4">
           </video>
         </div>
-        <p class="lab-caption tnum" id="labCaption">Obsidian Cyan · mix-blend-mode: screen · 85% opacity · Still preview over travertine scene.</p>
+        <p class="lab-caption tnum" id="labCaption">Obsidian Cyan · mix-blend-mode: screen over sculptural studio scene · 85% opacity · 6s seamless loop.</p>
       </div>
 
       <div class="lab-controls">
@@ -218,6 +218,15 @@
             <button type="button" class="seg-btn" role="tab" aria-selected="false" data-lab-cw="sage-daylight">
               <span class="swatch sw-sage-daylight" aria-hidden="true"></span><span>Sage Daylight</span>
             </button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">Base backdrop</span>
+          <div class="seg-row-3">
+            <button type="button" class="seg-btn" aria-pressed="true" data-lab-backdrop="studio">Studio</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-lab-backdrop="gradient">Gradient</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-lab-backdrop="stone">Limestone</button>
           </div>
         </div>
 
@@ -242,8 +251,8 @@
         <div class="ctrl-group">
           <span class="ctrl-label">Playback mode</span>
           <div class="seg-row-2">
-            <button type="button" class="seg-btn" aria-pressed="true" data-playback="still">Still</button>
-            <button type="button" class="seg-btn" aria-pressed="false" data-playback="loop">6s Loop</button>
+            <button type="button" class="seg-btn" aria-pressed="false" data-playback="still">Still</button>
+            <button type="button" class="seg-btn" aria-pressed="true" data-playback="loop">6s Loop</button>
           </div>
         </div>
       </div>
@@ -483,21 +492,27 @@
     if (hp && typeof hp.catch === 'function') hp.catch(function () {});
   }
 
+  var activeHeroCw = 'obsidian-cyan';
+  function selectHeroCw(tab) {
+    var key = tab.getAttribute('data-cw');
+    var item = assets[key];
+    if (!item || key === activeHeroCw) return;
+    activeHeroCw = key;
+    heroTabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+    heroStill.src = item.still;
+    heroStill.alt = item.alt;
+    swapVideoSource(heroVideo, item, true);
+  }
+
   heroTabs.forEach(function (tab, idx) {
-    tab.addEventListener('click', function () {
-      var key = tab.getAttribute('data-cw');
-      var item = assets[key];
-      if (!item) return;
-      heroTabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
-      heroStill.src = item.still;
-      heroStill.alt = item.alt;
-      swapVideoSource(heroVideo, item, true);
-    });
+    tab.addEventListener('click', function () { selectHeroCw(tab); });
+    tab.addEventListener('mouseenter', function () { selectHeroCw(tab); });
+    tab.addEventListener('focus', function () { selectHeroCw(tab); });
     tab.addEventListener('keydown', function (e) {
       var next = null;
       if (e.key === 'ArrowRight') next = heroTabs[(idx + 1) % heroTabs.length];
       if (e.key === 'ArrowLeft') next = heroTabs[(idx - 1 + heroTabs.length) % heroTabs.length];
-      if (next) { e.preventDefault(); next.focus(); next.click(); }
+      if (next) { e.preventDefault(); next.focus(); selectHeroCw(next); }
     });
   });
 
@@ -509,10 +524,24 @@
   var labOpacity = document.getElementById('labOpacity');
   var labOpacityVal = document.getElementById('labOpacityVal');
   var labCwBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lab-cw]'));
+  var backdropBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lab-backdrop]'));
   var blendBtns = Array.prototype.slice.call(document.querySelectorAll('[data-blend]'));
   var playBtns = Array.prototype.slice.call(document.querySelectorAll('[data-playback]'));
 
-  var labState = { cw: 'obsidian-cyan', blend: 'screen', opacity: 85, playback: 'still' };
+  var backdropLabels = {
+    studio: 'sculptural studio scene',
+    gradient: 'deep gradient backdrop',
+    stone: 'warm limestone surface'
+  };
+
+  var labState = {
+    cw: 'obsidian-cyan',
+    backdrop: 'studio',
+    blend: 'screen',
+    opacity: 85,
+    playback: reducedMotion ? 'still' : 'loop'
+  };
+  var labInView = true;
 
   bindGracefulVideo(labVideo, function (isPlaying) {
     labStill.classList.toggle('is-hidden-for-video', isPlaying && labState.playback === 'loop');
@@ -522,16 +551,19 @@
     var item = assets[labState.cw];
     labStage.classList.toggle('is-normal', labState.blend === 'normal');
     labStage.classList.toggle('is-loop', labState.playback === 'loop');
+    labStage.classList.toggle('bg-gradient', labState.backdrop === 'gradient');
+    labStage.classList.toggle('bg-stone', labState.backdrop === 'stone');
     labStage.style.setProperty('--glass-opacity', (labState.opacity / 100).toFixed(2));
     labStill.style.mixBlendMode = labState.blend;
     labVideo.style.mixBlendMode = labState.blend;
     labOpacityVal.textContent = labState.opacity + '%';
 
+    var shouldPlay = labState.playback === 'loop' && !reducedMotion && labInView;
     if (reloadMedia) {
       labStill.src = item.still;
       labStill.alt = item.name + ' reeded glass layer';
-      swapVideoSource(labVideo, item, labState.playback === 'loop');
-    } else if (labState.playback === 'loop' && !reducedMotion) {
+      swapVideoSource(labVideo, item, shouldPlay);
+    } else if (shouldPlay) {
       var lp = labVideo.play();
       if (lp && typeof lp.catch === 'function') lp.catch(function () {});
     } else {
@@ -540,27 +572,50 @@
     }
 
     labCwBtns.forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-lab-cw') === labState.cw)); });
+    backdropBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lab-backdrop') === labState.backdrop)); });
     blendBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-blend') === labState.blend)); });
     playBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-playback') === labState.playback)); });
 
     var modeNote = labState.blend === 'normal'
       ? 'Full-frame background'
-      : 'mix-blend-mode: ' + labState.blend + ' over travertine scene';
+      : 'mix-blend-mode: ' + labState.blend + ' over ' + (backdropLabels[labState.backdrop] || 'studio scene');
     var playNote = labState.playback === 'loop' ? '6s seamless loop' : 'Still preview';
     labCaption.textContent = item.name + ' · ' + modeNote + ' · ' + labState.opacity + '% opacity · ' + playNote + '.';
   }
 
+  function setLabCw(btn) {
+    var next = btn.getAttribute('data-lab-cw');
+    if (next === labState.cw) return;
+    labState.cw = next;
+    syncLab(true);
+  }
+  function setLabBackdrop(btn) {
+    var next = btn.getAttribute('data-lab-backdrop');
+    if (next === labState.backdrop) return;
+    labState.backdrop = next;
+    syncLab(false);
+  }
+  function setLabBlend(btn) {
+    var next = btn.getAttribute('data-blend');
+    if (next === labState.blend) return;
+    labState.blend = next;
+    syncLab(false);
+  }
+
   labCwBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      labState.cw = btn.getAttribute('data-lab-cw');
-      syncLab(true);
-    });
+    btn.addEventListener('click', function () { setLabCw(btn); });
+    btn.addEventListener('mouseenter', function () { setLabCw(btn); });
+    btn.addEventListener('focus', function () { setLabCw(btn); });
+  });
+  backdropBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { setLabBackdrop(btn); });
+    btn.addEventListener('mouseenter', function () { setLabBackdrop(btn); });
+    btn.addEventListener('focus', function () { setLabBackdrop(btn); });
   });
   blendBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      labState.blend = btn.getAttribute('data-blend');
-      syncLab(false);
-    });
+    btn.addEventListener('click', function () { setLabBlend(btn); });
+    btn.addEventListener('mouseenter', function () { setLabBlend(btn); });
+    btn.addEventListener('focus', function () { setLabBlend(btn); });
   });
   playBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -574,6 +629,23 @@
       syncLab(false);
     });
   }
+
+  if (labStage && 'IntersectionObserver' in window) {
+    var labObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        labInView = entry.isIntersecting;
+        if (labInView && labState.playback === 'loop' && !reducedMotion) {
+          var vp = labVideo.play();
+          if (vp && typeof vp.catch === 'function') vp.catch(function () {});
+        } else {
+          labVideo.pause();
+        }
+      });
+    }, { threshold: 0.15 });
+    labObserver.observe(labStage);
+  }
+
+  syncLab(false);
 
   /* Scrollable Board Lightbox */
   var dlg = document.getElementById('boardLightbox');

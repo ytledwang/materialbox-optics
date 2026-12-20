@@ -456,6 +456,26 @@ h2 {
   opacity: 0;
 }
 
+.lab-stage.bg-gradient {
+  background:
+    radial-gradient(75% 85% at 22% 28%, #1F4A68 0%, rgba(31, 74, 104, 0) 62%),
+    radial-gradient(65% 75% at 78% 72%, #3D255C 0%, rgba(61, 37, 92, 0) 65%),
+    linear-gradient(135deg, #070B12 0%, #101A29 52%, #0A0D16 100%);
+}
+
+.lab-stage.bg-stone {
+  background: radial-gradient(70% 80% at 30% 25%, #EFE9DF 0%, #DFD6C7 55%, #C8BDAE 100%);
+}
+
+.lab-stage.is-normal {
+  background: #05070A;
+}
+
+.lab-stage.bg-gradient .lab-scene-img,
+.lab-stage.bg-stone .lab-scene-img {
+  opacity: 0;
+}
+
 .lab-glass-layer {
   position: absolute;
   inset: 0;
@@ -493,7 +513,7 @@ img.lab-glass-layer {
 .lab-controls {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
 }
 
 .ctrl-group {
@@ -581,6 +601,26 @@ img.lab-glass-layer {
 }
 
 .seg-row-2 .seg-btn:last-child {
+  border-right: 0;
+}
+
+.seg-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border-dark-strong);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.seg-row-3 .seg-btn {
+  justify-content: center;
+  text-align: center;
+  padding: 10px 8px;
+  border-right: 1px solid var(--border-dark);
+  border-bottom: 0;
+}
+
+.seg-row-3 .seg-btn:last-child {
   border-right: 0;
 }
 
