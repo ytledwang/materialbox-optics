@@ -729,7 +729,7 @@ button {
 
 .card-media {
   width: 100%;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #0D0E12;
 }
