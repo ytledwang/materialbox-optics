@@ -22,11 +22,11 @@
   --sapphire: #243866;
   --sapphire-hover: #1A2B52;
 
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Strict 3-size body scale below hero */
-  --text-heading: clamp(2rem, 3.3vw, 2.85rem);
+  --text-heading: clamp(1.7rem, 2.7vw, 2.35rem);
   --text-body: 1rem;
   --text-sm: 0.875rem;
 
@@ -291,17 +291,17 @@ button {
 
 .hero-center h1 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3.6rem, 8.2vw, 6.8rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: clamp(2.9rem, 6vw, 5rem);
+  line-height: 1.0;
+  letter-spacing: -0.035em;
   color: #FAF6F0;
   margin-bottom: 18px;
 }
 
 .hero-center h1 em {
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 600;
 }
 
 .hero-lead {
@@ -323,8 +323,8 @@ button {
 
 .hero-price-now {
   font-family: var(--font-display);
-  font-size: 1.9rem;
-  font-weight: 400;
+  font-size: 1.58rem;
+  font-weight: 600;
   color: #FAF6F0;
 }
 
@@ -440,7 +440,7 @@ button {
 
 h2 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: var(--text-heading);
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -526,12 +526,13 @@ h2 {
 
 .type-sample-head {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.8rem, 3vw, 2.75rem);
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(1.55rem, 2.6vw, 2.3rem);
   line-height: 1.05;
   max-width: 14ch;
   margin-bottom: 10px;
+  letter-spacing: -0.025em;
 }
 
 .type-sample-sub {
@@ -860,7 +861,7 @@ h2 {
   content: "+";
   font-family: var(--font-display);
   font-size: 1.4rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--sapphire);
   flex-shrink: 0;
 }
@@ -890,7 +891,7 @@ h2 {
 
 .closing-cta h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: var(--text-heading);
   color: var(--ink-dark);
   margin-bottom: 6px;
@@ -959,8 +960,8 @@ h2 {
 
 .card-title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 400;
+  font-size: 1.22rem;
+  font-weight: 600;
   color: var(--ink-light);
   line-height: 1.2;
 }
