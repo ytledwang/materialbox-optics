@@ -223,13 +223,12 @@
         <p>Test our physical shaders and layered PSD stack before purchasing: grab the free 2-material Blender CMF sample or the free 1-angle 2A Kinetic 09 Hero PSD.</p>
       </div>
       <div>
-        <form class="lead-form" id="freeForm">
-          <label for="freeEmail" class="sr-only">Email address</label>
-          <input class="lead-input" id="freeEmail" name="email" type="email" required placeholder="you@studio.com" autocomplete="email">
-          <button type="submit" class="btn btn-dark">Get Free CMF Pack</button>
-        </form>
+        <div class="lead-form">
+          <a class="btn btn-dark" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MB_VF_2A_KINETIC09_FreeSample_Hero4x5_v1.zip" download data-sample-download="2a-kinetic09-hero-4x5" data-placement="home_free_section">Download Free 2A PSD (149 MB)</a>
+          <a class="btn btn-outline-light" href="https://materialbox.gumroad.com/l/cmf-free-2-materials" target="_blank" rel="noopener" data-sample-download="cmf-free-2-materials" data-placement="home_free_section">Free CMF Pack (Gumroad)</a>
+        </div>
         <div class="free-links">
-          <span>No card required. Opened via Gumroad.</span>
+          <span>Instant ZIP download — no signup, no card.</span>
           <a href="/free-sample/">Browse all free samples</a>
         </div>
       </div>
@@ -327,14 +326,6 @@
   if (heroVid && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     heroVid.removeAttribute('autoplay');
     heroVid.pause();
-  }
-
-  var form = document.getElementById('freeForm');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      window.open('https://materialbox.gumroad.com/l/cmf-free-2-materials', '_blank', 'noopener');
-    });
   }
 })();
 </script>
