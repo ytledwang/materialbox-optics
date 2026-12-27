@@ -18,7 +18,7 @@ document.addEventListener('click', function (e) {
   if (sampleId || /\/releases\/download\//i.test(href) || /\/l\/(2a-kinetic09-free-angle-psd|cmf-free-2-materials)/i.test(href)) {
     var isDirect = /\/releases\/download\//i.test(href);
     gtag('event', 'sample_download_click', {
-      sample_id: sampleId || (/cmf-free-2-materials/i.test(href) ? 'cmf-free-2-materials' : '2a-kinetic09-hero-4x5'),
+      sample_id: sampleId || (/Optical_FreeSampler/i.test(href) ? 'optical-free-sampler' : (/CMF_2Balls|cmf-free-2-materials/i.test(href) ? 'cmf-free-2-materials' : '2a-kinetic09-hero-4x5')),
       placement: a.getAttribute('data-placement') || 'unknown',
       delivery_method: isDirect ? 'direct_download' : 'gumroad_checkout',
       file_name: isDirect ? (href.split('/').pop().split('?')[0] || '') : '',
