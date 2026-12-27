@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light Grey Brushed Metal in Blender Cycles: CNC Audio Dial Settings | MaterialBox</title>
+<meta name="description" content="Configure Light Grey Brushed Metal for CNC audio dials. Learn directional brushing, grazing light setups, and correct ORM metallic override semantics in Cycles.">
+<link rel="canonical" href="https://materialboxstudio.com/blender-materials/brushed-satin-metal-cycles-settings/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Light Grey Brushed Metal in Blender Cycles: CNC Audio Dial Settings | MaterialBox">
+<meta property="og:description" content="Configure Light Grey Brushed Metal for CNC audio dials. Learn directional brushing, grazing light setups, and correct ORM metallic override semantics in Cycles.">
+<meta property="og:url" content="https://materialboxstudio.com/blender-materials/brushed-satin-metal-cycles-settings/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/img/pseo/hero_01_brushed_silver.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Light Grey Brushed Metal in Blender Cycles: CNC Audio Dial Settings | MaterialBox">
+<meta name="twitter:description" content="Configure Light Grey Brushed Metal for CNC audio dials. Learn directional brushing, grazing light setups, and correct ORM metallic override semantics in Cycles.">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/img/pseo/hero_01_brushed_silver.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CMF Materials",
+      "item": "https://materialboxstudio.com/cmf/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Brushed Satin Metal",
+      "item": "https://materialboxstudio.com/blender-materials/brushed-satin-metal-cycles-settings/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Light Grey Brushed Metal in Blender Cycles: CNC Audio Dial Settings",
+  "description": "Configure Light Grey Brushed Metal for CNC audio dials. Learn directional brushing, grazing light setups, and correct ORM metallic override semantics in Cycles.",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": {
+    "@type": "Organization",
+    "name": "MaterialBox Studio"
+  },
+  "image": [
+    "https://materialboxstudio.com/assets/img/pseo/hero_01_brushed_silver.webp",
+    "https://materialboxstudio.com/assets/img/pseo/macro_01_knurled_silver.webp",
+    "https://materialboxstudio.com/assets/interactive/cmf/spheres/metal055a.webp"
+  ],
+  "mainEntityOfPage": "https://materialboxstudio.com/blender-materials/brushed-satin-metal-cycles-settings/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the Metallic slider do in this material?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is an additive override slider. A value of 0.0 preserves the baked ORM Blue-channel metallic map, ensuring the material renders as a true metal. It does not make the material dielectric."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the tile size of this material?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tile size is 0.15 meters. This metric scale ensures the brushing pattern remains consistent and realistic across different object sizes in your scene."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which normal map convention does this material use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses the OpenGL (Y+) normal convention. Ensure your normal map node is configured to match this convention to avoid inverted lighting artifacts on the surface."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/" aria-current="page">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/" aria-current="page">CMF Materials</a>
+  <a href="/tutorials/">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/cmf/">CMF Materials</a> <span class="sep">/</span> <span aria-current="page">Brushed Satin Metal</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">BLENDER 4.2+ · CYCLES MATERIAL SPEC</span>
+    <h1>Light Grey Brushed Metal in Blender Cycles: CNC Audio Dial Settings</h1>
+    <p class="lead">This material simulates anisotropic aluminum surfaces found on precision audio hardware. It uses a 0.15-meter tile with OpenGL normal conventions for accurate directional streaks.</p>
+    <div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_hero">Free 2-Material Sample (4.5 MB)</a><a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-01-complete-bundle" target="_blank" rel="noopener">All 84 Materials · $12.99</a></div>
+    <p class="micro">Updated December 27, 2026 · Blender 4.2.23 LTS manifest extract</p>
+  </div>
+  <figure class="fig">
+    <img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="Light grey brushed satin aluminum CNC audio dial rendered in Blender Cycles OPTIX" fetchpriority="high" decoding="async" width="1440" height="1080">
+    <figcaption>A10G OPTIX · 160 SPP · HERO 1440×1080</figcaption>
+  </figure>
+</section>
+<section class="block">
+  <h2>Verified .blend Shader Parameters</h2>
+  <p>Extracted directly from <code>cmf_series_01_full_84_EN</code>. Note that the exposed <code>Metallic</code> slider is an additive override (default <code>0.0</code> preserves the baked ORM Blue-channel metallic map).</p>
+  <table class="spec-table tnum"><tbody><tr><th>Material ID</th><td><code>mbox_cmf_metal_metal055a</code> (Metal055A)</td></tr><tr><th>Display Name / Family</th><td>Light Grey Brushed Metal · Brushed &amp; Satin Metal</td></tr><tr><th>Metric Tile Scale</th><td>0.15 m (<code>uv_meters</code>)</td></tr><tr><th>Normal / ORM Packing</th><td>OpenGL (Y+) · R=AO G=Roughness B=Metallic</td></tr><tr><th>View Transform</th><td>Khronos PBR Neutral / AgX compatible</td></tr><tr><th>Override Defaults</th><td>Roughness Mult <code>1.0</code> · Roughness Offset <code>0.0</code> · Normal Strength <code>1.0</code> · Metallic Override <code>0.0</code> (uses baked map)</td></tr><tr><th>A10G Render Proof</th><td>1440×1080 Cycles OPTIX (160 SPP): 4.5s · Mean Luma 0.2712 · White Clip 1.42%</td></tr></tbody></table>
+  <div class="grid-2"><figure class="fig"><img src="/assets/img/pseo/macro_01_knurled_silver.webp" alt="95mm macro close-up of brushed silver knurled dial rim" loading="lazy" width="1200" height="900"><figcaption>95MM F/11 MACRO · ZERO TEXTURE STRETCH</figcaption></figure><figure class="fig is-sphere"><img src="/assets/interactive/cmf/spheres/metal055a.webp" alt="Brushed satin metal calibration truth sphere" loading="lazy" width="1200" height="900"><figcaption>TRUTH SPHERE · 0.15 M METRIC SCALE</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Precision Audio Hardware Simulation</h2>
+  <p>CNC-machined audio dials rely on subtle surface variations to convey tactile quality. This material’s directional brushing streaks mimic the tool marks left by rotary milling, essential for convincing close-ups. The light grey albedo reflects the natural finish of anodized aluminum, avoiding the overly bright look of bare steel. Use this for volume knobs, tone controls, and rotary encoders where the interaction between light and micro-geometry defines the product’s perceived value. The 0.15-meter tile size ensures the brushing pattern remains consistent across different dial diameters without visible tiling artifacts. When modeling the knurled edges, ensure the normal map strength is calibrated to match the physical depth of the cuts. This prevents the surface from looking like a flat texture slapped onto a 3D model. The material’s CC0 license allows unrestricted use in commercial product visualizations, making it ideal for portfolio pieces or client deliverables. Focus on the interplay between the brushed face and the machined edges to create a cohesive industrial aesthetic.</p>
+</section>
+<section class="block">
+  <h2>Grazing Light Setup for Directional Brushing</h2>
+  <ol class="steps"><li><div><strong>Position Grazing Strip Lights:</strong> Place long, thin area lights at a low angle to the surface. This grazing incidence highlights the directional brushing streaks, making the anisotropic behavior visible. Avoid direct overhead lighting, which flattens the surface detail and obscures the machining marks.</div></li><li><div><strong>Configure View Transform:</strong> Set the view transform to Khronos PBR Neutral. This ensures the metallic reflections and albedo values render accurately without the color shifts introduced by filmic or standard color spaces. It preserves the true light grey tone of the aluminum.</div></li><li><div><strong>Adjust Roughness Multiplier:</strong> Use the Roughness Mult parameter to fine-tune the sharpness of reflections. A value of 1.0 maintains the calibrated default, but slight adjustments can emphasize the brushed texture. Keep the Roughness Offset at 0.0 to preserve the baked roughness map’s integrity.</div></li><li><div><strong>Verify Metallic Override:</strong> Ensure the Metallic slider is at 0.0. This additive override preserves the baked ORM Blue-channel metallic map. Do not increase this value, as it will incorrectly modify the physical metallic response of the aluminum surface.</div></li></ol>
+</section>
+<section class="block">
+  <h2>Common Cycles Rendering Issues</h2>
+  <div class="grid-3"><div class="info-card"><h3>Surface appears dielectric or plastic-like</h3><p>Check the Metallic slider. It must remain at 0.0 to preserve the baked metallic map. If the surface looks non-metallic, verify that the ORM texture is correctly assigned to the Principled BSDF.</p></div><div class="info-card"><h3>Brushing streaks look too uniform or flat</h3><p>Increase the Normal Strength slightly above 1.0 to enhance the visibility of the directional micro-geometry. Ensure the light source is grazing the surface to accentuate the anisotropic highlights.</p></div><div class="info-card"><h3>Albedo color appears too dark or washed out</h3><p>Adjust the Brightness and Contrast parameters. Start with 1.0 for both and make small incremental changes. Avoid extreme values that distort the natural light grey tone of the aluminum.</p></div></div>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>What does the Metallic slider do in this material?</summary><p>It is an additive override slider. A value of 0.0 preserves the baked ORM Blue-channel metallic map, ensuring the material renders as a true metal. It does not make the material dielectric.</p></details><details class="faq"><summary>What is the tile size of this material?</summary><p>The tile size is 0.15 meters. This metric scale ensures the brushing pattern remains consistent and realistic across different object sizes in your scene.</p></details><details class="faq"><summary>Which normal map convention does this material use?</summary><p>It uses the OpenGL (Y+) normal convention. Ensure your normal map node is configured to match this convention to avoid inverted lighting artifacts on the surface.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Test Light Grey Brushed Metal Class Shaders in Your Own Scene</h3>
+      <p>Download the zero-signup 4.5 MB Blender 4.2+ sample first, or grab CMF Series C — Industrial &amp; Hardware: 24 Materials (Blender 4.2+) ($5.99) / the Complete 84-Material Bundle ($12.99).</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-c-industrial-hardware" target="_blank" rel="noopener">CMF-C · $5.99</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <div class="related-grid"><a class="card" href="/cmf/series-c-industrial-hardware/"><img src="/assets/img/scenes/cmf-hub-series-c.webp" alt="CMF Series C" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF Series C</span><span class="card-desc">24 brushed metals, anodized finishes, plastics, and grip rubbers for product viz.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-use-pbr-materials-in-blender/"><img src="/assets/img/scenes/tut-blender-pbr.webp" alt="Blender 4.2+ PBR Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Blender 4.2+ PBR Guide</span><span class="card-desc">Add Asset Browser libraries and match truth-sphere previews.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tools/cmf-recipe-finder/"><img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="CMF &amp; Cycles Recipe Finder" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF &amp; Cycles Recipe Finder</span><span class="card-desc">Filter 120 offline lighting, shader, and PSD compositing recipes.</span><span class="card-meta">Open →</span></span></a></div>
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/studio.html">Interactive Lab</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>
