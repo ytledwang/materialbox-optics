@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Satin Metal in Blender Cycles: Stealth Camera Hardware | MaterialBox</title>
+<meta name="description" content="Master Black Satin Metal in Blender Cycles. Render stealth camera bodies with sharp dark bevels, avoiding grey mud while preserving physical metallic response.">
+<link rel="canonical" href="https://materialboxstudio.com/blender-materials/black-satin-anodized-metal-blender-cycles/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Black Satin Metal in Blender Cycles: Stealth Camera Hardware | MaterialBox">
+<meta property="og:description" content="Master Black Satin Metal in Blender Cycles. Render stealth camera bodies with sharp dark bevels, avoiding grey mud while preserving physical metallic response.">
+<meta property="og:url" content="https://materialboxstudio.com/blender-materials/black-satin-anodized-metal-blender-cycles/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/img/pseo/hero_02_obsidian_satin.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Black Satin Metal in Blender Cycles: Stealth Camera Hardware | MaterialBox">
+<meta name="twitter:description" content="Master Black Satin Metal in Blender Cycles. Render stealth camera bodies with sharp dark bevels, avoiding grey mud while preserving physical metallic response.">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/img/pseo/hero_02_obsidian_satin.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CMF Materials",
+      "item": "https://materialboxstudio.com/cmf/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Black Satin Anodized Metal",
+      "item": "https://materialboxstudio.com/blender-materials/black-satin-anodized-metal-blender-cycles/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Black Satin Metal in Blender Cycles: Stealth Camera Hardware",
+  "description": "Master Black Satin Metal in Blender Cycles. Render stealth camera bodies with sharp dark bevels, avoiding grey mud while preserving physical metallic response.",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": {
+    "@type": "Organization",
+    "name": "MaterialBox Studio"
+  },
+  "image": [
+    "https://materialboxstudio.com/assets/img/pseo/hero_02_obsidian_satin.webp",
+    "https://materialboxstudio.com/assets/interactive/cmf/spheres/metal031.webp",
+    "https://materialboxstudio.com/assets/img/cmf-studio/board-series-c-24.webp"
+  ],
+  "mainEntityOfPage": "https://materialboxstudio.com/blender-materials/black-satin-anodized-metal-blender-cycles/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the Metallic slider do in this material?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Metallic slider is an additive override. A value of 0.0 preserves the baked metallic map in the ORM Blue channel, ensuring the material renders as a true metal. Do not set it to 1.0, as this is not a standard metallic toggle but an override that can alter the physical response."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the view transform important for this material?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Khronos PBR Neutral is required to maintain the deep blacks and accurate specular highlights of the satin metal. Other view transforms may clip shadows or shift color balance, causing the black surface to appear grey or washed out, which undermines the stealth hardware aesthetic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I adjust the satin finish intensity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the Roughness Mult and Roughness Offset parameters. The multiplier scales the baked roughness map, while the offset adds a uniform shift. Adjusting these allows you to control the width and intensity of the specular sheen, defining how much the surface appears brushed or polished."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/" aria-current="page">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/" aria-current="page">CMF Materials</a>
+  <a href="/tutorials/">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/cmf/">CMF Materials</a> <span class="sep">/</span> <span aria-current="page">Black Satin Anodized Metal</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">BLENDER 4.2+ · CYCLES MATERIAL SPEC</span>
+    <h1>Black Satin Metal in Blender Cycles: Stealth Camera Hardware</h1>
+    <p class="lead">This material simulates the low-contrast, satin-finished surface of professional camera bodies and studio hardware. It balances deep black albedo with precise roughness variation to define form without lifting shadows into muddy grey.</p>
+    <div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_hero">Free 2-Material Sample (4.5 MB)</a><a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-01-complete-bundle" target="_blank" rel="noopener">All 84 Materials · $12.99</a></div>
+    <p class="micro">Updated December 27, 2026 · Blender 4.2.23 LTS manifest extract</p>
+  </div>
+  <figure class="fig">
+    <img src="/assets/img/pseo/hero_02_obsidian_satin.webp" alt="Black satin anodized aluminum CNC audio dial in dark studio lighting" fetchpriority="high" decoding="async" width="1440" height="1080">
+    <figcaption>A10G OPTIX · 160 SPP · 0.00% WHITE CLIP</figcaption>
+  </figure>
+</section>
+<section class="block">
+  <h2>Verified .blend Shader Parameters</h2>
+  <p>Extracted directly from <code>cmf_series_01_full_84_EN</code>. Note that the exposed <code>Metallic</code> slider is an additive override (default <code>0.0</code> preserves the baked ORM Blue-channel metallic map).</p>
+  <table class="spec-table tnum"><tbody><tr><th>Material ID</th><td><code>mbox_cmf_metal_metal031</code> (Metal031)</td></tr><tr><th>Display Name / Family</th><td>Black Satin Metal · Brushed &amp; Satin Metal</td></tr><tr><th>Metric Tile Scale</th><td>0.15 m (<code>uv_meters</code>)</td></tr><tr><th>Normal / ORM Packing</th><td>OpenGL (Y+) · R=AO G=Roughness B=Metallic</td></tr><tr><th>View Transform</th><td>Khronos PBR Neutral / AgX compatible</td></tr><tr><th>Override Defaults</th><td>Roughness Mult <code>1.0</code> · Roughness Offset <code>0.0</code> · Normal Strength <code>1.0</code> · Metallic Override <code>0.0</code> (uses baked map)</td></tr><tr><th>A10G Render Proof</th><td>1440×1080 Cycles OPTIX (160 SPP): 4.0s · Mean Luma 0.2241 · White Clip 0.0%</td></tr></tbody></table>
+  <div class="grid-2"><figure class="fig is-sphere"><img src="/assets/interactive/cmf/spheres/metal031.webp" alt="Black satin metal reference truth sphere" loading="lazy" width="1200" height="900"><figcaption>TRUTH SPHERE · 0.15 M METRIC SCALE</figcaption></figure><figure class="fig"><img src="/assets/img/cmf-studio/board-series-c-24.webp" alt="CMF Series C 24 industrial hardware materials overview board" loading="lazy" width="1200" height="900"><figcaption>SERIES C · 24 INDUSTRIAL HARDWARE FINISHES</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Stealth Hardware and Optical Bodies</h2>
+  <p>Black satin metal is the standard finish for high-end cinema cameras, lens barrels, and studio lighting fixtures. The goal is a surface that absorbs most light while retaining enough micro-sheen to reveal the object&#x27;s geometry. In Cycles, this requires careful control of the roughness map to ensure that curved surfaces like lens rings or body corners catch light distinctly, separating them from the flat, shadowed planes of the chassis. The material&#x27;s baked ORM map provides the necessary variation in roughness to mimic the subtle brushing or anodizing process found on real hardware, allowing the model to read as solid and industrial rather than flat and plastic.</p><p>When modeling complex camera rigs, this material helps distinguish overlapping components. By maintaining a low mean luma while preserving specular highlights, you can visualize the depth of recessed buttons, ports, and beveled edges. The key is to let the geometry do the work; the material should not rely on high contrast in the albedo channel to define shape. Instead, it uses the interaction between the satin roughness and the environment to create a soft, directional sheen that outlines the silhouette. This approach is critical for product visualization where the hardware must appear premium and functional, avoiding the common pitfall of black materials looking like voids or, conversely, dirty grey surfaces.</p>
+</section>
+<section class="block">
+  <h2>Defining Dark Bevels Without Mud</h2>
+  <ol class="steps"><li><div><strong>Use Khronos PBR Neutral View Transform:</strong> Set your view transform to Khronos PBR Neutral. This ensures that the deep blacks of the satin metal do not clip to pure black too quickly, preserving detail in the shadowed areas of the camera body. It provides a linear, physically accurate response that is essential for maintaining the integrity of the metallic surface under varying light intensities.</div></li><li><div><strong>Control Roughness Multiplier:</strong> Adjust the Roughness Mult parameter to fine-tune the spread of specular highlights. A value slightly above 1.0 can broaden the sheen on flat surfaces, while a value below 1.0 tightens the highlights to emphasize sharp bevels. This allows you to control how much the satin texture interacts with the light source, ensuring that edges remain distinct without becoming overly glossy.</div></li><li><div><strong>Isolate Bevels with Area Lights:</strong> Place small, soft area lights close to the model to create narrow, directional reflections. These lights will catch the beveled edges of the camera body, creating a thin line of light that separates the dark surface from the background. Avoid large, diffuse lights that wash out the contrast and turn the black satin into a uniform grey.</div></li><li><div><strong>Verify Metallic Channel Integrity:</strong> Ensure the Metallic slider remains at 0.0 to preserve the baked ORM Blue-channel map. This guarantees that the material renders as a true metal, reflecting the environment accurately. Do not increase this value, as it is an additive override that can distort the physical response of the satin finish and introduce unrealistic dielectric properties.</div></li></ol>
+</section>
+<section class="block">
+  <h2>Fixing Common Cycles Rendering Issues</h2>
+  <div class="grid-3"><div class="info-card"><h3>Black surfaces appear grey or muddy in shadows.</h3><p>Check your view transform; it must be set to Khronos PBR Neutral. Additionally, reduce the ambient light contribution in your scene. Overly bright environment maps will lift the shadows of the satin metal, destroying the stealth aesthetic. Lower the intensity of the HDRI or use a darker environment texture.</p></div><div class="info-card"><h3>Beveled edges do not separate from flat surfaces.</h3><p>Increase the Normal Strength slightly to enhance the micro-surface detail, or adjust the Roughness Offset to create more variation in the specular response. Ensure your geometry has sufficient bevels; the material relies on geometric curvature to catch light, so flat faces will not show the satin sheen effectively.</p></div><div class="info-card"><h3>Material looks like plastic or dielectric.</h3><p>Verify that the Metallic slider is at 0.0. This setting preserves the baked metallic map in the ORM texture. If you have accidentally increased this value, the material may lose its physical metallic response. Reset the slider to 0.0 to restore the correct reflection behavior.</p></div></div>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>What does the Metallic slider do in this material?</summary><p>The Metallic slider is an additive override. A value of 0.0 preserves the baked metallic map in the ORM Blue channel, ensuring the material renders as a true metal. Do not set it to 1.0, as this is not a standard metallic toggle but an override that can alter the physical response.</p></details><details class="faq"><summary>Why is the view transform important for this material?</summary><p>Khronos PBR Neutral is required to maintain the deep blacks and accurate specular highlights of the satin metal. Other view transforms may clip shadows or shift color balance, causing the black surface to appear grey or washed out, which undermines the stealth hardware aesthetic.</p></details><details class="faq"><summary>How do I adjust the satin finish intensity?</summary><p>Use the Roughness Mult and Roughness Offset parameters. The multiplier scales the baked roughness map, while the offset adds a uniform shift. Adjusting these allows you to control the width and intensity of the specular sheen, defining how much the surface appears brushed or polished.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Test Black Satin Metal Class Shaders in Your Own Scene</h3>
+      <p>Download the zero-signup 4.5 MB Blender 4.2+ sample first, or grab CMF Series C — Industrial &amp; Hardware: 24 Materials (Blender 4.2+) ($5.99) / the Complete 84-Material Bundle ($12.99).</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-c-industrial-hardware" target="_blank" rel="noopener">CMF-C · $5.99</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <div class="related-grid"><a class="card" href="/cmf/series-c-industrial-hardware/"><img src="/assets/img/scenes/cmf-hub-series-c.webp" alt="CMF Series C" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF Series C</span><span class="card-desc">24 brushed metals, anodized finishes, plastics, and grip rubbers for product viz.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-use-pbr-materials-in-blender/"><img src="/assets/img/scenes/tut-blender-pbr.webp" alt="Blender 4.2+ PBR Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Blender 4.2+ PBR Guide</span><span class="card-desc">Add Asset Browser libraries and match truth-sphere previews.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tools/cmf-recipe-finder/"><img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="CMF &amp; Cycles Recipe Finder" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF &amp; Cycles Recipe Finder</span><span class="card-desc">Filter 120 offline lighting, shader, and PSD compositing recipes.</span><span class="card-meta">Open →</span></span></a></div>
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/studio.html">Interactive Lab</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>
