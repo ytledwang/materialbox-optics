@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tan Terrazzo PBR Material for Blender Cycles: Hospitality &amp; Retail | MaterialBox</title>
+<meta name="description" content="Optimize Tan Terrazzo for hospitality counters and retail trays in Blender Cycles. Prevent aggregate moire aliasing with correct UV scaling and ORM packing.">
+<link rel="canonical" href="https://materialboxstudio.com/blender-materials/tan-terrazzo-pbr-material-blender-cycles/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tan Terrazzo PBR Material for Blender Cycles: Hospitality &amp; Retail | MaterialBox">
+<meta property="og:description" content="Optimize Tan Terrazzo for hospitality counters and retail trays in Blender Cycles. Prevent aggregate moire aliasing with correct UV scaling and ORM packing.">
+<meta property="og:url" content="https://materialboxstudio.com/blender-materials/tan-terrazzo-pbr-material-blender-cycles/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/interactive/cmf/spheres/terrazzo006.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tan Terrazzo PBR Material for Blender Cycles: Hospitality &amp; Retail | MaterialBox">
+<meta name="twitter:description" content="Optimize Tan Terrazzo for hospitality counters and retail trays in Blender Cycles. Prevent aggregate moire aliasing with correct UV scaling and ORM packing.">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/interactive/cmf/spheres/terrazzo006.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CMF Materials",
+      "item": "https://materialboxstudio.com/cmf/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tan Terrazzo",
+      "item": "https://materialboxstudio.com/blender-materials/tan-terrazzo-pbr-material-blender-cycles/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Tan Terrazzo PBR Material for Blender Cycles: Hospitality & Retail",
+  "description": "Optimize Tan Terrazzo for hospitality counters and retail trays in Blender Cycles. Prevent aggregate moire aliasing with correct UV scaling and ORM packing.",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": {
+    "@type": "Organization",
+    "name": "MaterialBox Studio"
+  },
+  "image": [
+    "https://materialboxstudio.com/assets/interactive/cmf/spheres/terrazzo006.webp",
+    "https://materialboxstudio.com/assets/img/cmf-studio/board-series-a-30.webp",
+    "https://materialboxstudio.com/assets/img/scenes/rel-cmf-arch.webp"
+  ],
+  "mainEntityOfPage": "https://materialboxstudio.com/blender-materials/tan-terrazzo-pbr-material-blender-cycles/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the tile size of this Tan Terrazzo material?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tile size is 0.8 meters, using UV meters projection. This ensures the aggregate chips maintain real-world scale when applied to large surfaces like counters or floors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the ORM data packed in this material?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The ORM packing uses R for Ambient Occlusion, G for Roughness, and B for Metallic. This standard packing allows efficient texture loading while preserving all PBR data channels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the color of the terrazzo binder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, use the Tint Mix parameter to blend toward a custom Color tint. Set it to 0.0 to preserve the original albedo map, or increase it to shift the hue while maintaining the aggregate chip contrast."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/" aria-current="page">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/" aria-current="page">CMF Materials</a>
+  <a href="/tutorials/">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/cmf/">CMF Materials</a> <span class="sep">/</span> <span aria-current="page">Tan Terrazzo</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">BLENDER 4.2+ · CYCLES MATERIAL SPEC</span>
+    <h1>Tan Terrazzo PBR Material for Blender Cycles: Hospitality &amp; Retail</h1>
+    <p class="lead">This CC0-licensed Tan Terrazzo asset uses a 0.8-meter tile size with UV meters projection to maintain real-world scale. The OpenGL Y+ normal convention ensures accurate chip depth without inverted shading artifacts.</p>
+    <div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_hero">Free 2-Material Sample (4.5 MB)</a><a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-01-complete-bundle" target="_blank" rel="noopener">All 84 Materials · $12.99</a></div>
+    <p class="micro">Updated December 27, 2026 · Blender 4.2.23 LTS manifest extract</p>
+  </div>
+  <figure class="fig is-sphere">
+    <img src="/assets/interactive/cmf/spheres/terrazzo006.webp" alt="Tan terrazzo stone calibration truth sphere" fetchpriority="high" decoding="async" width="1440" height="1080">
+    <figcaption>TRUTH SPHERE · 0.8 M METRIC SCALE</figcaption>
+  </figure>
+</section>
+<section class="block">
+  <h2>Verified .blend Shader Parameters</h2>
+  <p>Extracted directly from <code>cmf_series_01_full_84_EN</code>. Note that the exposed <code>Metallic</code> slider is an additive override (default <code>0.0</code> preserves the baked ORM Blue-channel metallic map).</p>
+  <table class="spec-table tnum"><tbody><tr><th>Material ID</th><td><code>mbox_cmf_stone_terrazzo006</code> (Terrazzo006)</td></tr><tr><th>Display Name / Family</th><td>Tan Terrazzo · Terrazzo</td></tr><tr><th>Metric Tile Scale</th><td>0.8 m (<code>uv_meters</code>)</td></tr><tr><th>Normal / ORM Packing</th><td>OpenGL (Y+) · R=AO G=Roughness B=Metallic</td></tr><tr><th>View Transform</th><td>Khronos PBR Neutral / AgX compatible</td></tr><tr><th>Override Defaults</th><td>Roughness Mult <code>1.0</code> · Roughness Offset <code>0.0</code> · Normal Strength <code>1.0</code> · Metallic Override <code>0.0</code> (uses baked map)</td></tr></tbody></table>
+  <div class="grid-2"><figure class="fig"><img src="/assets/img/cmf-studio/board-series-a-30.webp" alt="CMF Series A 30 architectural materials contact board" loading="lazy" width="1200" height="900"><figcaption>SERIES A · STONE, TERRAZZO &amp; CONCRETE</figcaption></figure><figure class="fig"><img src="/assets/img/scenes/rel-cmf-arch.webp" alt="Architectural surface staging reference render" loading="lazy" width="1200" height="900"><figcaption>RETAIL &amp; INTERIOR STAGING CONTEXT</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Hospitality Counters and Retail Display Trays</h2>
+  <p>For hospitality counters, the warm tan base provides a neutral backdrop that highlights food presentation without competing with vibrant ingredients. The sharp aggregate chips create visual interest that withstands close-up camera angles typical of food photography and interior design renders. When modeling retail display trays, the material’s consistent roughness map ensures uniform specular highlights across the surface, preventing distracting hotspots that might obscure product labels or packaging details.</p><p>In warm packaging props, the terrazzo texture adds tactile realism to cardboard or paperboard elements. The baked ORM packing keeps file sizes efficient while preserving the distinct separation between aggregate stones and the binder matrix. This makes it ideal for e-commerce hero shots where lighting must remain controlled and predictable. The CC0 license allows unrestricted use in commercial client work, from boutique hotel lobbies to high-end retail store visualizations.</p>
+</section>
+<section class="block">
+  <h2>Lighting Strategies for Sharp Aggregate Chips</h2>
+  <ol class="steps"><li><div><strong>Set Khronos PBR Neutral View Transform:</strong> Switch the View Transform to Khronos PBR Neutral in the Color Management settings. This ensures the tan albedo and aggregate chips render with accurate color fidelity, avoiding the washed-out look common in Filmic or Standard transforms. This step is critical for maintaining the material’s intended warm tone under studio lighting.</div></li><li><div><strong>Control UV Scale to Prevent Moire:</strong> Verify the Texture Scale parameter is set to 1.0 to maintain the 0.8-meter tile size. If rendering close-ups of aggregate chips, increase the camera resolution or use a higher sample count. Moire aliasing occurs when the chip pattern frequency exceeds the pixel density, so ensuring the UV meters projection aligns with the mesh scale is essential for clean edges.</div></li><li><div><strong>Adjust Roughness for Specular Control:</strong> Use the Roughness Mult and Roughness Offset sliders to fine-tune the specular response. A slight increase in Roughness Mult can soften harsh highlights on the binder matrix, making the aggregate chips pop with sharper reflections. This contrast enhances the perceived depth of the terrazzo surface without altering the baked ORM data.</div></li><li><div><strong>Validate Normal Strength:</strong> Keep Normal Strength at 1.0 for calibrated results. If the chips appear too shallow or too deep, adjust this value slightly. The OpenGL Y+ convention means the normal map is already correctly oriented, so excessive strength can cause lighting artifacts on curved surfaces like counter edges.</div></li></ol>
+</section>
+<section class="block">
+  <h2>Common Cycles Rendering Issues</h2>
+  <div class="grid-3"><div class="info-card"><h3>Aggregate chips appear blurry or aliased in close-ups.</h3><p>Increase the Cycles sample count and ensure the UV meters projection is correctly applied. Check that the Texture Scale is not inadvertently reducing the tile size, which would increase the chip frequency and cause aliasing.</p></div><div class="info-card"><h3>Metallic values appear incorrect despite setting the slider to 0.0.</h3><p>Remember that the Metallic slider is an additive override. At 0.0, it preserves the baked ORM Blue-channel metallic map. Do not interpret this as a dielectric setting; the material remains physically accurate based on its baked data.</p></div><div class="info-card"><h3>Normal map artifacts on curved counter edges.</h3><p>Reduce the Normal Strength slightly if lighting bands appear on high-curvature geometry. The OpenGL Y+ convention is standard, but extreme curvature can exaggerate normal map interpolation errors.</p></div></div>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>What is the tile size of this Tan Terrazzo material?</summary><p>The tile size is 0.8 meters, using UV meters projection. This ensures the aggregate chips maintain real-world scale when applied to large surfaces like counters or floors.</p></details><details class="faq"><summary>How is the ORM data packed in this material?</summary><p>The ORM packing uses R for Ambient Occlusion, G for Roughness, and B for Metallic. This standard packing allows efficient texture loading while preserving all PBR data channels.</p></details><details class="faq"><summary>Can I change the color of the terrazzo binder?</summary><p>Yes, use the Tint Mix parameter to blend toward a custom Color tint. Set it to 0.0 to preserve the original albedo map, or increase it to shift the hue while maintaining the aggregate chip contrast.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Test Tan Terrazzo Class Shaders in Your Own Scene</h3>
+      <p>Download the zero-signup 4.5 MB Blender 4.2+ sample first, or grab CMF Series A — Minimal Architecture: 30 Materials (Blender 4.2+) ($5.99) / the Complete 84-Material Bundle ($12.99).</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-a-minimal-architecture" target="_blank" rel="noopener">CMF-A · $5.99</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <div class="related-grid"><a class="card" href="/cmf/series-a-minimal-architecture/"><img src="/assets/img/scenes/cmf-hub-series-a.webp" alt="CMF Series A" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF Series A</span><span class="card-desc">30 architectural stone, terrazzo, marble, and concrete materials for Blender 4.2+.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-use-pbr-materials-in-blender/"><img src="/assets/img/scenes/tut-blender-pbr.webp" alt="Blender 4.2+ PBR Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Blender 4.2+ PBR Guide</span><span class="card-desc">Add Asset Browser libraries and match truth-sphere previews.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tools/cmf-recipe-finder/"><img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="CMF &amp; Cycles Recipe Finder" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF &amp; Cycles Recipe Finder</span><span class="card-desc">Filter 120 offline lighting, shader, and PSD compositing recipes.</span><span class="card-meta">Open →</span></span></a></div>
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/studio.html">Interactive Lab</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layering Raytraced Reeded Glass Behind SaaS UI Without Killing Legibility | MaterialBox</title>
+<meta name="description" content="Use physically ray-traced fluted glass assets in Photoshop, Figma, or CSS to add depth behind SaaS headlines. Maintain text contrast and performance with specif">
+<link rel="canonical" href="https://materialboxstudio.com/cmf-recipes/reeded-glass-overlay-web-hero-css-photoshop/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Layering Raytraced Reeded Glass Behind SaaS UI Without Killing Legibility | MaterialBox">
+<meta property="og:description" content="Use physically ray-traced fluted glass assets in Photoshop, Figma, or CSS to add depth behind SaaS headlines. Maintain text contrast and performance with specif">
+<meta property="og:url" content="https://materialboxstudio.com/cmf-recipes/reeded-glass-overlay-web-hero-css-photoshop/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/img/opt01-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Layering Raytraced Reeded Glass Behind SaaS UI Without Killing Legibility | MaterialBox">
+<meta name="twitter:description" content="Use physically ray-traced fluted glass assets in Photoshop, Figma, or CSS to add depth behind SaaS headlines. Maintain text contrast and performance with specif">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/img/opt01-cover.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://materialboxstudio.com/tutorials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Reeded Glass Web Hero",
+      "item": "https://materialboxstudio.com/cmf-recipes/reeded-glass-overlay-web-hero-css-photoshop/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Layering Raytraced Reeded Glass Behind SaaS UI Without Killing Legibility",
+  "description": "Use physically ray-traced fluted glass assets in Photoshop, Figma, or CSS to add depth behind SaaS headlines. Maintain text contrast and performance with specific blend modes.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Import High-Resolution Assets",
+      "text": "Place the 5K fluted glass background into your Photoshop or Figma canvas. Ensure the resolution matches your target output to avoid pixelation. Position the asset behind your UI layer stack. Do not scale the asset down significantly, as this reduces the clarity of the refraction lines."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Isolate Light and Shadow",
+      "text": "Duplicate the glass layer. Set the first duplicate to Multiply blend mode to isolate the window shadows and dark refraction lines. Set the second duplicate to Screen or Linear Dodge (Add) to isolate the bright caustics and prism leaks. This separation allows independent control over contrast."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Apply Soft Light for Base",
+      "text": "Keep the original glass layer set to Soft Light or direct backdrop. This maintains the neutral tone of the reeded glass texture. Adjust the opacity to ensure the background color shows through appropriately. This base layer provides the structural feel of the glass without adding excessive brightness."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Protect Text Contrast",
+      "text": "Add a subtle dark overlay or gradient behind your headline text. Use a low-opacity black layer with a radial gradient centered on the text. This creates a local contrast boost without hiding the glass effect. Ensure the text remains readable against both the light caustics and dark shadows."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Optimize for Web Export",
+      "text": "For CSS implementations, export the glass as a static background image rather than using live filters. This prevents FPS drops on mobile devices. In Figma, flatten the glass layers before exporting to ensure the file size remains manageable. Test the final composition on a dark and light background to verify consistency."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use these assets in CSS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the assets are compatible with CSS and HTML. You should export the final composition as a static image rather than using live filters to maintain performance and avoid rendering issues on various devices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What software supports this workflow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The assets work in Photoshop, Figma, After Effects, Premiere Pro, and DaVinci Resolve. The physically ray-traced nature of the files ensures consistency across these platforms without requiring synthetic approximations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free version available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the Optical Studio Free Sampler is available. It includes a 26 MB ZIP file with four 5120x2880 JPG images and one 4K 6-second MP4 loop, allowing you to test the quality before purchasing the full set."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/" aria-current="page">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/">CMF Materials</a>
+  <a href="/tutorials/" aria-current="page">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/tutorials/">Guides</a> <span class="sep">/</span> <span aria-current="page">Reeded Glass Web Hero</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">OPTICAL STUDIO · 5K &amp; 4K WEB HERO</span>
+    <h1>Layering Raytraced Reeded Glass Behind SaaS UI Without Killing Legibility</h1>
+    <p class="lead">Synthetic CSS blurs often fail to replicate the complex light refraction of physical reeded glass. This workflow uses physically ray-traced Blender Cycles assets to create authentic depth behind SaaS interfaces while preserving strict text legibility standards.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_hero">Free Sample (26 MB)</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/optical-reeded-optics" target="_blank" rel="noopener">OPT-01 · $19</a>
+    </div>
+    <p class="micro">Updated December 27, 2026 · Zero-signup direct sample ZIP</p>
+  </div>
+  <figure class="fig">
+    <img src="/assets/img/opt01-cover.webp" alt="Reeded glass optical refraction background from OPT-01 collection" fetchpriority="high" decoding="async" width="1200" height="900">
+    <figcaption>OPT-01 · 30× 5K STILLS + 10× 4K LOOPS</figcaption>
+  </figure>
+</section>
+<section class="block">
+  <h2>The Legibility Trap in Refractive Layers</h2>
+  <p>Standard web glassmorphism relies on backdrop-filter blur, which flattens detail and often causes rendering lag on low-end devices. When you place high-contrast SaaS headlines over a simple blur, the text edges soften, reducing readability. True fluted glass creates vertical light streaks and caustics that can visually compete with typography if not managed correctly.</p><p>The core challenge is balancing optical realism with interface clarity. Ray-traced assets contain high-frequency detail that can distract from UI cards. You must isolate the refractive elements from the background noise. By using specific blend modes like Screen or Multiply, you can separate the light leaks from the shadow structures. This allows the glass to sit behind the UI without overwhelming the primary content, ensuring the headline remains the focal point.</p>
+  <div class="grid-2"><figure class="fig"><img src="/assets/img/lab-opt01-dark.webp" alt="Dark mode reeded glass refraction overlay test" loading="lazy" width="1200" height="900"><figcaption>DARK UI · SCREEN / SOFT LIGHT COMPOSITE</figcaption></figure><figure class="fig"><img src="/assets/img/lab-opt01-light.webp" alt="Light mode fluted glass background refraction test" loading="lazy" width="1200" height="900"><figcaption>LIGHT UI · HIGH-CONTRAST HEADLINE SAFE ZONE</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Compositing Raytraced Glass in Design Tools</h2>
+  <ol class="steps"><li><div><strong>Import High-Resolution Assets:</strong> Place the 5K fluted glass background into your Photoshop or Figma canvas. Ensure the resolution matches your target output to avoid pixelation. Position the asset behind your UI layer stack. Do not scale the asset down significantly, as this reduces the clarity of the refraction lines.</div></li><li><div><strong>Isolate Light and Shadow:</strong> Duplicate the glass layer. Set the first duplicate to Multiply blend mode to isolate the window shadows and dark refraction lines. Set the second duplicate to Screen or Linear Dodge (Add) to isolate the bright caustics and prism leaks. This separation allows independent control over contrast.</div></li><li><div><strong>Apply Soft Light for Base:</strong> Keep the original glass layer set to Soft Light or direct backdrop. This maintains the neutral tone of the reeded glass texture. Adjust the opacity to ensure the background color shows through appropriately. This base layer provides the structural feel of the glass without adding excessive brightness.</div></li><li><div><strong>Protect Text Contrast:</strong> Add a subtle dark overlay or gradient behind your headline text. Use a low-opacity black layer with a radial gradient centered on the text. This creates a local contrast boost without hiding the glass effect. Ensure the text remains readable against both the light caustics and dark shadows.</div></li><li><div><strong>Optimize for Web Export:</strong> For CSS implementations, export the glass as a static background image rather than using live filters. This prevents FPS drops on mobile devices. In Figma, flatten the glass layers before exporting to ensure the file size remains manageable. Test the final composition on a dark and light background to verify consistency.</div></li></ol>
+</section>
+<section class="block">
+  <h2>Common Compositing Errors and Fixes</h2>
+  <div class="grid-3"><div class="info-card"><h3>Text appears washed out over bright caustics</h3><p>Reduce the opacity of the Screen blend mode layer. Alternatively, add a subtle dark gradient behind the text to increase local contrast without affecting the overall glass effect.</p></div><div class="info-card"><h3>Glass looks flat or synthetic</h3><p>Ensure you are using physically ray-traced assets rather than CSS blur approximations. Check that the Multiply and Screen layers are properly aligned to restore the depth of the refraction.</p></div><div class="info-card"><h3>Performance drops in web preview</h3><p>Avoid using live backdrop-filter effects. Export the composited glass as a static image. This ensures consistent rendering speed across all devices, including low-end mobile hardware.</p></div></div>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>Can I use these assets in CSS?</summary><p>Yes, the assets are compatible with CSS and HTML. You should export the final composition as a static image rather than using live filters to maintain performance and avoid rendering issues on various devices.</p></details><details class="faq"><summary>What software supports this workflow?</summary><p>The assets work in Photoshop, Figma, After Effects, Premiere Pro, and DaVinci Resolve. The physically ray-traced nature of the files ensures consistency across these platforms without requiring synthetic approximations.</p></details><details class="faq"><summary>Is there a free version available?</summary><p>Yes, the Optical Studio Free Sampler is available. It includes a 26 MB ZIP file with four 5120x2880 JPG images and one 4K 6-second MP4 loop, allowing you to test the quality before purchasing the full set.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Try the Production Files Before You Buy</h3>
+      <p>4× 5120×2880 JPG (Reeded Glass, Obsidian Silk, Water Caustics, Window Shadow) + 1× 4K 6s MP4 Loop. Grab the direct ZIP free, or unlock Reeded Optics — 30× 5K Fluted Glass Backgrounds &amp; 10× 4K Seamless Loops on Gumroad.</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/optical-studio-complete-bundle" target="_blank" rel="noopener">All 3 Packs · $39</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <div class="related-grid"><a class="card" href="/optical/reeded-optics/"><img src="/assets/img/scenes/hub-opt01.webp" alt="OPT-01 · Reeded Optics" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">OPT-01 · Reeded Optics</span><span class="card-desc">30× 5K fluted glass plates and 10× 4K seamless loops.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-make-reeded-glass-effect/"><img src="/assets/img/scenes/tut-reeded-glass.webp" alt="Reeded Glass Effect Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Reeded Glass Effect Guide</span><span class="card-desc">Create or layer fluted glass refraction for 5K hero visuals.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tools/cmf-recipe-finder/"><img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="CMF &amp; Cycles Recipe Finder" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF &amp; Cycles Recipe Finder</span><span class="card-desc">Filter 120 offline lighting, shader, and PSD compositing recipes.</span><span class="card-meta">Open →</span></span></a></div>
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/studio.html">Interactive Lab</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>
