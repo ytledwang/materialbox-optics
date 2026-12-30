@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brown Industrial Metal, Bronze: Cycles Settings for Patinated Hardware | MaterialBox</title>
+<meta name="description" content="Configure Blender 4.2 Cycles for aged bronze architectural hardware. Balance warm key lights against cool rim fill to reveal patina depth and metallic response.">
+<link rel="canonical" href="https://materialboxstudio.com/blender-materials/aged-bronze-industrial-metal-cycles-settings/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Brown Industrial Metal, Bronze: Cycles Settings for Patinated Hardware | MaterialBox">
+<meta property="og:description" content="Configure Blender 4.2 Cycles for aged bronze architectural hardware. Balance warm key lights against cool rim fill to reveal patina depth and metallic response.">
+<meta property="og:url" content="https://materialboxstudio.com/blender-materials/aged-bronze-industrial-metal-cycles-settings/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/img/pseo/hero_04_aged_bronze.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brown Industrial Metal, Bronze: Cycles Settings for Patinated Hardware | MaterialBox">
+<meta name="twitter:description" content="Configure Blender 4.2 Cycles for aged bronze architectural hardware. Balance warm key lights against cool rim fill to reveal patina depth and metallic response.">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/img/pseo/hero_04_aged_bronze.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CMF Materials",
+      "item": "https://materialboxstudio.com/cmf/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Aged Bronze Metal",
+      "item": "https://materialboxstudio.com/blender-materials/aged-bronze-industrial-metal-cycles-settings/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Brown Industrial Metal, Bronze: Cycles Settings for Patinated Hardware",
+  "description": "Configure Blender 4.2 Cycles for aged bronze architectural hardware. Balance warm key lights against cool rim fill to reveal patina depth and metallic response.",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": {
+    "@type": "Organization",
+    "name": "MaterialBox Studio"
+  },
+  "image": [
+    "https://materialboxstudio.com/assets/img/pseo/hero_04_aged_bronze.webp",
+    "https://materialboxstudio.com/assets/img/pseo/macro_02_bronze_chamfer.webp"
+  ],
+  "mainEntityOfPage": "https://materialboxstudio.com/blender-materials/aged-bronze-industrial-metal-cycles-settings/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the Metallic override slider do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is an additive override slider. A value of 0.0 preserves the baked ORM Blue-channel metallic map, ensuring the material renders as a true metal. It does not make the material dielectric."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the correct normal map convention?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The material uses the OpenGL (Y+) normal map convention. Ensure your normal map is set to OpenGL in the Cycles material properties to avoid inverted surface details."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the ORM map packed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The ORM map is packed with R=AO, G=Roughness, and B=Metallic. This standard packing allows Cycles to efficiently read the ambient occlusion, roughness, and metallic data from a single texture."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/" aria-current="page">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/" aria-current="page">CMF Materials</a>
+  <a href="/tutorials/">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/cmf/">CMF Materials</a> <span class="sep">/</span> <span aria-current="page">Aged Bronze Metal</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">BLENDER 4.2+ · CYCLES MATERIAL SPEC</span>
+    <h1>Brown Industrial Metal, Bronze: Cycles Settings for Patinated Hardware</h1>
+    <p class="lead">This material simulates warm, patinated bronze used in industrial architectural hardware and luxury rotary fixtures. It relies on a baked ORM map where the Blue channel preserves true metallic properties, requiring careful lighting to distinguish aged surface variation from base metal.</p>
+    <div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_hero">Free 2-Material Sample (4.5 MB)</a><a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-01-complete-bundle" target="_blank" rel="noopener">All 84 Materials · $12.99</a></div>
+    <p class="micro">Updated December 27, 2026 · Blender 4.2.23 LTS manifest extract</p>
+  </div>
+  <figure class="fig">
+    <img src="/assets/img/pseo/hero_04_aged_bronze.webp" alt="Aged brown industrial bronze CNC dial rendered in Blender Cycles OPTIX" fetchpriority="high" decoding="async" width="1440" height="1080">
+  </figure>
+</section>
+<section class="block">
+  <h2>Verified .blend Shader Parameters</h2>
+  <p>Extracted directly from <code>cmf_series_01_full_84_EN</code>. Note that the exposed <code>Metallic</code> slider is an additive override (default <code>0.0</code> preserves the baked ORM Blue-channel metallic map).</p>
+  <table class="spec-table tnum"><tbody><tr><th>Material ID</th><td><code>mbox_cmf_metal_metal017</code> (Metal017)</td></tr><tr><th>Display Name / Family</th><td>Brown Industrial Metal, Bronze · Hardware &amp; Structural Metal</td></tr><tr><th>Metric Tile Scale</th><td>0.2 m (<code>uv_meters</code>)</td></tr><tr><th>Normal / ORM Packing</th><td>OpenGL (Y+) · R=AO G=Roughness B=Metallic</td></tr><tr><th>View Transform</th><td>Khronos PBR Neutral / AgX compatible</td></tr><tr><th>Override Defaults</th><td>Roughness Mult <code>1.0</code> · Roughness Offset <code>0.0</code> · Normal Strength <code>1.0</code> · Metallic Override <code>0.0</code> (uses baked map)</td></tr><tr><th>Cycles Render Benchmark</th><td>1440×1080 Cycles (160 SPP): 4.2s · Mean Luma 0.2441 · White Clip 0.04%</td></tr></tbody></table>
+  <div class="grid-1"><figure class="fig"><img src="/assets/img/pseo/macro_02_bronze_chamfer.webp" alt="Macro close-up of aged bronze chamfered edge reflection" loading="lazy" width="1200" height="900"><figcaption>95MM MACRO · CHAMFER PATINA ROLL-OFF</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Architectural Hardware and Luxury Fixtures</h2>
+  <p>This texture is ideal for rendering door handles, elevator buttons, and rotary knobs where surface wear tells a story of use. The 0.2-meter tile size ensures that micro-scratches and oxidation patches scale correctly on small, high-detail components. Because the material is strictly metallic, it reflects its environment intensely, making it perfect for close-up product shots where the surrounding set design influences the perceived color of the bronze.</p><p>For luxury fixtures, the material’s warm albedo interacts with ambient light to create a rich, golden-brown tone. Use this for vintage-style light switches or decorative cabinet pulls. The baked roughness map provides natural variation, preventing the metal from looking uniformly polished. When modeling, ensure UVs are mapped in meters to maintain the correct scale of the patina, as the material uses UV meters projection for accurate physical scaling.</p>
+</section>
+<section class="block">
+  <h2>Balancing Warm Key and Cool Rim Light</h2>
+  <ol class="steps"><li><div><strong>Establish Warm Key Temperature:</strong> Set your primary key light to a warm color temperature, around 3200K to 4000K. This mimics indoor tungsten lighting often found in architectural settings. The warm light enhances the bronze’s inherent golden hue, making the patina appear richer and more organic. Avoid pure white keys, which can flatten the warm tones and make the metal look like generic brass.</div></li><li><div><strong>Introduce Cool Rim Fill:</strong> Place a secondary rim light with a cooler temperature, approximately 5500K to 6500K, behind or to the side of the subject. This cool fill creates a subtle color contrast against the warm key, defining the edges of the hardware. The contrast helps separate the bronze from the background and highlights the micro-geometry of the patina, adding depth to the metallic reflections.</div></li><li><div><strong>Control Roughness Variation:</strong> Use the Roughness Mult parameter to adjust the overall surface smoothness. Keep it at 1.0 for the calibrated default, which balances the baked roughness map. If the patina looks too uniform, slightly increase the Roughness Offset to emphasize the worn areas. This ensures the light scatters correctly across the aged surface, revealing the texture details without blowing out the highlights.</div></li><li><div><strong>Verify Metallic Integrity:</strong> Ensure the Metallic override slider remains at 0.0. This setting preserves the baked ORM Blue-channel metallic map, ensuring the material renders as a true conductor. Do not increase this value, as it is an additive override that can distort the physical accuracy of the bronze. The material is inherently metallic, and this setting guarantees that reflections remain sharp and physically plausible.</div></li></ol>
+</section>
+<section class="block">
+  <h2>Common Cycles Rendering Issues</h2>
+  <div class="grid-3"><div class="info-card"><h3>The bronze appears flat or lacks depth in the patina.</h3><p>Check your lighting contrast. Increase the intensity difference between the warm key and cool rim light. Also, verify that the Normal Strength is set to 1.0 to ensure the tangent-space OpenGL normal map is fully active, providing the necessary micro-geometry detail.</p></div><div class="info-card"><h3>The metal looks like plastic or dielectric.</h3><p>Confirm the Metallic override slider is at 0.0. If it has been increased, the additive override may be interfering with the baked metallic map. Reset it to 0.0 to restore the true metallic properties defined in the ORM Blue channel.</p></div><div class="info-card"><h3>The patina scale looks incorrect on the model.</h3><p>Ensure your mesh UVs are mapped in meters. The material uses a 0.2-meter tile size with UV meters projection. If the UVs are not scaled correctly, the patina will appear too large or too small. Adjust the Texture Scale parameter to 1.0 for real metric scaling.</p></div></div>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>What does the Metallic override slider do?</summary><p>It is an additive override slider. A value of 0.0 preserves the baked ORM Blue-channel metallic map, ensuring the material renders as a true metal. It does not make the material dielectric.</p></details><details class="faq"><summary>What is the correct normal map convention?</summary><p>The material uses the OpenGL (Y+) normal map convention. Ensure your normal map is set to OpenGL in the Cycles material properties to avoid inverted surface details.</p></details><details class="faq"><summary>How is the ORM map packed?</summary><p>The ORM map is packed with R=AO, G=Roughness, and B=Metallic. This standard packing allows Cycles to efficiently read the ambient occlusion, roughness, and metallic data from a single texture.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Test Brown Industrial Metal, Bronze Class Shaders in Your Own Scene</h3>
+      <p>Download the zero-signup 4.5 MB Blender 4.2+ sample first, or grab CMF Series C — Industrial &amp; Hardware: 24 Materials (Blender 4.2+) ($5.99) / the Complete 84-Material Bundle ($12.99).</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-c-industrial-hardware" target="_blank" rel="noopener">CMF-C · $5.99</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <div class="related-grid"><a class="card" href="/cmf/series-c-industrial-hardware/"><img src="/assets/img/scenes/cmf-hub-series-c.webp" alt="CMF Series C" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF Series C</span><span class="card-desc">24 brushed metals, anodized finishes, plastics, and grip rubbers for product viz.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-use-pbr-materials-in-blender/"><img src="/assets/img/scenes/tut-blender-pbr.webp" alt="Blender 4.2+ PBR Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Blender 4.2+ PBR Guide</span><span class="card-desc">Add Asset Browser libraries and match truth-sphere previews.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tools/cmf-recipe-finder/"><img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="CMF &amp; Cycles Recipe Finder" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF &amp; Cycles Recipe Finder</span><span class="card-desc">Filter 120 offline lighting, shader, and PSD compositing recipes.</span><span class="card-meta">Open →</span></span></a></div>
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/studio.html">Interactive Lab</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>

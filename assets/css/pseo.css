@@ -33,8 +33,8 @@
   padding: 10px 14px;
   color: var(--ink-dim);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   border-top: 1px solid var(--border);
   background: var(--surface-2);
@@ -96,7 +96,7 @@
 }
 
 .info-card .card-kicker {
-  font-size: 10.5px;
+  font-size: 13px;
   color: var(--accent);
 }
 
@@ -131,8 +131,8 @@
   background: rgba(255, 255, 255, 0.04);
   color: var(--accent);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   font-weight: 500;
 }
@@ -140,8 +140,8 @@
 .spec-table tbody th {
   color: var(--ink-dim);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.07em;
+  font-size: 13px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   font-weight: 400;
   width: 28%;
@@ -155,7 +155,7 @@
 .spec-table code,
 .block p code {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
+  font-size: 13px;
   color: #e6e8f0;
   background: rgba(255, 255, 255, 0.06);
   padding: 2px 6px;
@@ -198,7 +198,7 @@
   border: 1px solid rgba(228, 197, 144, 0.30);
   color: var(--accent);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   margin-top: 2px;
 }
@@ -442,9 +442,9 @@
   border: 1px solid rgba(228, 197, 144, 0.24);
   color: var(--accent);
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -467,11 +467,11 @@
 }
 
 .rf-chip {
-  height: 30px;
-  padding: 0 12px;
+  height: 34px;
+  padding: 0 13px;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   border: 1px solid rgba(255, 255, 255, 0.10);
   background: rgba(255, 255, 255, 0.02);
@@ -494,12 +494,12 @@
 }
 
 .rf-reset {
-  height: 30px;
-  padding: 0 12px;
+  height: 34px;
+  padding: 0 13px;
   border-radius: 999px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
+  font-size: 13px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: transparent;
@@ -576,29 +576,16 @@
   flex: 1;
 }
 
-.rf-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.rf-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
+.rf-eyebrow {
+  font-size: 13px;
+  line-height: 1.4;
   color: var(--ink-muted);
-  border: 1px solid var(--border);
-  white-space: nowrap;
+  margin: 0;
 }
 
-.rf-tag.tone {
+.rf-wf {
   color: var(--accent);
-  border-color: rgba(228, 197, 144, 0.32);
-  background: rgba(228, 197, 144, 0.08);
+  font-weight: 600;
 }
 
 .rf-card h3 {
@@ -611,12 +598,12 @@
 }
 
 .rf-meta {
-  font-size: 12.6px;
+  font-size: 13.5px;
   color: var(--ink-muted);
   line-height: 1.54;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .rf-meta strong {
@@ -635,11 +622,11 @@
 .rf-btn {
   flex: 1 1 auto;
   min-width: 0;
-  height: 34px;
+  height: 36px;
   padding: 0 11px;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 11.8px;
+  font-size: 13px;
   font-weight: 600;
   border: 1px solid var(--border-strong);
   color: var(--ink);
@@ -766,25 +753,42 @@
   }
 
   .spec-table tbody th {
-    width: 34%;
+    width: 38%;
     padding: 10px 8px;
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .spec-table th,
   .spec-table td {
     padding: 10px 8px;
-    font-size: 12.2px;
+    font-size: 13px;
   }
 
   .spec-table code {
-    font-size: 10.5px;
+    font-size: 13px;
     padding: 1px 4px;
   }
 
   .rf-actions .rf-btn {
     flex: 1 1 30%;
     padding: 0 8px;
-    font-size: 11.2px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-card,
+  .rf-search,
+  .rf-clear,
+  .rf-select,
+  .rf-chip,
+  .rf-reset,
+  .rf-card,
+  .rf-btn {
+    transition-duration: 0.01ms !important;
+  }
+
+  .rf-card:hover {
+    transform: none;
   }
 }

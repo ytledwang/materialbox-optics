@@ -17,10 +17,10 @@
   --ink-dark: #181614;
   --ink-dark-muted: #57514B;
 
-  --champagne: #D8BE98;
-  --champagne-hover: #E5CFB0;
-  --sapphire: #243866;
-  --sapphire-hover: #1A2B52;
+  --champagne: #E2C28B;
+  --champagne-hover: #ECCF9D;
+  --sapphire: #7A5820;
+  --sapphire-hover: #5E4317;
 
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -176,7 +176,7 @@ button {
   justify-content: center;
   gap: 8px;
   padding: 13px 28px;
-  border-radius: 4px;
+  border-radius: 8px;
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 600;
@@ -195,12 +195,12 @@ button {
 }
 
 .btn-sapphire {
-  background: var(--sapphire);
-  color: #FAF7F2;
+  background: #101218;
+  color: #F4F2ED;
 }
 
 .btn-sapphire:hover {
-  background: var(--sapphire-hover);
+  background: #242833;
   transform: translateY(-1px);
 }
 

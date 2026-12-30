@@ -2,24 +2,24 @@
 /* Daylight Architectural Glass Pavilion: porcelain limestone canvas + darkroom dispersion lab */
 
 :root {
-  --bg-light: #F5F3EE;
+  --bg-light: #F4F2ED;
   --surface-light: #FFFFFF;
-  --border-light: rgba(17, 21, 27, 0.12);
-  --border-light-strong: rgba(17, 21, 27, 0.24);
-  --ink-dark: #11151B;
-  --ink-dark-muted: #4B5462;
+  --border-light: rgba(17, 18, 22, 0.12);
+  --border-light-strong: rgba(17, 18, 22, 0.24);
+  --ink-dark: #111216;
+  --ink-dark-muted: #4D5059;
 
-  --bg-dark: #090C11;
-  --surface-dark: #111620;
-  --surface-dark-2: #171E2B;
-  --border-dark: rgba(242, 245, 250, 0.12);
-  --border-dark-strong: rgba(242, 245, 250, 0.24);
-  --ink-light: #F2F5FA;
-  --ink-light-muted: #A4B0C2;
+  --bg-dark: #08090C;
+  --surface-dark: #101218;
+  --surface-dark-2: #171A21;
+  --border-dark: rgba(244, 242, 237, 0.12);
+  --border-dark-strong: rgba(244, 242, 237, 0.24);
+  --ink-light: #F4F2ED;
+  --ink-light-muted: #A7AAB4;
 
-  --teal: #0E6F8E;
-  --teal-hover: #0B5A74;
-  --cyan: #4CC9E8;
+  --teal: #7A5820;
+  --teal-hover: #5E4317;
+  --cyan: #E2C28B;
   --orangery: #C97A4A;
 
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -171,7 +171,7 @@ button {
   justify-content: center;
   gap: 8px;
   padding: 13px 24px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 600;
@@ -180,12 +180,12 @@ button {
 }
 
 .btn-primary {
-  background: var(--teal);
-  color: #FFFFFF;
+  background: #101218;
+  color: #F4F2ED;
 }
 
 .btn-primary:hover {
-  background: var(--teal-hover);
+  background: #242833;
   transform: translateY(-1px);
 }
 

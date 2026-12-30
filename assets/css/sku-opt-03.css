@@ -17,10 +17,10 @@
   --ink-dark: #141311;
   --ink-dark-muted: #504B44;
 
-  --amber: #E89B4F;
-  --amber-hover: #F2AC64;
-  --amber-link-light: #8C460B;
-  --cyan: #5AC8E8;
+  --amber: #E2C28B;
+  --amber-hover: #ECCF9D;
+  --amber-link-light: #7A5820;
+  --cyan: #E2C28B;
 
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -177,7 +177,7 @@ button {
   justify-content: center;
   gap: 8px;
   padding: 13px 26px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 600;

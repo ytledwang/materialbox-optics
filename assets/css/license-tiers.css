@@ -1,0 +1,311 @@
+/* MaterialBox Studio — Reusable 3-Column Commercial License Comparison Matrix */
+/* Supports light/mist default and .is-dark obsidian sections. Minimum font size: 13px. */
+
+.license-matrix {
+  --lm-bg: #ffffff;
+  --lm-bg-pro: #101218;
+  --lm-border: rgba(16, 18, 24, 0.14);
+  --lm-border-pro: #c7a364;
+  --lm-ink: #101218;
+  --lm-muted: #4b505c;
+  --lm-ink-pro: #f4f2ed;
+  --lm-muted-pro: #c3c7d1;
+  --lm-gold: #e4c590;
+  --lm-gold-ink: #8a6427;
+  --lm-note-bg: rgba(16, 18, 24, 0.04);
+}
+
+.license-matrix.is-dark {
+  --lm-bg: #0f1117;
+  --lm-bg-pro: #151923;
+  --lm-border: rgba(244, 242, 237, 0.14);
+  --lm-border-pro: #e4c590;
+  --lm-ink: #f4f2ed;
+  --lm-muted: #b0b6c2;
+  --lm-ink-pro: #f4f2ed;
+  --lm-muted-pro: #c9ced8;
+  --lm-gold: #e4c590;
+  --lm-gold-ink: #e4c590;
+  --lm-note-bg: rgba(255, 255, 255, 0.04);
+}
+
+.license-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 28px;
+  margin-bottom: 24px;
+}
+
+.license-header h2 {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
+  color: var(--lm-ink);
+  margin: 0;
+}
+
+.license-header p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--lm-muted);
+  max-width: 56ch;
+  margin: 6px 0 0;
+}
+
+.license-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--lm-border);
+  background: var(--lm-note-bg);
+  gap: 4px;
+}
+
+.license-switch button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--lm-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.license-switch button:hover {
+  color: var(--lm-ink);
+}
+
+.license-switch button[aria-pressed="true"] {
+  background: #101218;
+  color: #f4f2ed;
+}
+
+.license-matrix.is-dark .license-switch button[aria-pressed="true"] {
+  background: #e4c590;
+  color: #090b0f;
+}
+
+.license-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.license-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 24px;
+  border-radius: 14px;
+  background: var(--lm-bg);
+  border: 1px solid var(--lm-border);
+  color: var(--lm-ink);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.license-card.is-pro {
+  background: var(--lm-bg-pro);
+  border: 1.5px solid var(--lm-border-pro);
+  color: var(--lm-ink-pro);
+  box-shadow: 0 18px 44px rgba(10, 12, 18, 0.20);
+}
+
+.license-tier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.license-tier-name {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+.license-badge {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0b0d12;
+  background: var(--lm-gold);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.license-best {
+  font-size: 13.5px;
+  color: var(--lm-muted);
+  margin: 0 0 16px;
+  line-height: 1.45;
+}
+
+.license-card.is-pro .license-best {
+  color: var(--lm-muted-pro);
+}
+
+.license-price-block {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--lm-border);
+}
+
+.license-card.is-pro .license-price-block {
+  border-bottom-color: rgba(244, 242, 237, 0.16);
+}
+
+.license-price {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+
+.license-price-sub {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--lm-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.license-card.is-pro .license-price-sub {
+  color: var(--lm-gold);
+}
+
+.license-features {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--lm-ink);
+  flex: 1;
+}
+
+.license-card.is-pro .license-features {
+  color: rgba(244, 242, 237, 0.92);
+}
+
+.license-features li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.license-features li::before {
+  content: "—";
+  color: var(--lm-gold-ink);
+  font-weight: 700;
+}
+
+.license-card.is-pro .license-features li::before {
+  color: var(--lm-gold);
+}
+
+.license-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--lm-border);
+  color: var(--lm-ink);
+  background: transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.license-cta:hover {
+  border-color: var(--lm-ink);
+  background: var(--lm-note-bg);
+}
+
+.license-card.is-pro .license-cta {
+  background: var(--lm-gold);
+  border-color: var(--lm-gold);
+  color: #0b0d12;
+}
+
+.license-card.is-pro .license-cta:hover {
+  background: #f0d7a9;
+  border-color: #f0d7a9;
+}
+
+.license-foot-bar {
+  margin-top: 18px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--lm-border);
+  background: var(--lm-note-bg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 24px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--lm-muted);
+}
+
+.license-foot-bar strong {
+  color: var(--lm-ink);
+}
+
+.license-foot-bar a {
+  color: var(--lm-gold-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.license-matrix.is-dark .license-foot-bar a {
+  color: var(--lm-gold);
+}
+
+.license-matrix.is-compact {
+  margin: 28px 0 34px;
+}
+
+.license-matrix.is-compact .license-card {
+  padding: 20px 18px;
+}
+
+@media (max-width: 900px) {
+  .license-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .license-switch button,
+  .license-card,
+  .license-cta {
+    transition-duration: 0.01ms !important;
+  }
+}

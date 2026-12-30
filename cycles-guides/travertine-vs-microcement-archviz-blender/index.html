@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tan Travertine vs Grey Microcement: Archviz Material Comparison | MaterialBox</title>
+<meta name="description" content="Compare warm porous travertine bands against seamless cool grey microcement for retail plinths, bathrooms, and gallery backdrops in Blender Cycles.">
+<link rel="canonical" href="https://materialboxstudio.com/cycles-guides/travertine-vs-microcement-archviz-blender/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tan Travertine vs Grey Microcement: Archviz Material Comparison | MaterialBox">
+<meta property="og:description" content="Compare warm porous travertine bands against seamless cool grey microcement for retail plinths, bathrooms, and gallery backdrops in Blender Cycles.">
+<meta property="og:url" content="https://materialboxstudio.com/cycles-guides/travertine-vs-microcement-archviz-blender/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/interactive/cmf/spheres/travertine004.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tan Travertine vs Grey Microcement: Archviz Material Comparison | MaterialBox">
+<meta name="twitter:description" content="Compare warm porous travertine bands against seamless cool grey microcement for retail plinths, bathrooms, and gallery backdrops in Blender Cycles.">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/interactive/cmf/spheres/travertine004.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://materialboxstudio.com/tutorials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Travertine vs Microcement",
+      "item": "https://materialboxstudio.com/cycles-guides/travertine-vs-microcement-archviz-blender/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tan Travertine vs Grey Microcement: Archviz Material Comparison",
+  "description": "Compare warm porous travertine bands against seamless cool grey microcement for retail plinths, bathrooms, and gallery backdrops in Blender Cycles.",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": {
+    "@type": "Organization",
+    "name": "MaterialBox Studio"
+  },
+  "image": [
+    "https://materialboxstudio.com/assets/interactive/cmf/spheres/travertine004.webp",
+    "https://materialboxstudio.com/assets/interactive/cmf/spheres/concrete023.webp",
+    "https://materialboxstudio.com/assets/img/cmf-studio/backdrop-arch-travertine.webp"
+  ],
+  "mainEntityOfPage": "https://materialboxstudio.com/cycles-guides/travertine-vs-microcement-archviz-blender/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the Metallic slider make these materials metallic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Metallic slider is an additive override. At 0.0, it preserves the baked ORM map, keeping both materials physically accurate as dielectrics."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which material is better for small spaces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Grey Microcement is generally preferred for small spaces due to its seamless, cool grey finish that visually expands the area."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the color of Tan Travertine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, use the Tint Mix parameter to blend toward a custom Color tint, though this may alter the natural albedo map’s authenticity."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/" aria-current="page">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/">CMF Materials</a>
+  <a href="/tutorials/" aria-current="page">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/tutorials/">Guides</a> <span class="sep">/</span> <span aria-current="page">Travertine vs Microcement</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">CYCLES COMPARISON · ARCHITECTURE</span>
+    <h1>Tan Travertine vs Grey Microcement: Archviz Material Comparison</h1>
+    <p class="lead">This guide contrasts the tactile, light-absorbing porosity of Tan Travertine with the smooth, reflective continuity of Grey Microcement. It focuses on how these distinct surface behaviors impact visual hierarchy in retail, residential, and exhibition environments.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://materialbox.gumroad.com/l/cmf-series-a-minimal-architecture" target="_blank" rel="noopener">CMF-A · $5.99</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-01-complete-bundle" target="_blank" rel="noopener">All 84 Materials · $12.99</a>
+    </div>
+    <p class="micro">Updated December 27, 2026 · Side-by-side studio benchmark</p>
+  </div>
+  <div class="hero-pair">
+    <figure class="fig is-sphere"><img src="/assets/interactive/cmf/spheres/travertine004.webp" alt="Tan Roman travertine truth sphere" fetchpriority="high" decoding="async"></figure>
+    <figure class="fig is-sphere"><img src="/assets/interactive/cmf/spheres/concrete023.webp" alt="Grey microcement truth sphere" fetchpriority="high" decoding="async"></figure>
+  </div>
+</section>
+<section class="block">
+  <h2>Quick Decision Guide</h2>
+  <div class="grid-2"><div class="info-card"><span class="mono card-kicker">Tan Travertine</span><p>Select for retail plinths and gallery backdrops where warm, organic texture adds depth and breaks up flat surfaces.</p></div><div class="info-card"><span class="mono card-kicker">Grey Microcement</span><p>Select for bathrooms and minimalist interiors where seamless, cool grey surfaces enhance cleanliness and spatial continuity.</p></div></div>
+</section>
+<section class="block">
+  <h2>Side-by-Side Verified Specs</h2>
+  <table class="spec-table tnum"><thead><tr><th>Metric</th><th>Tan Travertine</th><th>Grey Microcement</th></tr></thead><tbody><tr><th>Material ID</th><td><code>mbox_cmf_stone_travertine004</code></td><td><code>mbox_cmf_concrete_concrete023</code></td></tr><tr><th>Tile Scale</th><td>0.8 m</td><td>0.6 m</td></tr><tr><th>Family</th><td>Travertine</td><td>Microcement &amp; Plaster</td></tr></tbody></table>
+</section>
+<section class="block">
+  <h2>Porosity vs. Continuity in Light Interaction</h2>
+  <p>Tan Travertine (mbox_cmf_stone_travertine004) utilizes an 0.8m tile size to create a distinct banded pattern. Its porous nature scatters light, creating a soft, diffuse glow that emphasizes the stone’s natural voids. This material excels in warm lighting scenarios, where the tan albedo absorbs cool tones and reflects warmth, making it ideal for grounding retail displays or adding organic rhythm to gallery walls. The baked ORM map ensures realistic micro-roughness variations without manual adjustment.</p><p>Grey Microcement (mbox_cmf_concrete_concrete023) operates with a 0.6m tile size, offering a seamless, cool grey finish. Unlike the porous stone, microcement presents a uniform surface that reflects light more consistently, enhancing the perception of space and hygiene. It is particularly effective in bathrooms and modern retail environments where visual clutter must be minimized. The material’s smoothness allows for subtle specular highlights that define edges without the distraction of heavy texture, providing a clean, contemporary backdrop that complements both natural and artificial lighting setups.</p>
+</section>
+<section class="block">
+  <h2>Calibrating Roughness for Surface Realism</h2>
+  <div class="grid-2"><div style="min-width:0"><p>Both materials rely on baked ORM maps, meaning the Metallic slider at 0.0 preserves the underlying physical properties rather than forcing a dielectric state. For Tan Travertine, increasing the Roughness Mult slightly can enhance the perception of depth in the pores, while a slight Normal Strength adjustment can exaggerate the banding. For Grey Microcement, keeping Roughness Offset at 0.0 maintains the calibrated smoothness, but a minor Tint Mix adjustment can shift the grey temperature to match specific lighting moods. Always verify Texture Scale against real-world dimensions to ensure the 0.8m and 0.6m tile sizes align with your architectural scale, preventing unrealistic repetition in close-up shots.</p></div><figure class="fig"><img src="/assets/img/cmf-studio/backdrop-arch-travertine.webp" alt="Architectural travertine gallery stage backdrop" loading="lazy"><figcaption>SERIES A · ARCHITECTURAL BACKDROP</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Application Matrix</h2>
+  <table class="spec-table"><thead><tr><th>Use Case</th><th>Winner</th><th>Why</th></tr></thead><tbody><tr><th>Retail Plinths</th><td><strong>Tan Travertine</strong></td><td>Warm texture anchors products and adds visual weight to display stands.</td></tr><tr><th>Bathroom Walls</th><td><strong>Grey Microcement</strong></td><td>Seamless cool grey enhances cleanliness and reflects light evenly.</td></tr><tr><th>Gallery Backdrops</th><td><strong>Tan Travertine</strong></td><td>Organic porosity provides a neutral yet textured background for art.</td></tr><tr><th>Minimalist Kitchens</th><td><strong>Grey Microcement</strong></td><td>Uniform surface supports clean lines and reduces visual noise.</td></tr></tbody></table>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>Does the Metallic slider make these materials metallic?</summary><p>No. The Metallic slider is an additive override. At 0.0, it preserves the baked ORM map, keeping both materials physically accurate as dielectrics.</p></details><details class="faq"><summary>Which material is better for small spaces?</summary><p>Grey Microcement is generally preferred for small spaces due to its seamless, cool grey finish that visually expands the area.</p></details><details class="faq"><summary>Can I change the color of Tan Travertine?</summary><p>Yes, use the Tint Mix parameter to blend toward a custom Color tint, though this may alter the natural albedo map’s authenticity.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Stop Hand-Tweaking Surfaces Per Project</h3>
+      <p>Start with the free direct sample (4.5 MB ZIP) with zero signup, or unlock CMF Series A — Minimal Architecture: 30 Materials (Blender 4.2+) on Gumroad.</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-a-minimal-architecture" target="_blank" rel="noopener">CMF-A · $5.99</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <div class="related-grid"><a class="card" href="/cmf/series-a-minimal-architecture/"><img src="/assets/img/scenes/cmf-hub-series-a.webp" alt="CMF Series A" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF Series A</span><span class="card-desc">30 architectural stone, terrazzo, marble, and concrete materials for Blender 4.2+.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/cmf/free-sample/"><img src="/assets/img/scenes/free-sample-cmf.webp" alt="CMF Free 2-Material Sample" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF Free 2-Material Sample</span><span class="card-desc">Direct 4.5 MB ZIP with Brushed Satin Metal and Roman Travertine.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tools/cmf-recipe-finder/"><img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="CMF &amp; Cycles Recipe Finder" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF &amp; Cycles Recipe Finder</span><span class="card-desc">Filter 120 offline lighting, shader, and PSD compositing recipes.</span><span class="card-meta">Open →</span></span></a></div>
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/studio.html">Interactive Lab</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>

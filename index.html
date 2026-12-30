@@ -90,17 +90,45 @@
   <div class="hero-scrim" aria-hidden="true"></div>
 
   <div class="wrap hero-inner">
-    <h1>Physical light, <em>real surfaces</em>, built in Cycles.</h1>
-    <p class="hero-lead">MaterialBox is an independent 3D asset studio producing 5K optical systems, layered PSD packaging mockups and 84 raytraced Blender CMF materials.</p>
-    <div class="hero-actions">
-      <a class="btn btn-gold" href="#lines">Explore Products</a>
-      <a class="btn btn-outline-dark" href="/free-sample/">Free Sample</a>
+    <div class="hero-copy">
+      <h1>Physical light, real surfaces, built in Cycles.</h1>
+      <p class="hero-lead">MaterialBox is an independent 3D asset studio producing 5K optical systems, layered PSD packaging mockups and 84 raytraced Blender CMF materials.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#lines">Explore Products</a>
+        <a class="btn btn-outline-dark" href="/free-sample/">Free Sample</a>
+      </div>
     </div>
-    <div class="hero-ledger tnum">
-      <div class="ledger-item"><strong>Blender Cycles OptiX</strong><span>Physically raytraced passes</span></div>
-      <div class="ledger-item"><strong>5K Stills &amp; 4K Loops</strong><span>Seamless motion &amp; print masters</span></div>
-      <div class="ledger-item"><strong>10 Production SKUs</strong><span>Three focused product lines</span></div>
-      <div class="ledger-item"><strong>84 PBR Materials</strong><span>Native Blender 4.2+ Asset Browser</span></div>
+
+    <div class="hero-proof-stage" aria-label="Featured finished work showcase">
+      <div class="proof-viewport" id="proofViewport" style="--split: 52%;">
+        <div class="proof-panel is-active" data-proof-panel="cmf">
+          <img src="/assets/img/pseo/before_bad_uv_hdri.webp" alt="Uncalibrated grey HDRI 3D hardware shader baseline" width="1440" height="1080" fetchpriority="high" decoding="async">
+          <div class="proof-after" id="proofAfter">
+            <img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="Calibrated MaterialBox Cycles brushed satin aluminum CNC dial render" width="1440" height="1080" fetchpriority="high" decoding="async">
+          </div>
+          <span class="proof-label is-left">Before<span class="lbl-ext"> · Uncalibrated</span></span>
+          <span class="proof-label is-right">After<span class="lbl-ext"> · Cycles CMF</span></span>
+          <div class="proof-divider" id="proofDivider" aria-hidden="true"><span class="proof-knob">&harr;</span></div>
+          <input type="range" id="proofRange" class="proof-range" min="10" max="90" value="52" aria-label="Compare uncalibrated shader before and MaterialBox Cycles CMF after">
+        </div>
+        <div class="proof-panel" data-proof-panel="vessel">
+          <img src="/assets/img/scenes/home-feat-2a.webp" alt="2A Kinetic 09 dual 330ml sleek beverage cans in stainless caustic water tray" width="1200" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="proof-panel" data-proof-panel="optical">
+          <img src="/assets/img/scenes/home-feat-opt01.webp" alt="OPT-01 Reeded Optics fluted glass dispersion surface rendered in Blender Cycles" width="1200" height="900" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="proof-bar">
+        <div class="proof-tabs" role="group" aria-label="Switch featured studio deliverable">
+          <button type="button" class="proof-tab" data-proof-tab="cmf" aria-pressed="true" data-cap="Drag to compare uncalibrated base material vs. MaterialBox Cycles AgX hardware shader." data-href="/cmf/" data-cta="Explore CMF →">Cycles CMF · Before/After</button>
+          <button type="button" class="proof-tab" data-proof-tab="vessel" aria-pressed="false" data-cap="2A Kinetic 09: 5000px layered PSD cans with real tray caustics &amp; Smart Object labels." data-href="/vessel/kinetic-09/" data-cta="View 2A Kit →">5K Can PSD · 2A</button>
+          <button type="button" class="proof-tab" data-proof-tab="optical" aria-pressed="false" data-cap="OPT-01 Reeded Optics: 30× 5K fluted glass stills + 10× 4K seamless dispersion loops." data-href="/optical/reeded-optics/" data-cta="View OPT-01 →">5K Optics · Reeded</button>
+        </div>
+        <div class="proof-caption-row">
+          <span id="proofCaption">Drag to compare uncalibrated base material vs. MaterialBox Cycles AgX hardware shader.</span>
+          <a id="proofLink" href="/cmf/">Explore CMF →</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -329,6 +357,31 @@
     heroVid.removeAttribute('autoplay');
     heroVid.pause();
   }
+
+  var proofRange = document.getElementById('proofRange');
+  var proofViewport = document.getElementById('proofViewport');
+  if (proofRange && proofViewport) {
+    proofRange.addEventListener('input', function () {
+      proofViewport.style.setProperty('--split', proofRange.value + '%');
+    });
+  }
+
+  var pTabs = Array.prototype.slice.call(document.querySelectorAll('.proof-tab[data-proof-tab]'));
+  var pPanels = Array.prototype.slice.call(document.querySelectorAll('.proof-panel[data-proof-panel]'));
+  var pCap = document.getElementById('proofCaption');
+  var pLink = document.getElementById('proofLink');
+  pTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var id = tab.getAttribute('data-proof-tab');
+      pTabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+      pPanels.forEach(function (p) { p.classList.toggle('is-active', p.getAttribute('data-proof-panel') === id); });
+      if (pCap && tab.getAttribute('data-cap')) pCap.textContent = tab.getAttribute('data-cap');
+      if (pLink && tab.getAttribute('data-href')) {
+        pLink.setAttribute('href', tab.getAttribute('data-href'));
+        pLink.textContent = tab.getAttribute('data-cta') || 'Explore →';
+      }
+    });
+  });
 })();
 </script>
 </body>
