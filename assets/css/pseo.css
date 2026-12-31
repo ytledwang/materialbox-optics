@@ -243,9 +243,206 @@
 
 .related-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin-top: 16px;
+}
+
+.spec-footnote {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink-dim);
+}
+
+.inline-cta-strip {
+  margin: 22px 0;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #12141a;
+  border: 1px solid rgba(226, 194, 139, 0.36);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.inline-cta-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.inline-cta-kicker {
+  display: block;
+  color: #e2c28b;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.inline-cta-strip p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  max-width: 62ch;
+}
+
+.inline-cta-strip .actions {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.live-blend-card {
+  margin: 22px 0 6px;
+  background: #12141a;
+  border: 1px solid rgba(226, 194, 139, 0.3);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.live-blend-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.live-blend-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.live-blend-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: #e2c28b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.live-blend-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 28px;
+}
+
+.live-blend-stage.is-screen {
+  background: radial-gradient(circle at 24% 28%, #1d3a4b 0%, #0d1620 55%, #07090d 100%);
+}
+
+.live-blend-stage.is-multiply {
+  background: linear-gradient(135deg, #f1ece2 0%, #dfd6c7 52%, #cfc3b0 100%);
+  color: #141416;
+}
+
+.live-blend-mock {
+  position: relative;
+  z-index: 1;
+  max-width: 34ch;
+}
+
+.live-blend-mock strong {
+  display: block;
+  font-size: clamp(20px, 2.6vw, 30px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+
+.live-blend-mock span {
+  display: block;
+  font-size: 14px;
+  opacity: 0.82;
+}
+
+.live-blend-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.15s ease;
+}
+
+.live-blend-overlay.mode-screen {
+  mix-blend-mode: screen;
+}
+
+.live-blend-overlay.mode-multiply {
+  mix-blend-mode: multiply;
+}
+
+.live-blend-overlay.is-bypassed {
+  opacity: 0 !important;
+}
+
+.live-blend-controls {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  background: #0d0f14;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.live-blend-slider-wrap {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.blend-opacity-slider {
+  flex: 1;
+  min-width: 120px;
+  accent-color: #e2c28b;
+  cursor: pointer;
+}
+
+.live-blend-val {
+  min-width: 44px;
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: #e2c28b;
+  font-variant-numeric: tabular-nums;
+}
+
+.live-blend-bypass {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.live-blend-bypass:hover,
+.live-blend-bypass[aria-pressed="true"] {
+  border-color: #e2c28b;
+  color: #e2c28b;
+  background: rgba(226, 194, 139, 0.1);
 }
 
 .tut-finder-banner {
@@ -748,8 +945,23 @@
   }
 
   .callout .actions,
-  .tut-finder-banner .actions {
+  .tut-finder-banner .actions,
+  .inline-cta-strip .actions,
+  .inline-cta-strip .btn {
     width: 100%;
+  }
+  .inline-cta-strip {
+    padding: 16px;
+  }
+  .live-blend-stage {
+    padding: 18px;
+  }
+  .live-blend-head,
+  .live-blend-controls {
+    padding: 12px 14px;
+  }
+  .live-blend-badge {
+    word-break: break-word;
   }
 
   .spec-table tbody th {
@@ -784,7 +996,9 @@
   .rf-chip,
   .rf-reset,
   .rf-card,
-  .rf-btn {
+  .rf-btn,
+  .live-blend-overlay,
+  .live-blend-bypass {
     transition-duration: 0.01ms !important;
   }
 

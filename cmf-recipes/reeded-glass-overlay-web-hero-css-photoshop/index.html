@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Layering Raytraced Reeded Glass Behind SaaS UI Without Killing Legibility | MaterialBox</title>
+<title>Reeded Glass Overlay for Photoshop &amp; CSS | MaterialBox</title>
 <meta name="description" content="Use physically ray-traced fluted glass assets in Photoshop, Figma, or CSS to add depth behind SaaS headlines. Maintain text contrast and performance with specif">
 <link rel="canonical" href="https://materialboxstudio.com/cmf-recipes/reeded-glass-overlay-web-hero-css-photoshop/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
 <meta property="og:site_name" content="MaterialBox">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Layering Raytraced Reeded Glass Behind SaaS UI Without Killing Legibility | MaterialBox">
+<meta property="og:title" content="Reeded Glass Overlay for Photoshop &amp; CSS | MaterialBox">
 <meta property="og:description" content="Use physically ray-traced fluted glass assets in Photoshop, Figma, or CSS to add depth behind SaaS headlines. Maintain text contrast and performance with specif">
 <meta property="og:url" content="https://materialboxstudio.com/cmf-recipes/reeded-glass-overlay-web-hero-css-photoshop/">
 <meta property="og:image" content="https://materialboxstudio.com/assets/img/opt01-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Layering Raytraced Reeded Glass Behind SaaS UI Without Killing Legibility | MaterialBox">
+<meta name="twitter:title" content="Reeded Glass Overlay for Photoshop &amp; CSS | MaterialBox">
 <meta name="twitter:description" content="Use physically ray-traced fluted glass assets in Photoshop, Figma, or CSS to add depth behind SaaS headlines. Maintain text contrast and performance with specif">
 <meta name="twitter:image" content="https://materialboxstudio.com/assets/img/opt01-cover.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,8 +41,8 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Guides",
-      "item": "https://materialboxstudio.com/tutorials/"
+      "name": "CMF Recipes",
+      "item": "https://materialboxstudio.com/cmf-recipes/"
     },
     {
       "@type": "ListItem",
@@ -151,7 +151,7 @@
 </nav>
 <main>
 <div class="wrap">
-<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/tutorials/">Guides</a> <span class="sep">/</span> <span aria-current="page">Reeded Glass Web Hero</span></nav>
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/cmf-recipes/">CMF Recipes</a> <span class="sep">/</span> <span aria-current="page">Reeded Glass Web Hero</span></nav>
 <article>
 <section class="hero">
   <div class="hero-copy">
@@ -160,7 +160,7 @@
     <p class="lead">Synthetic CSS blurs often fail to replicate the complex light refraction of physical reeded glass. This workflow uses physically ray-traced Blender Cycles assets to create authentic depth behind SaaS interfaces while preserving strict text legibility standards.</p>
     <div class="actions">
       <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_hero">Free Sample (26 MB)</a>
-      <a class="btn outline" href="https://materialbox.gumroad.com/l/optical-reeded-optics" target="_blank" rel="noopener">OPT-01 · $19</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/optical-reeded-optics" target="_blank" rel="noopener" data-placement="pseo_hero">Get 30× 5K Reeded Glass Pack ($19)</a>
     </div>
     <p class="micro">Updated December 27, 2026 · Zero-signup direct sample ZIP</p>
   </div>
@@ -176,6 +176,7 @@
 <section class="block">
   <h2>Compositing Raytraced Glass in Design Tools</h2>
   <ol class="steps"><li><div><strong>Import High-Resolution Assets:</strong> Place the 5K fluted glass background into your Photoshop or Figma canvas. Ensure the resolution matches your target output to avoid pixelation. Position the asset behind your UI layer stack. Do not scale the asset down significantly, as this reduces the clarity of the refraction lines.</div></li><li><div><strong>Isolate Light and Shadow:</strong> Duplicate the glass layer. Set the first duplicate to Multiply blend mode to isolate the window shadows and dark refraction lines. Set the second duplicate to Screen or Linear Dodge (Add) to isolate the bright caustics and prism leaks. This separation allows independent control over contrast.</div></li><li><div><strong>Apply Soft Light for Base:</strong> Keep the original glass layer set to Soft Light or direct backdrop. This maintains the neutral tone of the reeded glass texture. Adjust the opacity to ensure the background color shows through appropriately. This base layer provides the structural feel of the glass without adding excessive brightness.</div></li><li><div><strong>Protect Text Contrast:</strong> Add a subtle dark overlay or gradient behind your headline text. Use a low-opacity black layer with a radial gradient centered on the text. This creates a local contrast boost without hiding the glass effect. Ensure the text remains readable against both the light caustics and dark shadows.</div></li><li><div><strong>Optimize for Web Export:</strong> For CSS implementations, export the glass as a static background image rather than using live filters. This prevents FPS drops on mobile devices. In Figma, flatten the glass layers before exporting to ensure the file size remains manageable. Test the final composition on a dark and light background to verify consistency.</div></li></ol>
+  <div class="inline-cta-strip" data-placement="pseo_mid_steps"><div class="inline-cta-copy"><span class="mono inline-cta-kicker">FOLLOW ALONG WITH REAL FILES</span><p>Download the zero-signup 26 MB free sample ZIP and test every step above directly in your own timeline or PSD.</p></div><div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_mid_steps">Free Sample (26 MB)</a><a class="btn outline" href="https://materialbox.gumroad.com/l/optical-studio-complete-bundle" target="_blank" rel="noopener" data-placement="pseo_mid_steps">All 3 Optical Packs · 120 Assets ($39)</a></div></div>
 </section>
 <section class="block">
   <h2>Common Compositing Errors and Fixes</h2>
@@ -191,13 +192,15 @@
     </div>
     <div class="actions">
       <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_callout">Download Free Sample</a>
-      <a class="btn outline" href="https://materialbox.gumroad.com/l/optical-studio-complete-bundle" target="_blank" rel="noopener">All 3 Packs · $39</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/optical-studio-complete-bundle" target="_blank" rel="noopener" data-placement="pseo_callout">All 3 Optical Packs · 120 Assets ($39)</a>
     </div>
   </div>
 </section>
 <section class="block">
   <h2>Related Resources</h2>
-  <div class="related-grid"><a class="card" href="/optical/reeded-optics/"><img src="/assets/img/scenes/hub-opt01.webp" alt="OPT-01 · Reeded Optics" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">OPT-01 · Reeded Optics</span><span class="card-desc">30× 5K fluted glass plates and 10× 4K seamless loops.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-make-reeded-glass-effect/"><img src="/assets/img/scenes/tut-reeded-glass.webp" alt="Reeded Glass Effect Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Reeded Glass Effect Guide</span><span class="card-desc">Create or layer fluted glass refraction for 5K hero visuals.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tools/cmf-recipe-finder/"><img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="CMF &amp; Cycles Recipe Finder" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF &amp; Cycles Recipe Finder</span><span class="card-desc">Filter 120 offline lighting, shader, and PSD compositing recipes.</span><span class="card-meta">Open →</span></span></a></div>
+  <!-- RELATED_START -->
+<div class="related-grid"><a class="card" href="/cycles-guides/pebbled-rubber-vs-matte-plastic-blender-cycles/"><img src="/assets/img/pseo/hero_05_pebbled_rubber.webp" alt="Pebbled Rubber vs Matte Plastic" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">COMPARISON</span><span class="card-title">Pebbled Rubber vs Matte Plastic</span><span class="card-desc">Choosing elastomer pebbled grip rubber vs clean injection-molded matte plastic on earbuds, handhelds, and…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/cmf-recipes/dark-label-soda-can-mockup-photoshop-fix/"><img src="/assets/img/vessel/kinetic-09/cw02-obsidian.webp" alt="Dark Label Can Mockup Fix" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">WORKFLOW RECIPE</span><span class="card-title">Dark Label Can Mockup Fix</span><span class="card-desc">Why dark printed soda can labels look muddy or washed out in flat mockups, and how separated droplets/caustics…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/optical/reeded-optics/"><img src="/assets/img/scenes/hub-opt01.webp" alt="Reeded Optics" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Reeded Optics</span><span class="card-desc">30× 5K fluted glass plates and 10× 4K seamless loops.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-make-reeded-glass-effect/"><img src="/assets/img/scenes/tut-reeded-glass.webp" alt="Reeded Glass Effect Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Reeded Glass Effect Guide</span><span class="card-desc">Create or layer fluted glass refraction for 5K hero visuals.</span><span class="card-meta">Open →</span></span></a></div>
+<!-- RELATED_END -->
 </section>
 </article>
 </div>
@@ -226,7 +229,6 @@
     <div class="footcol">
       <span class="mono foothead">Info</span>
       <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
-      <a href="/studio.html">Interactive Lab</a>
       <a href="/about/">About MaterialBox</a>
       <a href="/license/">License &amp; Usage</a>
       <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>

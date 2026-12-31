@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fair-Faced Concrete PBR in Blender Cycles | MaterialBox</title>
+<meta name="description" content="Master Light Grey Fair-Faced Concrete in Blender Cycles. Optimize UV scaling for 3-5m spans, manage ORM maps, and achieve realistic brutalist architectural exte">
+<link rel="canonical" href="https://materialboxstudio.com/blender-materials/fair-faced-concrete-blender-cycles-material/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fair-Faced Concrete PBR in Blender Cycles | MaterialBox">
+<meta property="og:description" content="Master Light Grey Fair-Faced Concrete in Blender Cycles. Optimize UV scaling for 3-5m spans, manage ORM maps, and achieve realistic brutalist architectural exte">
+<meta property="og:url" content="https://materialboxstudio.com/blender-materials/fair-faced-concrete-blender-cycles-material/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/interactive/cmf/spheres/concrete008.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fair-Faced Concrete PBR in Blender Cycles | MaterialBox">
+<meta name="twitter:description" content="Master Light Grey Fair-Faced Concrete in Blender Cycles. Optimize UV scaling for 3-5m spans, manage ORM maps, and achieve realistic brutalist architectural exte">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/interactive/cmf/spheres/concrete008.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blender Materials",
+      "item": "https://materialboxstudio.com/blender-materials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Fair-Faced Concrete",
+      "item": "https://materialboxstudio.com/blender-materials/fair-faced-concrete-blender-cycles-material/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Light Grey Fair-Faced Concrete for Blender Cycles: Architectural Exteriors",
+  "description": "Master Light Grey Fair-Faced Concrete in Blender Cycles. Optimize UV scaling for 3-5m spans, manage ORM maps, and achieve realistic brutalist architectural exteriors.",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": {
+    "@type": "Organization",
+    "name": "MaterialBox Studio"
+  },
+  "image": [
+    "https://materialboxstudio.com/assets/interactive/cmf/spheres/concrete008.webp",
+    "https://materialboxstudio.com/assets/img/scenes/sku-cmf-a-scene.webp",
+    "https://materialboxstudio.com/assets/img/cmf-studio/quickcard-blender42.webp"
+  ],
+  "mainEntityOfPage": "https://materialboxstudio.com/blender-materials/fair-faced-concrete-blender-cycles-material/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the tile size of this material?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tile size is 1.0 meter. The material uses a UV meters projection, meaning the texture repeats every meter in UV space. For large architectural surfaces, you must scale your UVs to match the real-world dimensions of the geometry to avoid visible repetition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the Metallic parameter work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Metallic parameter is an additive override slider. A value of 0.0 means the material preserves the baked ORM Blue-channel metallic map. It does not force the material to be dielectric. For this concrete material, the baked map correctly defines the surface as non-metallic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What normal map convention is used?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The material uses the OpenGL (Y+) normal map convention. This is the standard for Blender and most modern PBR workflows. Ensure your normal map strength is set to 1.0 to maintain the calibrated tangent-space detail without introducing artifacts."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/" aria-current="page">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/" aria-current="page">CMF Materials</a>
+  <a href="/tutorials/">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/blender-materials/">Blender Materials</a> <span class="sep">/</span> <span aria-current="page">Fair-Faced Concrete</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">BLENDER 4.2+ · CYCLES MATERIAL SPEC</span>
+    <h1>Light Grey Fair-Faced Concrete for Blender Cycles: Architectural Exteriors</h1>
+    <p class="lead">This calibrated Blender material (built on CC0-1.0 base maps) replicates the subtle surface variation of fair-faced concrete using a 1.0-meter tile size and OpenGL normal convention. It is engineered for large-scale architectural visualization where seamless repetition over multi-meter spans is critical.</p>
+    <div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_hero">Free 2-Material Sample (4.5 MB)</a><a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-01-complete-bundle" target="_blank" rel="noopener">All 84 Blender Materials ($12.99)</a></div>
+    <p class="micro">Updated December 27, 2026 · Blender 4.2.23 LTS manifest extract</p>
+  </div>
+  <figure class="fig is-sphere">
+    <img src="/assets/interactive/cmf/spheres/concrete008.webp" alt="Light grey fair-faced concrete truth sphere" fetchpriority="high" decoding="async" width="1440" height="1080">
+  </figure>
+</section>
+<section class="block">
+  <h2>Verified .blend Shader Parameters</h2>
+  <p>Extracted directly from <code>cmf_series_01_full_84_EN</code>. Note that the exposed <code>Metallic</code> slider is an additive override (default <code>0.0</code> preserves the baked ORM Blue-channel metallic map).</p>
+  <table class="spec-table tnum"><tbody><tr><th>Material ID</th><td><code>mbox_cmf_concrete_concrete008</code> (Concrete008)</td></tr><tr><th>Display Name / Family</th><td>Light Grey Fair-Faced Concrete · Concrete</td></tr><tr><th>Metric Tile Scale</th><td>1.0 m (<code>uv_meters</code>)</td></tr><tr><th>Normal / ORM Packing</th><td>OpenGL (Y+) · R=AO G=Roughness B=Metallic</td></tr><tr><th>View Transform</th><td>Khronos PBR Neutral / AgX compatible</td></tr><tr><th>Override Defaults</th><td>Roughness Mult <code>1.0</code> · Roughness Offset <code>0.0</code> · Normal Strength <code>1.0</code> · Metallic Override <code>0.0</code> (uses baked map)</td></tr></tbody></table>
+  <p class="spec-footnote">Base-map attribution: Raw underlying PBR textures originate from ambientCG / Poly Haven (<code>CC0-1.0</code> Public Domain). Your paid MaterialBox package delivers metric-scale calibration, AgX / Khronos PBR Neutral verification, unified 8-parameter non-destructive node groups, Blender 4.2+ Asset Browser packaging, and commercial licensing.</p>
+  <div class="inline-cta-strip" data-placement="pseo_mid_spec"><div class="inline-cta-copy"><span class="mono inline-cta-kicker">SKIP MANUAL CALIBRATION</span><p>Skip manual UV &amp; AgX calibration — test the free 4.5 MB Blender 4.2+ sample or load this calibrated shader pack.</p></div><div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_mid_spec">Free 2-Material Sample</a><a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-a-minimal-architecture" target="_blank" rel="noopener" data-placement="pseo_mid_spec">Get 30 Archviz Materials ($5.99)</a></div></div>
+  <div class="grid-2"><figure class="fig"><img src="/assets/img/scenes/sku-cmf-a-scene.webp" alt="Minimalist concrete architectural interior render" loading="lazy" width="1200" height="900"><figcaption>SERIES A · FAIR-FACED CONCRETE &amp; PLASTER</figcaption></figure><figure class="fig"><img src="/assets/img/cmf-studio/quickcard-blender42.webp" alt="Blender 4.2 Asset Browser installation quick card" loading="lazy" width="1200" height="900"><figcaption>BLENDER 4.2+ ASSET BROWSER READY</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Brutalist Stages and Showroom Walls</h2>
+  <p>For architectural exteriors and brutalist product stages, this material excels in environments requiring large, uninterrupted wall surfaces. The light grey albedo provides a neutral backdrop that highlights form without competing with product details. When applied to showroom walls, the baked ambient occlusion in the ORM map grounds objects naturally, preventing the floating look common in synthetic renders. The specific angle of this material is its ability to maintain visual integrity across 3 to 5 meter spans without obvious tiling artifacts.</p><p>To achieve this, you must treat the UV mapping as a physical measurement rather than a decorative pattern. The material uses a UV meters projection, meaning one unit in UV space equals one meter in world space. This metric consistency is essential for architectural accuracy. If you are modeling a 4-meter wall, your UV islands must reflect that physical dimension. This approach ensures that the surface imperfections, such as formwork lines or aggregate distribution, appear at the correct scale relative to human perception and surrounding geometry.</p>
+</section>
+<section class="block">
+  <h2>Cycles Lighting for Concrete Surfaces</h2>
+  <ol class="steps"><li><div><strong>Set View Transform:</strong> Assign Khronos PBR Neutral as the view transform in the Color Management settings. This transform preserves the physical accuracy of the light grey albedo and prevents the washed-out appearance often seen with standard Filmic settings on neutral materials. It ensures that the subtle contrast variations in the concrete remain visible under direct sunlight or studio lighting.</div></li><li><div><strong>Verify UV Scale:</strong> Check your object&#x27;s UV map to ensure it matches the 1.0-meter tile size. If your wall is 5 meters long, the UV island should span 5 units. Use the Texture Scale parameter set to 1.0 to maintain real-world metric scale. Incorrect scaling is the primary cause of visible tiling repetition in large architectural scenes.</div></li><li><div><strong>Adjust Roughness:</strong> Keep the Roughness Mult at 1.0 to preserve the calibrated baked roughness map. If the surface appears too glossy under direct light, increase the Roughness Offset slightly rather than changing the multiplier. This additive shift allows for fine-tuning without distorting the relative roughness variations baked into the G channel of the ORM texture.</div></li><li><div><strong>Normal Strength:</strong> Maintain the Normal Strength at 1.0 for standard OpenGL (Y+) normal maps. If you notice banding or overly sharp highlights on the concrete surface, reduce this value slightly to 0.8. This softens the tangent-space perturbations, creating a more diffuse interaction with light that better mimics the micro-roughness of real concrete.</div></li></ol>
+</section>
+<section class="block">
+  <h2>Fixing Common Cycles Issues</h2>
+  <div class="grid-3"><div class="info-card"><h3>Visible tiling repetition on large walls</h3><p>Ensure your UV map spans the correct physical dimensions. If a 4-meter wall shows a repeating pattern every meter, your UVs are likely compressed. Unwrap the geometry so that 1 UV unit equals 1 meter. Do not use the Texture Scale slider to fix UV errors; correct the UV layout first.</p></div><div class="info-card"><h3>Surface looks too flat or plastic</h3><p>Check the Normal Strength parameter. If it is set to 0.0, the normal map is disabled. Set it to 1.0 to restore the baked surface detail. Also, verify that the ORM texture is correctly assigned to the Roughness and Metallic inputs, as missing data can result in a uniform, flat appearance.</p></div><div class="info-card"><h3>Unwanted metallic sheen</h3><p>Ensure the Metallic parameter is set to 0.0. This value preserves the baked ORM Blue-channel metallic map, which is correctly mapped as non-metallic for concrete. If you see metallic reflections, check if another material override is active or if the ORM texture is corrupted.</p></div></div>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>What is the tile size of this material?</summary><p>The tile size is 1.0 meter. The material uses a UV meters projection, meaning the texture repeats every meter in UV space. For large architectural surfaces, you must scale your UVs to match the real-world dimensions of the geometry to avoid visible repetition.</p></details><details class="faq"><summary>How does the Metallic parameter work?</summary><p>The Metallic parameter is an additive override slider. A value of 0.0 means the material preserves the baked ORM Blue-channel metallic map. It does not force the material to be dielectric. For this concrete material, the baked map correctly defines the surface as non-metallic.</p></details><details class="faq"><summary>What normal map convention is used?</summary><p>The material uses the OpenGL (Y+) normal map convention. This is the standard for Blender and most modern PBR workflows. Ensure your normal map strength is set to 1.0 to maintain the calibrated tangent-space detail without introducing artifacts.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Test Light Grey Fair-Faced Concrete Class Shaders in Your Own Scene</h3>
+      <p>Download the zero-signup 4.5 MB Blender 4.2+ sample first, or grab CMF Series A — Minimal Architecture: 30 Materials (Blender 4.2+) ($5.99) / the Complete 84-Material Bundle ($12.99).</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-a-minimal-architecture" target="_blank" rel="noopener" data-placement="pseo_callout">Get 30 Archviz Materials ($5.99)</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <!-- RELATED_START -->
+<div class="related-grid"><a class="card" href="/cycles-guides/travertine-vs-microcement-archviz-blender/"><img src="/assets/interactive/cmf/spheres/travertine004.webp" alt="Travertine vs Microcement" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">COMPARISON</span><span class="card-title">Travertine vs Microcement</span><span class="card-desc">Warm porous travertine bands vs seamless cool grey microcement across retail plinths, bathrooms, and gallery…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/blender-materials/roman-travertine-stone-blender-cycles-material/"><img src="/assets/interactive/cmf/spheres/travertine004.webp" alt="Roman Travertine" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER SPEC</span><span class="card-title">Roman Travertine</span><span class="card-desc">Minimalist plinths, boutique skincare pedestals, and interior walls; revealing natural travertine pores with…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/cmf/series-a-minimal-architecture/"><img src="/assets/img/scenes/cmf-hub-series-a.webp" alt="CMF Series A" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF Series A</span><span class="card-desc">30 architectural stone, terrazzo, marble, and concrete materials for Blender 4.2+.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-use-pbr-materials-in-blender/"><img src="/assets/img/scenes/tut-blender-pbr.webp" alt="Blender 4.2+ PBR Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Blender 4.2+ PBR Guide</span><span class="card-desc">Add Asset Browser libraries and match truth-sphere previews.</span><span class="card-meta">Open →</span></span></a></div>
+<!-- RELATED_END -->
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>

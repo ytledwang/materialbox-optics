@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blender 4.2+ Cycles Material Settings | MaterialBox</title>
+<meta name="description" content="Metric-scale PBR material specs, AgX calibration notes, and lighting setups extracted from MaterialBox CMF Series 01.">
+<link rel="canonical" href="https://materialboxstudio.com/blender-materials/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Blender 4.2+ Cycles Material Settings | MaterialBox">
+<meta property="og:description" content="Metric-scale PBR material specs, AgX calibration notes, and lighting setups extracted from MaterialBox CMF Series 01.">
+<meta property="og:url" content="https://materialboxstudio.com/blender-materials/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/img/pseo/hero_01_brushed_silver.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blender 4.2+ Cycles Material Settings | MaterialBox">
+<meta name="twitter:description" content="Metric-scale PBR material specs, AgX calibration notes, and lighting setups extracted from MaterialBox CMF Series 01.">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/img/pseo/hero_01_brushed_silver.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blender Materials",
+      "item": "https://materialboxstudio.com/blender-materials/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Blender 4.2+ Cycles Material Settings",
+  "description": "Metric-scale PBR material specs, AgX calibration notes, and lighting setups extracted from MaterialBox CMF Series 01.",
+  "url": "https://materialboxstudio.com/blender-materials/",
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 9,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Brushed Satin Metal",
+        "url": "https://materialboxstudio.com/blender-materials/brushed-satin-metal-cycles-settings/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Black Satin Anodized Metal",
+        "url": "https://materialboxstudio.com/blender-materials/black-satin-anodized-metal-blender-cycles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Roman Travertine",
+        "url": "https://materialboxstudio.com/blender-materials/roman-travertine-stone-blender-cycles-material/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Navy Satin Titanium Metal",
+        "url": "https://materialboxstudio.com/blender-materials/navy-satin-titanium-metal-blender-cycles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Tan Terrazzo",
+        "url": "https://materialboxstudio.com/blender-materials/tan-terrazzo-pbr-material-blender-cycles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Aged Bronze Metal",
+        "url": "https://materialboxstudio.com/blender-materials/aged-bronze-industrial-metal-cycles-settings/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "name": "Dark Grey Marble",
+        "url": "https://materialboxstudio.com/blender-materials/dark-grey-marble-blender-cycles-settings/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "name": "Pebbled Grip Rubber",
+        "url": "https://materialboxstudio.com/blender-materials/pebbled-grip-rubber-blender-cycles-material/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "name": "Fair-Faced Concrete",
+        "url": "https://materialboxstudio.com/blender-materials/fair-faced-concrete-blender-cycles-material/"
+      }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/" aria-current="page">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/" aria-current="page">CMF Materials</a>
+  <a href="/tutorials/">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <span aria-current="page">Blender Materials</span></nav>
+<section class="hero hubhero">
+  <div class="hero-copy">
+    <span class="mono kicker">BLENDER 4.2+ CYCLES · MATERIAL DIRECTORY</span>
+    <h1>Blender 4.2+ Cycles Material Settings</h1>
+    <p class="lead">Metric-scale PBR material specs, AgX calibration notes, and lighting setups extracted from MaterialBox CMF Series 01.</p>
+    <div class="actions"><a class="btn solid" href="/cmf/">CMF Material Library</a><a class="btn outline" href="/cmf/free-sample/">Free 2-Material Sample</a></div>
+    <p class="micro">Updated 2026-12-31 · 9 published technical guides</p>
+  </div>
+</section>
+<section class="block">
+  <h2>Published Guides (9)</h2>
+  <div class="cards"><a class="card" href="/blender-materials/brushed-satin-metal-cycles-settings/"><img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="Light grey brushed satin aluminum CNC audio dial rendered in Blender Cycles OPTIX" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER MATERIALS</span><span class="card-title">Brushed Satin Metal</span><span class="card-desc">CNC aluminum audio dials, directional brushing streaks, grazing strip lights, and metallic ORM override semantics</span><span class="card-meta">Read guide →</span></span></a><a class="card" href="/blender-materials/black-satin-anodized-metal-blender-cycles/"><img src="/assets/img/pseo/hero_02_obsidian_satin.webp" alt="Black satin anodized aluminum CNC audio dial in dark studio lighting" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER MATERIALS</span><span class="card-title">Black Satin Anodized Metal</span><span class="card-desc">Stealth matte-black camera bodies and studio hardware, separating dark bevel edges without lifting shadows into grey mud</span><span class="card-meta">Read guide →</span></span></a><a class="card" href="/blender-materials/roman-travertine-stone-blender-cycles-material/"><img src="/assets/interactive/cmf/spheres/travertine004.webp" alt="Tan Roman travertine stone truth sphere in Blender Cycles" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER MATERIALS</span><span class="card-title">Roman Travertine</span><span class="card-desc">Minimalist plinths, boutique skincare pedestals, and interior walls; revealing natural travertine pores with low-angle…</span><span class="card-meta">Read guide →</span></span></a><a class="card" href="/blender-materials/navy-satin-titanium-metal-blender-cycles/"><img src="/assets/img/pseo/hero_03_titanium_navy.webp" alt="Navy satin titanium anodized CNC hardware knob rendered in Blender Cycles" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER MATERIALS</span><span class="card-title">Navy Satin Titanium Metal</span><span class="card-desc">Cool anodized blue-titanium consumer electronics and wearables; keeping saturation faithful under AgX and Khronos PBR…</span><span class="card-meta">Read guide →</span></span></a><a class="card" href="/blender-materials/tan-terrazzo-pbr-material-blender-cycles/"><img src="/assets/interactive/cmf/spheres/terrazzo006.webp" alt="Tan terrazzo stone calibration truth sphere" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER MATERIALS</span><span class="card-title">Tan Terrazzo</span><span class="card-desc">Hospitality counters, retail display trays, and warm packaging props; maintaining sharp aggregate chips without moire…</span><span class="card-meta">Read guide →</span></span></a><a class="card" href="/blender-materials/aged-bronze-industrial-metal-cycles-settings/"><img src="/assets/img/pseo/hero_04_aged_bronze.webp" alt="Aged brown industrial bronze CNC dial rendered in Blender Cycles OPTIX" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER MATERIALS</span><span class="card-title">Aged Bronze Metal</span><span class="card-desc">Warm patinated bronze architectural hardware, rotary knobs, and luxury fixtures; balancing warm key temperature against…</span><span class="card-meta">Read guide →</span></span></a><a class="card" href="/blender-materials/dark-grey-marble-blender-cycles-settings/"><img src="/assets/interactive/cmf/spheres/marble002.webp" alt="Dark grey marble stone truth sphere in Blender Cycles" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER MATERIALS</span><span class="card-title">Dark Grey Marble</span><span class="card-desc">Moody fragrance slabs, kitchen islands, and dark-luxury hero backdrops; balancing mineral veining against clean…</span><span class="card-meta">Read guide →</span></span></a><a class="card" href="/blender-materials/pebbled-grip-rubber-blender-cycles-material/"><img src="/assets/img/pseo/hero_05_pebbled_rubber.webp" alt="Black pebbled industrial rubber housing rendered in Blender Cycles" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER MATERIALS</span><span class="card-title">Pebbled Grip Rubber</span><span class="card-desc">Elastomer grips, camera rings, and rugged outdoor enclosures; capturing dielectric micro-grain next to machined…</span><span class="card-meta">Read guide →</span></span></a><a class="card" href="/blender-materials/fair-faced-concrete-blender-cycles-material/"><img src="/assets/interactive/cmf/spheres/concrete008.webp" alt="Light grey fair-faced concrete truth sphere" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER MATERIALS</span><span class="card-title">Fair-Faced Concrete</span><span class="card-desc">Architectural exteriors, brutalist product stages, and showroom walls; avoiding visible tiling repetition across 3–5…</span><span class="card-meta">Read guide →</span></span></a></div>
+</section>
+<section class="block">
+  <div class="callout">
+    <div>
+      <h3>Need Instant Copy-Ready Lighting &amp; Shader Setups?</h3>
+      <p>Search all 120 verified Blender 4.2+, 5K PSD, and 4K optical recipes offline with zero signup.</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="/tools/cmf-recipe-finder/">Open Recipe Finder →</a>
+      <a class="btn outline" href="/free-sample/">Free Samples</a>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>

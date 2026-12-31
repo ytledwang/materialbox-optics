@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Mode Silk Hero Backgrounds (No Banding) | MaterialBox</title>
+<meta name="description" content="Stop gradient banding on dark landing pages. Use 5K raytraced satin and velvet plates to create smooth, high-fidelity dark mode backgrounds.">
+<link rel="canonical" href="https://materialboxstudio.com/cmf-recipes/obsidian-silk-dark-mode-hero-background-guide/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dark Mode Silk Hero Backgrounds (No Banding) | MaterialBox">
+<meta property="og:description" content="Stop gradient banding on dark landing pages. Use 5K raytraced satin and velvet plates to create smooth, high-fidelity dark mode backgrounds.">
+<meta property="og:url" content="https://materialboxstudio.com/cmf-recipes/obsidian-silk-dark-mode-hero-background-guide/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/img/opt02-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dark Mode Silk Hero Backgrounds (No Banding) | MaterialBox">
+<meta name="twitter:description" content="Stop gradient banding on dark landing pages. Use 5K raytraced satin and velvet plates to create smooth, high-fidelity dark mode backgrounds.">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/img/opt02-cover.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CMF Recipes",
+      "item": "https://materialboxstudio.com/cmf-recipes/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Obsidian Silk Dark Hero",
+      "item": "https://materialboxstudio.com/cmf-recipes/obsidian-silk-dark-mode-hero-background-guide/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Eliminating 8-bit Banding in Dark SaaS Hero Sections with Raytraced Silk",
+  "description": "Stop gradient banding on dark landing pages. Use 5K raytraced satin and velvet plates to create smooth, high-fidelity dark mode backgrounds.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Select the Base Plate",
+      "text": "Choose a 5K satin or velvet background from the Obsidian Silk set. Ensure the resolution matches your target display to avoid upscaling artifacts. The physical raytracing in Blender Cycles ensures the light falloff is accurate, providing a natural base for dark mode compositions."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Apply Blend Modes",
+      "text": "Use Screen or Linear Dodge (Add) to layer caustics and prism leaks over the dark base. This technique brightens specific areas without washing out the overall darkness. For window shadows or deeper recesses, apply Multiply to enhance contrast while maintaining the smooth gradient flow of the underlying silk texture."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Integrate Glass Elements",
+      "text": "Place reeded glass or direct backdrop elements using Soft Light or normal blending. This preserves the texture detail of the silk beneath while adding a layer of depth. The interaction between the glass refraction and the raytraced silk creates a realistic, multi-dimensional surface that feels tactile and premium."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Optimize for Web Delivery",
+      "text": "Export the final composite as a high-quality JPG or WebP. Since the source plates are 5K, you can downscale to 4K or 1080p without losing the subtle luminance variations that prevent banding. Avoid excessive compression, which can re-introduce banding in the darkest areas of the image."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Test on Multiple Displays",
+      "text": "View the final hero section on both high-end OLED screens and standard LCD monitors. The raytraced texture should remain smooth across all devices. If banding appears on lower-end screens, slightly increase the brightness of the mid-tones in the silk texture to provide more data for the display to process."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why are raytraced plates better than CSS gradients for dark mode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Raytraced plates simulate real light interaction with materials like silk and velvet. This creates natural luminance variations that mask 8-bit banding, whereas CSS gradients often lack the data depth to transition smoothly in dark tones."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which blend modes work best for dark backgrounds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use Screen or Linear Dodge (Add) for caustics and prism leaks to add light. Use Multiply for shadows and Soft Light for glass elements. These modes preserve the depth and texture of the raytraced silk base."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What software is compatible with these assets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The assets work in Photoshop, Figma, After Effects, Premiere Pro, DaVinci Resolve, and directly in CSS/HTML. The high-resolution 5K files ensure quality across all these platforms, from static design to video motion."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/" aria-current="page">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/">CMF Materials</a>
+  <a href="/tutorials/" aria-current="page">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/cmf-recipes/">CMF Recipes</a> <span class="sep">/</span> <span aria-current="page">Obsidian Silk Dark Hero</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">OPTICAL STUDIO · DARK-MODE BACKGROUNDS</span>
+    <h1>Eliminating 8-bit Banding in Dark SaaS Hero Sections with Raytraced Silk</h1>
+    <p class="lead">Standard CSS gradients often fail in dark mode, revealing harsh 8-bit steps that break immersion. Physically ray-traced 5K silk and velvet plates provide the luminance depth required for seamless dark SaaS and luxury interfaces.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_hero">Free Sample (26 MB)</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/optical-obsidian-silk" target="_blank" rel="noopener" data-placement="pseo_hero">Get 32× 5K Obsidian Silk Pack ($19)</a>
+    </div>
+    <p class="micro">Updated December 27, 2026 · Zero-signup direct sample ZIP</p>
+  </div>
+  <figure class="fig">
+    <img src="/assets/img/opt02-cover.webp" alt="Obsidian Silk satin wave dark hero background from OPT-02 pack" fetchpriority="high" decoding="async" width="1200" height="900">
+  </figure>
+</section>
+<section class="block">
+  <h2>The Physics of Dark Mode Gradient Failure</h2>
+  <p>Dark mode interfaces rely on subtle luminance shifts to define depth. When designers use synthetic CSS blurs or low-resolution gradients, the limited color depth of standard 8-bit displays exposes distinct bands. These artifacts are particularly visible in large, empty hero sections where the eye expects smooth transitions between near-black tones. The result is a flat, amateurish appearance that undermines the premium feel of high-end SaaS products.</p><p>Raytraced materials solve this by simulating real-world light interaction. Unlike procedural gradients, physically based rendering captures the micro-variations in satin, velvet, and pearl silk. These textures contain thousands of subtle luminance changes that mask banding naturally. By using high-resolution 5K plates, you ensure that the file retains enough data to survive compression and display scaling without introducing new artifacts. This approach shifts the background from a digital placeholder to a tangible surface.</p>
+  <div class="grid-2"><figure class="fig"><img src="/assets/img/lab-opt02-satin.webp" alt="Liquid satin obsidian wave close-up fold highlight" loading="lazy" width="1200" height="900"><figcaption>SATIN FOLD · ZERO BANDING DARK GRADIENT</figcaption></figure><figure class="fig"><img src="/assets/img/lab-opt02-velvet.webp" alt="Velvet dark optical backdrop texture reference" loading="lazy" width="1200" height="900"><figcaption>VELVET SURFACE · LOW-GLARE UI BACKDROP</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Compositing Raytraced Textures for Dark Interfaces</h2>
+  <ol class="steps"><li><div><strong>Select the Base Plate:</strong> Choose a 5K satin or velvet background from the Obsidian Silk set. Ensure the resolution matches your target display to avoid upscaling artifacts. The physical raytracing in Blender Cycles ensures the light falloff is accurate, providing a natural base for dark mode compositions.</div></li><li><div><strong>Apply Blend Modes:</strong> Use Screen or Linear Dodge (Add) to layer caustics and prism leaks over the dark base. This technique brightens specific areas without washing out the overall darkness. For window shadows or deeper recesses, apply Multiply to enhance contrast while maintaining the smooth gradient flow of the underlying silk texture.</div></li><li><div><strong>Integrate Glass Elements:</strong> Place reeded glass or direct backdrop elements using Soft Light or normal blending. This preserves the texture detail of the silk beneath while adding a layer of depth. The interaction between the glass refraction and the raytraced silk creates a realistic, multi-dimensional surface that feels tactile and premium.</div></li><li><div><strong>Optimize for Web Delivery:</strong> Export the final composite as a high-quality JPG or WebP. Since the source plates are 5K, you can downscale to 4K or 1080p without losing the subtle luminance variations that prevent banding. Avoid excessive compression, which can re-introduce banding in the darkest areas of the image.</div></li><li><div><strong>Test on Multiple Displays:</strong> View the final hero section on both high-end OLED screens and standard LCD monitors. The raytraced texture should remain smooth across all devices. If banding appears on lower-end screens, slightly increase the brightness of the mid-tones in the silk texture to provide more data for the display to process.</div></li></ol>
+  <div class="inline-cta-strip" data-placement="pseo_mid_steps"><div class="inline-cta-copy"><span class="mono inline-cta-kicker">FOLLOW ALONG WITH REAL FILES</span><p>Download the zero-signup 26 MB free sample ZIP and test every step above directly in your own timeline or PSD.</p></div><div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_mid_steps">Free Sample (26 MB)</a><a class="btn outline" href="https://materialbox.gumroad.com/l/optical-studio-complete-bundle" target="_blank" rel="noopener" data-placement="pseo_mid_steps">All 3 Optical Packs · 120 Assets ($39)</a></div></div>
+</section>
+<section class="block">
+  <h2>Troubleshooting Visual Artifacts</h2>
+  <div class="grid-3"><div class="info-card"><h3>Visible horizontal bands in the darkest corners of the hero section.</h3><p>Replace the synthetic CSS gradient with a 5K velvet plate. The physical texture provides the necessary luminance noise to break up the banding pattern naturally.</p></div><div class="info-card"><h3>Harsh, artificial-looking highlights that do not blend with the dark background.</h3><p>Switch from normal blending to Screen or Linear Dodge for light leaks. This allows the raytraced caustics to integrate smoothly with the underlying silk texture, creating a cohesive light source.</p></div><div class="info-card"><h3>Loss of texture detail when scaling the background down for mobile views.</h3><p>Use the 4K loop assets or downscale the 5K stills carefully. Ensure the compression settings preserve the fine details of the satin weave, which are critical for masking banding at smaller resolutions.</p></div></div>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>Why are raytraced plates better than CSS gradients for dark mode?</summary><p>Raytraced plates simulate real light interaction with materials like silk and velvet. This creates natural luminance variations that mask 8-bit banding, whereas CSS gradients often lack the data depth to transition smoothly in dark tones.</p></details><details class="faq"><summary>Which blend modes work best for dark backgrounds?</summary><p>Use Screen or Linear Dodge (Add) for caustics and prism leaks to add light. Use Multiply for shadows and Soft Light for glass elements. These modes preserve the depth and texture of the raytraced silk base.</p></details><details class="faq"><summary>What software is compatible with these assets?</summary><p>The assets work in Photoshop, Figma, After Effects, Premiere Pro, DaVinci Resolve, and directly in CSS/HTML. The high-resolution 5K files ensure quality across all these platforms, from static design to video motion.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Try the Production Files Before You Buy</h3>
+      <p>4× 5120×2880 JPG (Reeded Glass, Obsidian Silk, Water Caustics, Window Shadow) + 1× 4K 6s MP4 Loop. Grab the direct ZIP free, or unlock Obsidian Silk — 32× 5K Satin, Velvet &amp; Pearl Silk Backgrounds + 8× 4K Loops on Gumroad.</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/optical-studio-complete-bundle" target="_blank" rel="noopener" data-placement="pseo_callout">All 3 Optical Packs · 120 Assets ($39)</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <!-- RELATED_START -->
+<div class="related-grid"><a class="card" href="/cmf-recipes/reeded-glass-overlay-web-hero-css-photoshop/"><img src="/assets/img/opt01-cover.webp" alt="Reeded Glass Web Hero" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">WORKFLOW RECIPE</span><span class="card-title">Reeded Glass Web Hero</span><span class="card-desc">Layering true raytraced fluted/reeded glass refraction behind SaaS headlines and UI cards in Photoshop, Figma…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/cmf-recipes/dark-label-soda-can-mockup-photoshop-fix/"><img src="/assets/img/vessel/kinetic-09/cw02-obsidian.webp" alt="Dark Label Can Mockup Fix" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">WORKFLOW RECIPE</span><span class="card-title">Dark Label Can Mockup Fix</span><span class="card-desc">Why dark printed soda can labels look muddy or washed out in flat mockups, and how separated droplets/caustics…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/optical/obsidian-silk/"><img src="/assets/img/scenes/hub-opt02.webp" alt="Obsidian Silk" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Obsidian Silk</span><span class="card-desc">32× 5K liquid satin, velvet, and pearl silk plates plus 8× 4K loops.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-make-a-seamless-4k-loop/"><img src="/assets/img/scenes/tut-seamless-loop.webp" alt="Seamless 4K Loop Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Seamless 4K Loop Guide</span><span class="card-desc">Timing and encoding checks for loopable motion backgrounds.</span><span class="card-meta">Open →</span></span></a></div>
+<!-- RELATED_END -->
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>

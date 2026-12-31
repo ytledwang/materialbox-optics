@@ -1,0 +1,53 @@
+# MaterialBox Studio
+
+> Raytraced 3D optics, 5K layered packaging mockups, and real-scale Blender 4.2+ CMF material libraries built in Blender Cycles. Zero-signup free samples available directly via GitHub Releases; commercial licenses delivered instantly on Gumroad and single 4K motion clips on Pond5.
+
+- Website: https://materialboxstudio.com/
+- Contact: materialbox26@gmail.com
+- Gumroad Store: https://materialbox.gumroad.com
+- Pond5 Portfolio (4K loops): https://www.pond5.com/artist/jz57454
+- YouTube: https://www.youtube.com/@MaterialBoxStudio
+- X / Twitter: https://x.com/materialbox3d
+
+## Product Lines
+
+### 1. Optical Studio — 5K Backgrounds, Overlays & 4K Seamless Loops
+- Hub: https://materialboxstudio.com/optical/
+- OPT-01 Reeded Optics (`$19` Starter / `$39` Pro / `$89` Studio): 30× 5K fluted glass stills + 10× 4K 6s seamless loops — https://materialboxstudio.com/optical/reeded-optics/
+- OPT-02 Obsidian Silk (`$19` Starter / `$39` Pro / `$89` Studio): 32× 5K satin, velvet & pearl silk stills + 8× 4K seamless loops — https://materialboxstudio.com/optical/obsidian-silk/
+- OPT-03 Cinema Optics Overlays (`$19` Starter / `$39` Pro / `$89` Studio): 30× 5K water caustics, window shadows & prism leaks pre-keyed for Screen/Multiply + 10× 4K loops — https://materialboxstudio.com/optical/cinema-optics-overlays/
+- Optical Studio Complete Bundle (`$39` Starter / `$89` Pro / `$189` Studio, save `$18` vs `$57` individually): All 3 packs, 92× 5K stills + 28× 4K loops (123 files) — https://materialbox.gumroad.com/l/optical-studio-complete-bundle
+
+### 2. Vessel Factory — 5K Layered Packaging PSD Mockups
+- Hub: https://materialboxstudio.com/vessel/
+- 2A Kinetic 09 6-Angle Sleek Can PSD Kit (`$19` Early Access · Regular `$49`): 6 angles at 4000×5000px, 4 physical colorways per file, 30 masks, shared label Smart Object, baked condensation & stainless tray caustics — https://materialboxstudio.com/vessel/kinetic-09/
+
+### 3. CMF Material Library — Real-Scale Blender 4.2+ PBR Shaders
+- Hub: https://materialboxstudio.com/cmf/
+- Base-map transparency: Raw underlying PBR maps originate from ambientCG and Poly Haven (`CC0-1.0` Public Domain); MaterialBox provides metric-scale calibration, AgX / Khronos PBR Neutral verification, unified 8-parameter non-destructive node groups, ORM packing, Asset Browser packaging, and QA.
+- Series A Minimal Architecture (30 materials, `$5.99`): https://materialboxstudio.com/cmf/series-a-minimal-architecture/
+- Series B Home & Living (30 materials, `$5.99`): https://materialboxstudio.com/cmf/series-b-home-living/
+- Series C Industrial & Hardware (24 materials, `$5.99`): https://materialboxstudio.com/cmf/series-c-industrial-hardware/
+- Complete 84-Material Bundle (`$12.99`): https://materialboxstudio.com/cmf/complete-bundle/
+
+## Zero-Signup Free Samples (Direct ZIP Downloads)
+- Free Samples Hub: https://materialboxstudio.com/free-sample/
+- 2A Kinetic 09 Hero 4:5 PSD (149 MB ZIP): https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MB_VF_2A_KINETIC09_FreeSample_Hero4x5_v1.zip
+- CMF Free 2-Material Blender 4.2+ Sample (4.5 MB ZIP): https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip
+- Optical Studio Free Sampler (4× 5K JPG + 1× 4K 6s MP4, 26 MB ZIP): https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip
+
+## Commercial Licensing (v1.0)
+- License Overview: https://materialboxstudio.com/license/
+- Starter License PDF (1 seat): https://materialboxstudio.com/assets/docs/LICENSE-Starter.pdf
+- Pro License PDF (up to 2 seats, recommended): https://materialboxstudio.com/assets/docs/LICENSE-Pro.pdf
+- Studio License PDF (up to 10 seats in one legal entity): https://materialboxstudio.com/assets/docs/LICENSE-Studio.pdf
+- Terms summary: Flattened end-client deliverables allowed across paid tiers; raw file resale/redistribution and AI/ML model training or TDM scraping prohibited; 60-day upgrade credit available via receipt reply.
+
+## Technical Directories & Free Tools
+- Blender 4.2+ Material Specs: https://materialboxstudio.com/blender-materials/
+- Photoshop Mockup & Optical Recipes: https://materialboxstudio.com/cmf-recipes/
+- Blender Cycles Comparisons: https://materialboxstudio.com/cycles-guides/
+- Tutorials Hub: https://materialboxstudio.com/tutorials/
+- Free Design Tools Hub: https://materialboxstudio.com/tools/
+- CMF & Cycles Recipe Finder (120 offline recipes): https://materialboxstudio.com/tools/cmf-recipe-finder/
+- Sitemap: https://materialboxstudio.com/sitemap.xml
