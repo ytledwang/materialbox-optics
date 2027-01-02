@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walnut Wood PBR Shader in Blender Cycles | MaterialBox</title>
+<meta name="description" content="Configure the Walnut Wood PBR shader in Blender Cycles for furniture cabinetry, Hi-Fi speakers, and tabletop photography. Master grain orientation and bevel ali">
+<link rel="canonical" href="https://materialboxstudio.com/blender-materials/walnut-wood-pbr-shader-blender-cycles/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Walnut Wood PBR Shader in Blender Cycles | MaterialBox">
+<meta property="og:description" content="Configure the Walnut Wood PBR shader in Blender Cycles for furniture cabinetry, Hi-Fi speakers, and tabletop photography. Master grain orientation and bevel ali">
+<meta property="og:url" content="https://materialboxstudio.com/blender-materials/walnut-wood-pbr-shader-blender-cycles/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/interactive/cmf/spheres/wood013.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Walnut Wood PBR Shader in Blender Cycles | MaterialBox">
+<meta name="twitter:description" content="Configure the Walnut Wood PBR shader in Blender Cycles for furniture cabinetry, Hi-Fi speakers, and tabletop photography. Master grain orientation and bevel ali">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/interactive/cmf/spheres/wood013.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blender Materials",
+      "item": "https://materialboxstudio.com/blender-materials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Walnut Wood",
+      "item": "https://materialboxstudio.com/blender-materials/walnut-wood-pbr-shader-blender-cycles/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Walnut Wood PBR Shader for Blender Cycles: Cabinetry & Speaker Enclosures",
+  "description": "Configure the Walnut Wood PBR shader in Blender Cycles for furniture cabinetry, Hi-Fi speakers, and tabletop photography. Master grain orientation and bevel alignment.",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": {
+    "@type": "Organization",
+    "name": "MaterialBox Studio"
+  },
+  "image": [
+    "https://materialboxstudio.com/assets/interactive/cmf/spheres/wood013.webp",
+    "https://materialboxstudio.com/assets/img/scenes/sku-cmf-b-scene.webp",
+    "https://materialboxstudio.com/assets/img/cmf-studio/board-series-b-30.webp"
+  ],
+  "mainEntityOfPage": "https://materialboxstudio.com/blender-materials/walnut-wood-pbr-shader-blender-cycles/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the default tile size for this material?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The default tile size is 1.0 meter. This ensures that the texture scale matches real-world dimensions when using the default Texture Scale value of 1.0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the Metallic parameter work in this shader?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Metallic parameter is an additive override slider. A value of 0.0 preserves the baked ORM Blue-channel metallic map. It does not force the material to be non-metallic; it simply allows the underlying map to function as intended."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which normal map convention does this material use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This material uses the OpenGL (Y+) normal map convention. Ensure that your Blender settings are configured to interpret normal maps according to this standard to avoid inverted lighting artifacts."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/" aria-current="page">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/" aria-current="page">CMF Materials</a>
+  <a href="/tutorials/">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/blender-materials/">Blender Materials</a> <span class="sep">/</span> <span aria-current="page">Walnut Wood</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">BLENDER 4.2+ · CYCLES MATERIAL SPEC</span>
+    <h1>Walnut Wood PBR Shader for Blender Cycles: Cabinetry &amp; Speaker Enclosures</h1>
+    <p class="lead">This material provides a physically accurate walnut wood surface calibrated for real-world metric scaling. It is optimized for rendering fine furniture, audio equipment, and warm interior scenes in Blender Cycles.</p>
+    <div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_hero">Free 2-Material Sample (4.5 MB)</a><a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-01-complete-bundle" target="_blank" rel="noopener">All 84 Blender Materials ($12.99)</a></div>
+    <p class="micro">Updated December 27, 2026 · Blender 4.2.23 LTS manifest extract</p>
+  </div>
+  <figure class="fig is-sphere">
+    <img src="/assets/interactive/cmf/spheres/wood013.webp" alt="Walnut wood grain calibration truth sphere" fetchpriority="high" decoding="async" width="1440" height="1080">
+  </figure>
+</section>
+<section class="block">
+  <h2>Verified .blend Shader Parameters</h2>
+  <p>Extracted directly from <code>cmf_series_01_full_84_EN</code>. Note that the exposed <code>Metallic</code> slider is an additive override (default <code>0.0</code> preserves the baked ORM Blue-channel metallic map).</p>
+  <table class="spec-table tnum"><tbody><tr><th>Material ID</th><td><code>mbox_cmf_wood_wood013</code> (Wood013)</td></tr><tr><th>Display Name / Family</th><td>Walnut · Walnut Wood</td></tr><tr><th>Metric Tile Scale</th><td>1.0 m (<code>uv_meters</code>)</td></tr><tr><th>Normal / ORM Packing</th><td>OpenGL (Y+) · R=AO G=Roughness B=Metallic</td></tr><tr><th>View Transform</th><td>Khronos PBR Neutral / AgX compatible</td></tr><tr><th>Override Defaults</th><td>Roughness Mult <code>1.0</code> · Roughness Offset <code>0.0</code> · Normal Strength <code>1.0</code> · Metallic Override <code>0.0</code> (uses baked map)</td></tr></tbody></table>
+  <p class="spec-footnote">Base-map attribution: Raw underlying PBR textures originate from ambientCG / Poly Haven (<code>CC0-1.0</code> Public Domain). Your paid MaterialBox package delivers metric-scale calibration, AgX / Khronos PBR Neutral verification, unified 8-parameter non-destructive node groups, Blender 4.2+ Asset Browser packaging, and commercial licensing.</p>
+  <div class="inline-cta-strip" data-placement="pseo_mid_spec"><div class="inline-cta-copy"><span class="mono inline-cta-kicker">SKIP MANUAL CALIBRATION</span><p>Skip manual UV &amp; AgX calibration — test the free 4.5 MB Blender 4.2+ sample or load this calibrated shader pack.</p></div><div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_mid_spec">Free 2-Material Sample</a><a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-b-home-living" target="_blank" rel="noopener" data-placement="pseo_mid_spec">Get 30 Wood &amp; Fabric Shaders ($5.99)</a></div></div>
+  <div class="grid-2"><figure class="fig"><img src="/assets/img/scenes/sku-cmf-b-scene.webp" alt="Warm home and living interior scene using Series B materials" loading="lazy" width="1200" height="900"><figcaption>SERIES B · 30 HOME &amp; LIVING MATERIALS</figcaption></figure><figure class="fig"><img src="/assets/img/cmf-studio/board-series-b-30.webp" alt="Series B wood, fabric and leather overview board" loading="lazy" width="1200" height="900"><figcaption>WOOD, WOVEN FABRIC, VELVET &amp; LEATHER</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Cabinetry, Speakers, and Tabletop Scenarios</h2>
+  <p>In furniture cabinetry, the grain direction must align with the length of the boards to maintain structural realism. When modeling drawer fronts or cabinet doors, ensure the UV unwrap stretches the texture along the primary axis of the wood. This prevents the characteristic walnut grain from appearing compressed or rotated incorrectly on vertical faces. For Hi-Fi speaker enclosures, the material’s natural contrast highlights the precision of mitered corners. The subtle roughness variations in the baked map catch light differently on angled surfaces, emphasizing the craftsmanship of the joinery without requiring additional procedural noise.</p><p>For warm tabletop photography, this shader excels at capturing the interplay between diffuse wood tones and specular highlights. The calibrated roughness values ensure that light sources create soft, elongated reflections that follow the grain lines. This is critical for product shots where the wood serves as a background or base. By keeping the texture scale at its default metric value, you ensure that the grain density matches real-world walnut planks. This consistency allows for seamless integration with other PBR assets in the scene, maintaining a cohesive visual language across different material types.</p>
+</section>
+<section class="block">
+  <h2>Lighting Strategies for Grain Visibility</h2>
+  <ol class="steps"><li><div><strong>Raking Light for Grain Depth:</strong> Position a large area light at a low angle relative to the surface plane. This raking light emphasizes the normal map details, making the walnut grain appear more pronounced. Adjust the light size to control the softness of the shadows cast by the wood’s micro-geometry. A larger light source produces softer transitions, while a smaller one creates sharper, more dramatic highlights along the grain lines.</div></li><li><div><strong>Bevel Alignment Check:</strong> Enable bevels on your geometry to simulate the rounded edges of real wood boards. Verify that the grain direction runs parallel to these bevels. If the grain appears perpendicular to the edge, rotate the UV map or adjust the texture scale. Proper alignment ensures that the specular highlights flow naturally along the length of the board, enhancing the perception of material continuity.</div></li><li><div><strong>Warm Color Temperature:</strong> Set your key light to a warm color temperature to complement the natural brown tones of the walnut. This enhances the cozy, organic feel of the material. Avoid overly cool lights, which can make the wood appear gray or washed out. The Khronos PBR Neutral view transform helps maintain accurate color representation, allowing the warm light to interact realistically with the albedo map.</div></li><li><div><strong>Specular Control:</strong> Use the Roughness Mult parameter to fine-tune the sharpness of reflections. For a satin finish common in high-end cabinetry, keep the multiplier near 1.0. For a glossier finish, reduce the multiplier slightly to lower the roughness. This adjustment helps control how much of the environment is reflected in the wood, ensuring that the grain remains visible even under strong lighting conditions.</div></li></ol>
+</section>
+<section class="block">
+  <h2>Common Cycles Rendering Issues</h2>
+  <div class="grid-3"><div class="info-card"><h3>Grain appears stretched or compressed on curved surfaces.</h3><p>Check your UV unwrap for distortion. Ensure that the UV islands are not overly stretched. Adjust the Texture Scale parameter to match the real-world dimensions of your object. If the issue persists, consider re-UV unwrapping the geometry to maintain uniform texture density.</p></div><div class="info-card"><h3>Wood looks flat or lacks depth in normal details.</h3><p>Increase the Normal Strength parameter slightly to enhance the visibility of the grain. Ensure that the normal map is correctly assigned and that the OpenGL (Y+) convention is respected. If the surface still appears flat, verify that your lighting setup includes sufficient directional light to highlight the surface normals.</p></div><div class="info-card"><h3>Colors appear too dark or washed out.</h3><p>Adjust the Brightness and Contrast parameters to fine-tune the albedo map. Ensure that your view transform is set to Khronos PBR Neutral for accurate color representation. If the scene is under-lit, increase the intensity of your key light rather than altering the material properties excessively.</p></div></div>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>What is the default tile size for this material?</summary><p>The default tile size is 1.0 meter. This ensures that the texture scale matches real-world dimensions when using the default Texture Scale value of 1.0.</p></details><details class="faq"><summary>How does the Metallic parameter work in this shader?</summary><p>The Metallic parameter is an additive override slider. A value of 0.0 preserves the baked ORM Blue-channel metallic map. It does not force the material to be non-metallic; it simply allows the underlying map to function as intended.</p></details><details class="faq"><summary>Which normal map convention does this material use?</summary><p>This material uses the OpenGL (Y+) normal map convention. Ensure that your Blender settings are configured to interpret normal maps according to this standard to avoid inverted lighting artifacts.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Test Walnut Class Shaders in Your Own Scene</h3>
+      <p>Download the zero-signup 4.5 MB Blender 4.2+ sample first, or grab CMF Series B — Home &amp; Living: 30 Materials (Blender 4.2+) ($5.99) / the Complete 84-Material Bundle ($12.99).</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-b-home-living" target="_blank" rel="noopener" data-placement="pseo_callout">Get 30 Wood &amp; Fabric Shaders ($5.99)</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <!-- RELATED_START -->
+<div class="related-grid"><a class="card" href="/blender-materials/roman-travertine-stone-blender-cycles-material/"><img src="/assets/interactive/cmf/spheres/travertine004.webp" alt="Roman Travertine" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER SPEC</span><span class="card-title">Roman Travertine</span><span class="card-desc">Minimalist plinths, boutique skincare pedestals, and interior walls; revealing natural travertine pores with…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/blender-materials/tan-terrazzo-pbr-material-blender-cycles/"><img src="/assets/interactive/cmf/spheres/terrazzo006.webp" alt="Tan Terrazzo" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER SPEC</span><span class="card-title">Tan Terrazzo</span><span class="card-desc">Hospitality counters, retail display trays, and warm packaging props; maintaining sharp aggregate chips without…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/cmf/series-b-home-living/"><img src="/assets/img/scenes/cmf-hub-series-b.webp" alt="CMF Series B" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF Series B</span><span class="card-desc">30 wood, woven fabric, velvet, and leather materials calibrated for interiors.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-use-pbr-materials-in-blender/"><img src="/assets/img/scenes/tut-blender-pbr.webp" alt="Blender 4.2+ PBR Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Blender 4.2+ PBR Guide</span><span class="card-desc">Add Asset Browser libraries and match truth-sphere previews.</span><span class="card-meta">Open →</span></span></a></div>
+<!-- RELATED_END -->
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polished Aluminum Shader in Blender Cycles | MaterialBox</title>
+<meta name="description" content="Master polished aluminum in Blender Cycles. Shape studio softboxes to prevent blowout on machined bezels and cosmetic caps using PBR Neutral.">
+<link rel="canonical" href="https://materialboxstudio.com/blender-materials/polished-aluminum-shader-blender-cycles/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Polished Aluminum Shader in Blender Cycles | MaterialBox">
+<meta property="og:description" content="Master polished aluminum in Blender Cycles. Shape studio softboxes to prevent blowout on machined bezels and cosmetic caps using PBR Neutral.">
+<meta property="og:url" content="https://materialboxstudio.com/blender-materials/polished-aluminum-shader-blender-cycles/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/interactive/cmf/spheres/metal050c.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Polished Aluminum Shader in Blender Cycles | MaterialBox">
+<meta name="twitter:description" content="Master polished aluminum in Blender Cycles. Shape studio softboxes to prevent blowout on machined bezels and cosmetic caps using PBR Neutral.">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/interactive/cmf/spheres/metal050c.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blender Materials",
+      "item": "https://materialboxstudio.com/blender-materials/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Polished Aluminum",
+      "item": "https://materialboxstudio.com/blender-materials/polished-aluminum-shader-blender-cycles/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Polished Aluminum Shader for Blender Cycles: Mirror-Grade Bezel Lighting",
+  "description": "Master polished aluminum in Blender Cycles. Shape studio softboxes to prevent blowout on machined bezels and cosmetic caps using PBR Neutral.",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "author": {
+    "@type": "Organization",
+    "name": "MaterialBox Studio"
+  },
+  "image": [
+    "https://materialboxstudio.com/assets/interactive/cmf/spheres/metal050c.webp",
+    "https://materialboxstudio.com/assets/img/scenes/sku-cmf-c-scene.webp",
+    "https://materialboxstudio.com/assets/img/cmf-studio/board-series-c-24.webp"
+  ],
+  "mainEntityOfPage": "https://materialboxstudio.com/blender-materials/polished-aluminum-shader-blender-cycles/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the Metallic slider do in this shader?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is an additive override slider. A value of 0.0 preserves the baked ORM Blue-channel metallic map, ensuring the material renders as a true metal. It does not make the material dielectric."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the tile size of this material?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The material uses a 0.12 m tile size. This metric scale is designed for realistic representation of machined metal surfaces in standard product visualization scenes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which view transform is recommended for this material?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use Khronos PBR Neutral. This view transform is optimized for physically based rendering and helps prevent highlight clipping on highly reflective surfaces like polished aluminum."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/" aria-current="page">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/" aria-current="page">CMF Materials</a>
+  <a href="/tutorials/">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/blender-materials/">Blender Materials</a> <span class="sep">/</span> <span aria-current="page">Polished Aluminum</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">BLENDER 4.2+ · CYCLES MATERIAL SPEC</span>
+    <h1>Polished Aluminum Shader for Blender Cycles: Mirror-Grade Bezel Lighting</h1>
+    <p class="lead">This calibrated Blender material (built on CC0-1.0 base maps) replicates the high-reflectivity of machined aluminum bezels and cosmetic caps. It utilizes a 0.12 m tile scale with OpenGL normal conventions for precise surface detail.</p>
+    <div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_hero">Free 2-Material Sample (4.5 MB)</a><a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-01-complete-bundle" target="_blank" rel="noopener">All 84 Blender Materials ($12.99)</a></div>
+    <p class="micro">Updated December 27, 2026 · Blender 4.2.23 LTS manifest extract</p>
+  </div>
+  <figure class="fig is-sphere">
+    <img src="/assets/interactive/cmf/spheres/metal050c.webp" alt="Polished aluminum reference truth sphere in Blender Cycles" fetchpriority="high" decoding="async" width="1440" height="1080">
+  </figure>
+</section>
+<section class="block">
+  <h2>Verified .blend Shader Parameters</h2>
+  <p>Extracted directly from <code>cmf_series_01_full_84_EN</code>. Note that the exposed <code>Metallic</code> slider is an additive override (default <code>0.0</code> preserves the baked ORM Blue-channel metallic map).</p>
+  <table class="spec-table tnum"><tbody><tr><th>Material ID</th><td><code>mbox_cmf_metal_metal050c</code> (Metal050C)</td></tr><tr><th>Display Name / Family</th><td>Polished Aluminum · Polished Aluminum</td></tr><tr><th>Metric Tile Scale</th><td>0.12 m (<code>uv_meters</code>)</td></tr><tr><th>Normal / ORM Packing</th><td>OpenGL (Y+) · R=AO G=Roughness B=Metallic</td></tr><tr><th>View Transform</th><td>Khronos PBR Neutral / AgX compatible</td></tr><tr><th>Override Defaults</th><td>Roughness Mult <code>1.0</code> · Roughness Offset <code>0.0</code> · Normal Strength <code>1.0</code> · Metallic Override <code>0.0</code> (uses baked map)</td></tr></tbody></table>
+  <p class="spec-footnote">Base-map attribution: Raw underlying PBR textures originate from ambientCG / Poly Haven (<code>CC0-1.0</code> Public Domain). Your paid MaterialBox package delivers metric-scale calibration, AgX / Khronos PBR Neutral verification, unified 8-parameter non-destructive node groups, Blender 4.2+ Asset Browser packaging, and commercial licensing.</p>
+  <div class="inline-cta-strip" data-placement="pseo_mid_spec"><div class="inline-cta-copy"><span class="mono inline-cta-kicker">SKIP MANUAL CALIBRATION</span><p>Skip manual UV &amp; AgX calibration — test the free 4.5 MB Blender 4.2+ sample or load this calibrated shader pack.</p></div><div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_mid_spec">Free 2-Material Sample</a><a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-c-industrial-hardware" target="_blank" rel="noopener" data-placement="pseo_mid_spec">Get 24 Industrial Metal Shaders ($5.99)</a></div></div>
+  <div class="grid-2"><figure class="fig"><img src="/assets/img/scenes/sku-cmf-c-scene.webp" alt="Industrial hardware product visualization using CMF Series C shaders" loading="lazy" width="1200" height="900"><figcaption>SERIES C · HARDWARE LOOK-DEV SCENE</figcaption></figure><figure class="fig"><img src="/assets/img/cmf-studio/board-series-c-24.webp" alt="Full 24-material Series C hardware reference board" loading="lazy" width="1200" height="900"><figcaption>24 CALIBRATED INDUSTRIAL FINISHES</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Machined Bezels and Cosmetic Trim</h2>
+  <p>Polished aluminum is the standard for high-end device bezels, watch cases, and speaker grilles. The material’s baked ORM map preserves the metallic channel, ensuring the surface reflects light with the sharp, mirror-like clarity expected of CNC-machined parts. When modeling thin trims or curved caps, the 0.12 m tile size provides realistic micro-surface variation without excessive tiling artifacts. This makes it ideal for hero shots where the geometry’s curvature interacts with the environment.</p><p>For cosmetic applications, the material excels at showing off the precision of the underlying geometry. Because the metallic value is baked into the Blue channel of the ORM texture, the shader maintains physical accuracy even when the Metallic override slider is set to zero. This allows artists to focus on geometry normals and lighting setup rather than tweaking base PBR values. The result is a surface that reads as solid, cold metal, distinct from the softer, more diffuse appearance of brushed or anodized finishes.</p>
+</section>
+<section class="block">
+  <h2>Shaping Softbox Cards for Crisp Reflections</h2>
+  <ol class="steps"><li><div><strong>Position Large Area Lights:</strong> Place large, rectangular area lights to simulate studio softboxes. Keep them at a distance to create broad, smooth gradients on the curved bezel. Avoid small point lights, which create harsh, distracting hotspots that obscure the material’s true character.</div></li><li><div><strong>Control Light Angle:</strong> Rotate the softbox cards to align their long edges with the primary viewing angle. This creates elongated, clean reflections that emphasize the machined precision of the trim. Tilt the lights slightly to avoid direct, head-on reflections that cause dead-white blowout.</div></li><li><div><strong>Use Negative Lights:</strong> Introduce dim, dark area lights or black planes to create contrast in the reflections. This defines the edges of the bezel and separates the metal from the background. Without these dark areas, the polished surface can appear flat and washed out.</div></li><li><div><strong>Verify View Transform:</strong> Ensure the View Transform is set to Khronos PBR Neutral. This setting preserves the high dynamic range of the metallic reflections, preventing the bright highlights from clipping to pure white. It ensures the transition from shadow to highlight remains smooth and realistic.</div></li></ol>
+</section>
+<section class="block">
+  <h2>Fixing Common Cycles Rendering Issues</h2>
+  <div class="grid-3"><div class="info-card"><h3>Reflections appear too soft or blurry.</h3><p>Check the Roughness Mult and Offset sliders. Ensure they are at 1.0 and 0.0 respectively to preserve the calibrated baked roughness map. If the surface still looks dull, verify that the Normal Strength is set to 1.0 to maintain the intended micro-surface detail.</p></div><div class="info-card"><h3>Material looks like plastic or dielectric.</h3><p>Confirm the Metallic override slider is at 0.0. This value preserves the baked Blue-channel metallic map. Do not increase this slider, as it acts as an additive override and can distort the physically accurate metallic response of the shader.</p></div><div class="info-card"><h3>Texture tiling is visible on large surfaces.</h3><p>Adjust the Texture Scale parameter. Since the base tile size is 0.12 m, increasing this value will enlarge the pattern. For large bezels, a scale of 1.0 is usually sufficient, but adjust as needed to match the real-world dimensions of your model.</p></div></div>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>What does the Metallic slider do in this shader?</summary><p>It is an additive override slider. A value of 0.0 preserves the baked ORM Blue-channel metallic map, ensuring the material renders as a true metal. It does not make the material dielectric.</p></details><details class="faq"><summary>What is the tile size of this material?</summary><p>The material uses a 0.12 m tile size. This metric scale is designed for realistic representation of machined metal surfaces in standard product visualization scenes.</p></details><details class="faq"><summary>Which view transform is recommended for this material?</summary><p>Use Khronos PBR Neutral. This view transform is optimized for physically based rendering and helps prevent highlight clipping on highly reflective surfaces like polished aluminum.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Test Polished Aluminum Class Shaders in Your Own Scene</h3>
+      <p>Download the zero-signup 4.5 MB Blender 4.2+ sample first, or grab CMF Series C — Industrial &amp; Hardware: 24 Materials (Blender 4.2+) ($5.99) / the Complete 84-Material Bundle ($12.99).</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_CMF_2Balls_FreeSample_v1_EN.zip" download data-sample-download="cmf-free-2-materials" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/cmf-series-c-industrial-hardware" target="_blank" rel="noopener" data-placement="pseo_callout">Get 24 Industrial Metal Shaders ($5.99)</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <!-- RELATED_START -->
+<div class="related-grid"><a class="card" href="/blender-materials/brushed-satin-metal-cycles-settings/"><img src="/assets/img/pseo/hero_01_brushed_silver.webp" alt="Brushed Satin Metal" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER SPEC</span><span class="card-title">Brushed Satin Metal</span><span class="card-desc">CNC aluminum audio dials, directional brushing streaks, grazing strip lights, and metallic ORM override…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/blender-materials/aged-bronze-industrial-metal-cycles-settings/"><img src="/assets/img/pseo/hero_04_aged_bronze.webp" alt="Aged Bronze Metal" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">BLENDER SPEC</span><span class="card-title">Aged Bronze Metal</span><span class="card-desc">Warm patinated bronze architectural hardware, rotary knobs, and luxury fixtures; balancing warm key temperature…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/cmf/series-c-industrial-hardware/"><img src="/assets/img/scenes/cmf-hub-series-c.webp" alt="CMF Series C" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">CMF Series C</span><span class="card-desc">24 brushed metals, anodized finishes, plastics, and grip rubbers for product viz.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-use-pbr-materials-in-blender/"><img src="/assets/img/scenes/tut-blender-pbr.webp" alt="Blender 4.2+ PBR Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Blender 4.2+ PBR Guide</span><span class="card-desc">Add Asset Browser libraries and match truth-sphere previews.</span><span class="card-meta">Open →</span></span></a></div>
+<!-- RELATED_END -->
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Screen vs Multiply: Caustics &amp; Shadow Guide | MaterialBox</title>
+<meta name="description" content="Master Screen, Linear Dodge, and Multiply blend modes for ray-traced caustics, window shadows, and prism leaks in Photoshop, After Effects, and CSS.">
+<link rel="canonical" href="https://materialboxstudio.com/cmf-recipes/water-caustics-prism-overlay-blend-mode-guide/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<meta property="og:site_name" content="MaterialBox">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Screen vs Multiply: Caustics &amp; Shadow Guide | MaterialBox">
+<meta property="og:description" content="Master Screen, Linear Dodge, and Multiply blend modes for ray-traced caustics, window shadows, and prism leaks in Photoshop, After Effects, and CSS.">
+<meta property="og:url" content="https://materialboxstudio.com/cmf-recipes/water-caustics-prism-overlay-blend-mode-guide/">
+<meta property="og:image" content="https://materialboxstudio.com/assets/img/opt03-cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Screen vs Multiply: Caustics &amp; Shadow Guide | MaterialBox">
+<meta name="twitter:description" content="Master Screen, Linear Dodge, and Multiply blend modes for ray-traced caustics, window shadows, and prism leaks in Photoshop, After Effects, and CSS.">
+<meta name="twitter:image" content="https://materialboxstudio.com/assets/img/opt03-cover.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/seo.css">
+<link rel="stylesheet" href="/assets/css/site-chrome.css">
+<link rel="stylesheet" href="/assets/css/pseo.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNY30X65F6"></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script src="/assets/js/site-nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://materialboxstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "CMF Recipes",
+      "item": "https://materialboxstudio.com/cmf-recipes/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Caustics & Prism Overlays",
+      "item": "https://materialboxstudio.com/cmf-recipes/water-caustics-prism-overlay-blend-mode-guide/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Screen vs Add vs Multiply: Blending Caustics, Shadows, and Prism Leaks",
+  "description": "Master Screen, Linear Dodge, and Multiply blend modes for ray-traced caustics, window shadows, and prism leaks in Photoshop, After Effects, and CSS.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Identify the Optical Element",
+      "text": "Determine if the overlay represents added light or blocked light. Water caustics and prism leaks are light sources. Window shadows are light blockers. This classification dictates the entire blending strategy. Misidentifying the element type is the most common cause of failed composites."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Apply Screen for Caustics",
+      "text": "For water caustics on mid-to-dark backgrounds, set the blend mode to Screen. This mode inverts, multiplies, and inverts again, effectively adding light. It preserves the underlying image texture while introducing the bright, refracted patterns. Screen is generally safer than Add because it clips less aggressively at white levels."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Use Linear Dodge for Intensity",
+      "text": "If Screen appears too subtle, switch to Linear Dodge (Add). This mode adds pixel values directly, creating a brighter, more intense effect. It is ideal for strong prism leaks or high-contrast caustics. Monitor for clipping; if highlights turn pure white, reduce the layer opacity or switch back to Screen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Multiply for Window Shadows",
+      "text": "For window shadows, set the blend mode to Multiply. This mode multiplies the pixel values, darkening the underlying image. It simulates the absence of light. Ensure the shadow overlay has a black background; any white areas will become invisible, allowing only the dark shapes to affect the composite."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Verify Across Platforms",
+      "text": "Test the blend mode in your target software. Photoshop and After Effects handle these modes consistently. In CSS, use mix-blend-mode: screen, linear-dodge, or multiply. Verify that the ray-traced details remain crisp and that the interaction with the background texture feels physically plausible."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I use these blend modes in CSS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The CSS mix-blend-mode property supports screen, linear-dodge, and multiply. These correspond directly to the Photoshop and After Effects modes for compositing ray-traced overlays on web pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are these overlays ray-traced in Blender Cycles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ray tracing in Blender Cycles simulates real light physics, including refraction and reflection. This avoids the flat, synthetic look of CSS blur approximations, ensuring the caustics and prism leaks have realistic depth and detail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in the free sampler?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Optical Studio Free Sampler is a 26 MB ZIP file. It contains four 5120x2880 JPG images and one 4K 6-second MP4 loop, allowing you to test blend modes before purchasing the full library."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/" aria-current="page">Guides</a>
+      <a class="nav-cta" href="/free-sample/">Free Sample</a>
+    </nav>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteMobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-drawer" id="siteMobileMenu" aria-label="Mobile Navigation" hidden>
+  <a href="/optical/">Optical Studio</a>
+  <a href="/vessel/">Vessel Factory</a>
+  <a href="/cmf/">CMF Materials</a>
+  <a href="/tutorials/" aria-current="page">Guides</a>
+  <a class="nav-cta" href="/free-sample/">Free Sample</a>
+</nav>
+<main>
+<div class="wrap">
+<nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> <span class="sep">/</span> <a href="/cmf-recipes/">CMF Recipes</a> <span class="sep">/</span> <span aria-current="page">Caustics &amp; Prism Overlays</span></nav>
+<article>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="mono kicker">OPTICAL STUDIO · OVERLAY BLEND MODES</span>
+    <h1>Screen vs Add vs Multiply: Blending Caustics, Shadows, and Prism Leaks</h1>
+    <p class="lead">Physically ray-traced overlays require precise blend mode selection to maintain optical realism. This guide details when to use Screen, Linear Dodge, or Multiply for water caustics, window shadows, and prism light leaks across major compositing platforms.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_hero">Free Sample (26 MB)</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/optical-cinema-overlays" target="_blank" rel="noopener" data-placement="pseo_hero">Get Caustics &amp; Shadow Overlays ($19)</a>
+    </div>
+    <p class="micro">Updated December 27, 2026 · Zero-signup direct sample ZIP</p>
+  </div>
+  <figure class="fig">
+    <img src="/assets/img/opt03-cover.webp" alt="Cinema Optics Overlays showing caustics, shadows and prism leaks" fetchpriority="high" decoding="async" width="1200" height="900">
+  </figure>
+</section>
+<section class="block">
+  <h2>The Physics of Light Interaction</h2>
+  <p>Standard opacity blending fails to replicate how light actually interacts with surfaces. Caustics and prism leaks are additive light phenomena; they brighten the underlying image without altering its hue structure. Using incorrect modes like Normal or Overlay creates flat, painted-on appearances that lack depth and physical plausibility. The visual challenge lies in distinguishing between light sources that add brightness and shadows that subtract it.</p><p>Window shadows behave inversely to caustics. They are subtractive, darkening the scene by blocking light. Applying additive modes to shadows results in washed-out, invisible effects. Conversely, applying multiplicative modes to caustics causes them to disappear against dark backgrounds. Understanding this fundamental distinction between additive and subtractive light is critical for achieving a seamless composite. The specific blend mode must match the physical behavior of the optical element being applied.</p>
+  <div class="grid-2"><figure class="fig"><img src="/assets/img/lab-caustics.webp" alt="Golden water caustics light projection overlay" loading="lazy" width="1200" height="900"><figcaption>WATER CAUSTICS · SCREEN / LINEAR DODGE</figcaption></figure><figure class="fig"><img src="/assets/img/lab-prism.webp" alt="Subtle optical prism spectral dispersion leak" loading="lazy" width="1200" height="900"><figcaption>PRISM LEAK · CONTROLLED ACCENT DISPERSION</figcaption></figure></div>
+</section>
+<section class="block">
+  <h2>Step-by-Step Mode Selection</h2>
+  <ol class="steps"><li><div><strong>Identify the Optical Element:</strong> Determine if the overlay represents added light or blocked light. Water caustics and prism leaks are light sources. Window shadows are light blockers. This classification dictates the entire blending strategy. Misidentifying the element type is the most common cause of failed composites.</div></li><li><div><strong>Apply Screen for Caustics:</strong> For water caustics on mid-to-dark backgrounds, set the blend mode to Screen. This mode inverts, multiplies, and inverts again, effectively adding light. It preserves the underlying image texture while introducing the bright, refracted patterns. Screen is generally safer than Add because it clips less aggressively at white levels.</div></li><li><div><strong>Use Linear Dodge for Intensity:</strong> If Screen appears too subtle, switch to Linear Dodge (Add). This mode adds pixel values directly, creating a brighter, more intense effect. It is ideal for strong prism leaks or high-contrast caustics. Monitor for clipping; if highlights turn pure white, reduce the layer opacity or switch back to Screen.</div></li><li><div><strong>Multiply for Window Shadows:</strong> For window shadows, set the blend mode to Multiply. This mode multiplies the pixel values, darkening the underlying image. It simulates the absence of light. Ensure the shadow overlay has a black background; any white areas will become invisible, allowing only the dark shapes to affect the composite.</div></li><li><div><strong>Verify Across Platforms:</strong> Test the blend mode in your target software. Photoshop and After Effects handle these modes consistently. In CSS, use mix-blend-mode: screen, linear-dodge, or multiply. Verify that the ray-traced details remain crisp and that the interaction with the background texture feels physically plausible.</div></li></ol>
+  <div class="inline-cta-strip" data-placement="pseo_mid_steps"><div class="inline-cta-copy"><span class="mono inline-cta-kicker">FOLLOW ALONG WITH REAL FILES</span><p>Download the zero-signup 26 MB free sample ZIP and test every step above directly in your own timeline or PSD.</p></div><div class="actions"><a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_mid_steps">Free Sample (26 MB)</a><a class="btn outline" href="https://materialbox.gumroad.com/l/optical-studio-complete-bundle" target="_blank" rel="noopener" data-placement="pseo_mid_steps">All 3 Optical Packs · 120 Assets ($39)</a></div></div>
+</section>
+<section class="block">
+  <h2>Troubleshooting Common Blend Errors</h2>
+  <div class="grid-3"><div class="info-card"><h3>Caustics disappear on dark backgrounds</h3><p>You are likely using Multiply or Normal. Switch to Screen or Linear Dodge (Add). Additive modes are required to make light sources visible against dark areas.</p></div><div class="info-card"><h3>Window shadows appear washed out or invisible</h3><p>You are likely using Screen or Add. Switch to Multiply. Subtractive modes are required to darken the image and simulate blocked light.</p></div><div class="info-card"><h3>Highlights clip to pure white</h3><p>Linear Dodge (Add) is too aggressive. Reduce layer opacity or switch to Screen. Screen provides a softer addition of light that preserves highlight detail better than Add.</p></div></div>
+</section>
+<section class="block">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list"><details class="faq"><summary>Can I use these blend modes in CSS?</summary><p>Yes. The CSS mix-blend-mode property supports screen, linear-dodge, and multiply. These correspond directly to the Photoshop and After Effects modes for compositing ray-traced overlays on web pages.</p></details><details class="faq"><summary>Why are these overlays ray-traced in Blender Cycles?</summary><p>Ray tracing in Blender Cycles simulates real light physics, including refraction and reflection. This avoids the flat, synthetic look of CSS blur approximations, ensuring the caustics and prism leaks have realistic depth and detail.</p></details><details class="faq"><summary>What is included in the free sampler?</summary><p>The Optical Studio Free Sampler is a 26 MB ZIP file. It contains four 5120x2880 JPG images and one 4K 6-second MP4 loop, allowing you to test blend modes before purchasing the full library.</p></details></div>
+  <div class="callout">
+    <div>
+      <h3>Try the Production Files Before You Buy</h3>
+      <p>4× 5120×2880 JPG (Reeded Glass, Obsidian Silk, Water Caustics, Window Shadow) + 1× 4K 6s MP4 Loop. Grab the direct ZIP free, or unlock Cinema Optics Overlays — 30× 5K Caustics, Window Shadows &amp; Prism Leaks + 10× 4K Loops on Gumroad.</p>
+    </div>
+    <div class="actions">
+      <a class="btn solid" href="https://github.com/ytledwang/materialbox-optics/releases/download/samples-v1/MaterialBox_Optical_FreeSampler_v1.zip" download data-sample-download="optical-free-sampler" data-placement="pseo_callout">Download Free Sample</a>
+      <a class="btn outline" href="https://materialbox.gumroad.com/l/optical-studio-complete-bundle" target="_blank" rel="noopener" data-placement="pseo_callout">All 3 Optical Packs · 120 Assets ($39)</a>
+    </div>
+  </div>
+</section>
+<section class="block">
+  <h2>Related Resources</h2>
+  <!-- RELATED_START -->
+<div class="related-grid"><a class="card" href="/cmf-recipes/reeded-glass-overlay-web-hero-css-photoshop/"><img src="/assets/img/opt01-cover.webp" alt="Reeded Glass Web Hero" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">WORKFLOW RECIPE</span><span class="card-title">Reeded Glass Web Hero</span><span class="card-desc">Layering true raytraced fluted/reeded glass refraction behind SaaS headlines and UI cards in Photoshop, Figma…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/cmf-recipes/obsidian-silk-dark-mode-hero-background-guide/"><img src="/assets/img/opt02-cover.webp" alt="Obsidian Silk Dark Hero" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">WORKFLOW RECIPE</span><span class="card-title">Obsidian Silk Dark Hero</span><span class="card-desc">Preventing 8-bit gradient banding on dark SaaS and luxury product landing pages using raytraced satin, velvet…</span><span class="card-meta">Open →</span></span></a><a class="card" href="/optical/cinema-optics-overlays/"><img src="/assets/img/scenes/hub-opt03.webp" alt="Cinema Optics Overlays" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Cinema Optics Overlays</span><span class="card-desc">30× 5K water caustics, window shadows, and prism leaks plus 10× 4K loops.</span><span class="card-meta">Open →</span></span></a><a class="card" href="/tutorials/how-to-create-water-caustics-overlay/"><img src="/assets/img/scenes/tut-water-caustics.webp" alt="Water Caustics Overlay Guide" loading="lazy" width="1200" height="900"><span class="card-body"><span class="mono card-kicker">RESOURCE</span><span class="card-title">Water Caustics Overlay Guide</span><span class="card-desc">Layer bright caustics cleanly with Screen blending.</span><span class="card-meta">Open →</span></span></a></div>
+<!-- RELATED_END -->
+</section>
+</article>
+</div>
+</main>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <a class="brand" href="/" aria-label="MaterialBox home"><img src="/assets/img/materialbox-logo-dark.svg" alt="MaterialBox" height="24"></a>
+      <p class="footnote">Material &amp; Optical Studio. 5K optical surfaces, 4K loops, PSD packaging mockups and Blender CMF materials built in Blender Cycles.</p>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Shop</span>
+      <a href="/optical/">Optical Studio</a>
+      <a href="/vessel/">Vessel Factory</a>
+      <a href="/cmf/">CMF Materials</a>
+      <a href="/tutorials/">Guides</a>
+      <a href="/free-sample/">Free Sample</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Channels</span>
+      <a href="https://www.pond5.com/artist/jz57454" target="_blank" rel="noopener">Pond5</a>
+      <a href="https://materialbox.gumroad.com" target="_blank" rel="noopener">Gumroad</a>
+      <a href="https://www.youtube.com/@MaterialBoxStudio" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com/materialbox3d" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+    <div class="footcol">
+      <span class="mono foothead">Info</span>
+      <a href="/tools/cmf-recipe-finder/">Recipe Finder</a>
+      <a href="/about/">About MaterialBox</a>
+      <a href="/license/">License &amp; Usage</a>
+      <a href="mailto:materialbox26@gmail.com">materialbox26@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap footbottom"><span>© 2026 MaterialBox</span><span>Digital products · Instant delivery</span></div>
+</footer>
+
+</body>
+</html>
